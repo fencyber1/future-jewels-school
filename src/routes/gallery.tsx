@@ -1,8 +1,7 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Info, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { useCallback, useState } from "react";
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,48 +26,49 @@ export const Route = createFileRoute("/gallery")({
   component: Gallery,
 });
 
-const photos: Array<{ src: string; alt: string; caption: string; layout?: string }> = [
+const photos: Array<{
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  layout?: string;
+}> = [
   {
-    src: "/images/early-years.jpg",
-    alt: "A young child exploring a toy camera in an early years room (illustrative image)",
-    caption: "Curiosity in the early years",
+    src: "/images/school-reading-together.jpg",
+    alt: "Four pupils in Future Jewels School uniforms reading books together in the school corridor",
+    caption: "Reading together",
+    width: 1080,
+    height: 777,
     layout: "col-span-2 row-span-2",
   },
   {
-    src: "/images/classroom.jpg",
-    alt: "A bright, tidy classroom with desks and a chalkboard (illustrative image)",
-    caption: "A place ready to learn",
+    src: "/images/school-classroom-hands-up.jpg",
+    alt: "Pupils in Future Jewels School uniforms raising their hands and smiling during a lesson, with their teacher nearby",
+    caption: "An active classroom",
+    width: 1080,
+    height: 720,
   },
   {
-    src: "/images/outdoor-play.jpg",
-    alt: "A child building a tower with colourful wooden blocks (illustrative image)",
-    caption: "Building and imagining",
+    src: "/images/school-early-years-play.jpg",
+    alt: "A teacher sitting on the floor with young children in Future Jewels School uniforms, playing with colourful building blocks",
+    caption: "Learning through play",
+    width: 1080,
+    height: 720,
   },
   {
-    src: "/images/reading.jpg",
-    alt: "An apple, pencils and alphabet blocks beside a stack of books (illustrative image)",
-    caption: "Stories and discovery",
+    src: "/images/school-library-workbooks.jpg",
+    alt: "A boy and a girl in Future Jewels School uniforms sitting at their desks with open workbooks in front of bookshelves",
+    caption: "Focused learners",
+    width: 1080,
+    height: 720,
   },
   {
-    src: "/images/library.jpg",
-    alt: "A bright library reading area with bookshelves (illustrative image)",
-    caption: "Reading corners",
-  },
-  {
-    src: "/images/students-arrival.jpg",
-    alt: "Young pupils with backpacks arriving at school (illustrative image)",
-    caption: "Every morning, a bright start",
-    layout: "col-span-2",
-  },
-  {
-    src: "/images/early-blocks.jpg",
-    alt: "Children playing a ball game on a grassy field (illustrative image)",
-    caption: "Play and teamwork",
-  },
-  {
-    src: "/images/books.jpg",
-    alt: "A stack of colourful books (illustrative image)",
-    caption: "A love of books",
+    src: "/images/school-reading-pair.jpg",
+    alt: "A girl and a boy in Future Jewels School uniforms reading an open book together in the school corridor",
+    caption: "Reading side by side",
+    width: 1080,
+    height: 720,
   },
 ];
 
@@ -92,7 +92,7 @@ function Gallery() {
         eyebrow="Gallery"
         title="A glimpse of school life."
         highlight="school life."
-        intro="Bright classrooms, reading corners, play and hands-on discovery — a look at the kind of days children enjoy at school."
+        intro="Real moments from school days at Future Jewels School — reading together, active lessons, play and hands-on discovery."
       />
 
       <Section
@@ -100,26 +100,13 @@ function Gallery() {
         title="Learning, playing and growing together."
         highlight="growing together."
       >
-        <Alert className="facet relative mb-9 max-w-3xl overflow-hidden rounded-none border-action/30 bg-tint p-5 sm:p-6">
-          <Info aria-hidden="true" className="text-gold" />
-          <AlertTitle className="font-serif text-lg font-semibold tracking-[-0.01em] text-paper">
-            Illustrative imagery
-          </AlertTitle>
-          <AlertDescription className="mt-1.5 leading-relaxed text-paper/70">
-            <p>
-              The photos on this page are placeholder stock images for now. Contact us to arrange a
-              visit and see our real campus in Franco Estates, Kwabenya.
-            </p>
-          </AlertDescription>
-        </Alert>
-
         <div className="grid auto-rows-[8.5rem] grid-cols-2 gap-3 sm:auto-rows-[10.5rem] lg:auto-rows-[12.5rem] lg:grid-cols-4 lg:gap-4">
           {photos.map((photo, index) => (
             <button
               key={photo.src}
               type="button"
               onClick={() => setActiveIndex(index)}
-              aria-label={`Open larger image: ${photo.caption} (illustrative image)`}
+              aria-label={`Open larger image: ${photo.caption}`}
               className={cn(
                 "facet-sm group relative block size-full overflow-hidden rounded-none border border-paper/10 bg-surface text-left outline-none transition-colors duration-300 hover:border-gold/45 focus-visible:border-gold",
                 photo.layout,
@@ -128,8 +115,8 @@ function Gallery() {
               <img
                 src={photo.src}
                 alt={photo.alt}
-                width={1200}
-                height={900}
+                width={photo.width}
+                height={photo.height}
                 loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
                 className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] group-focus-visible:scale-[1.05]"
@@ -185,8 +172,8 @@ function Gallery() {
             <>
               <DialogTitle className="sr-only">{activePhoto.caption}</DialogTitle>
               <DialogDescription className="sr-only">
-                Illustrative stock image {activeIndex + 1} of {photos.length}. Use the left and
-                right arrow keys to move between images.
+                Photo {activeIndex + 1} of {photos.length}. Use the left and right arrow keys to
+                move between images.
               </DialogDescription>
 
               <div className="relative bg-ink">
@@ -194,8 +181,8 @@ function Gallery() {
                   key={activePhoto.src}
                   src={activePhoto.src}
                   alt={activePhoto.alt}
-                  width={1200}
-                  height={900}
+                  width={activePhoto.width}
+                  height={activePhoto.height}
                   className="mx-auto max-h-[68vh] w-full object-contain"
                 />
                 <DialogClose
@@ -222,7 +209,7 @@ function Gallery() {
                     {activePhoto.caption}
                   </p>
                   <p className="mt-0.5 text-[11px] uppercase tracking-[0.16em] text-paper/65">
-                    Illustrative image · {activeIndex + 1} / {photos.length}
+                    Future Jewels School · {activeIndex + 1} / {photos.length}
                   </p>
                 </div>
                 <Button

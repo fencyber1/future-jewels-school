@@ -160,19 +160,19 @@ const futures = [
 
 const schoolMoments = [
   {
-    src: "/images/hero-classroom.jpg",
-    alt: "Pupils learning together in a classroom (illustrative image)",
-    label: "Learning together",
+    src: "/images/school-reading-together.jpg",
+    alt: "Four pupils in Future Jewels School uniforms reading books together in the school corridor",
+    label: "Reading together",
   },
   {
-    src: "/images/outdoor-play.jpg",
-    alt: "A young child building with colourful wooden blocks (illustrative image)",
-    label: "Hands-on discovery",
+    src: "/images/school-early-years-play.jpg",
+    alt: "A teacher and young children playing with colourful building blocks on the classroom floor",
+    label: "Learning through play",
   },
   {
-    src: "/images/library.jpg",
-    alt: "A calm library reading area with bookshelves (illustrative image)",
-    label: "Reading corners",
+    src: "/images/school-classroom-hands-up.jpg",
+    alt: "Pupils raising their hands during a lesson at Future Jewels School",
+    label: "Active lessons",
   },
 ] as const;
 
@@ -392,8 +392,8 @@ function Index() {
               <img
                 src={moment.src}
                 alt={moment.alt}
-                width={800}
-                height={600}
+                width={1080}
+                height={720}
                 loading="lazy"
                 decoding="async"
                 className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -411,8 +411,8 @@ function Index() {
         </div>
         <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-xl text-xs leading-relaxed text-paper/65">
-            Illustrative imagery for now — arrange a visit to see our real campus in Franco Estates,
-            Kwabenya.
+            Snapshots from Future Jewels School, Franco Estates, Kwabenya — arrange a visit to see
+            our campus in person.
           </p>
           <Button asChild variant="outline" className="h-10 px-5 text-sm">
             <Link to="/gallery">
