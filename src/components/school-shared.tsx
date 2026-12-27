@@ -97,16 +97,7 @@ export function Eyebrow({
 }
 
 export function Highlight({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <mark
-      className={cn(
-        "box-decoration-clone bg-action px-[0.12em] py-[0.015em] text-action-foreground [text-shadow:none] [box-shadow:0_0_36px_-14px_var(--action)]",
-        className,
-      )}
-    >
-      {children}
-    </mark>
-  );
+  return <mark className={cn("text-highlight", className)}>{children}</mark>;
 }
 
 function withHighlight(title: string, highlight?: string) {

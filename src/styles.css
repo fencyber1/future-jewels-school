@@ -229,6 +229,21 @@
   .gold-rule {
     background: linear-gradient(90deg, var(--action), var(--gold), transparent);
   }
+
+  /* Tight, marker-style highlight for the orange slab: painted as a band
+     sized to the letters, not the font's full content box. */
+  .text-highlight {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-image: linear-gradient(var(--action), var(--action));
+    background-repeat: no-repeat;
+    background-position: 0 0.17em;
+    background-size: 100% 1.05em;
+    padding-inline: 0.08em;
+    color: var(--action-foreground);
+    text-shadow: none;
+    box-shadow: 0 0 32px -16px var(--action);
+  }
 }
 
 /* ---------- Brand light: gem + rotating word ---------- */
