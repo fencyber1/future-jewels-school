@@ -1,14 +1,14 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
-import { BookOpen, HeartHandshake, Lightbulb, Sparkles, Users } from "lucide-react";
+import { BookOpen, GraduationCap, HeartHandshake, Lightbulb, Sparkles, Users } from "lucide-react";
 
 import { CtaBand, Eyebrow, PageHero, Section } from "@/components/school-shared";
-import { FOUNDED_YEAR, MOTTO, SITE_NAME, SITE_TAGLINE, seoPage } from "@/lib/seo";
+import { FOUNDED_YEAR, FOUNDER_NAME, MOTTO, SITE_NAME, SITE_TAGLINE, seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
   head: ({ match }) =>
     seoPage({
       title: "About Future Jewels School | Kwabenya, Accra",
-      description: `Meet ${SITE_NAME} — a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra. ${MOTTO}.`,
+      description: `Founded by educator ${FOUNDER_NAME}, ${SITE_NAME} is a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra.`,
       path: "/about",
       origin: match.context.origin,
     }),
@@ -189,6 +189,110 @@ function About() {
               </figcaption>
             </div>
           </figure>
+        </div>
+      </Section>
+
+      <Section
+        soft
+        eyebrow="Meet the founder"
+        title="Founded by an educator, built around every child."
+        highlight="every child."
+      >
+        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-14">
+          <figure className="relative mx-auto w-full max-w-[24rem] lg:mx-0">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-5 -right-5 size-40 rotate-45 border border-gold/25"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-8 -top-8 size-28 rotate-45 border border-action/25"
+            />
+            <div className="facet relative overflow-hidden rounded-none border border-paper/10 bg-black shadow-[0_36px_90px_-40px_rgba(0,0,0,0.95)]">
+              <img
+                src="/images/founder-faustina-agyeman-duah.webp"
+                alt="Portrait of Faustina Agyeman-Duah, Founder and School Director of Future Jewels School"
+                width={1728}
+                height={2160}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black via-black/70 to-transparent"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                <div>
+                  <p className="font-serif text-xl font-semibold italic leading-tight text-paper sm:text-2xl">
+                    {FOUNDER_NAME}
+                  </p>
+                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+                    Founder &amp; School Director
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="mb-1 inline-block size-2.5 rotate-45 bg-action shadow-[0_0_18px_var(--action)]"
+                />
+              </figcaption>
+            </div>
+          </figure>
+
+          <div className="flex flex-col">
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold sm:text-xs">
+              Founder &amp; School Director
+            </p>
+            <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight tracking-[-0.02em] text-paper sm:text-4xl">
+              {FOUNDER_NAME}
+            </h3>
+            <div className="mt-6 flex flex-col gap-5 text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
+              <p>
+                Faustina Agyeman-Duah is an Accra-based educator who founded Future Jewels School in{" "}
+                {FOUNDED_YEAR} and serves as its School Director. She believes every child is a
+                jewel with extraordinary potential waiting to shine — and that strong values, caring
+                teachers and a positive school climate help that potential come alive.
+              </p>
+              <p>
+                Alongside leading the school, she works as an educational consultant with New Age
+                Edu Consult. Her studies include a BA in English with Linguistics from the
+                University of Ghana, a Postgraduate Diploma in Education, and a Master of Education
+                in Educational Administration and Supervision from the University of Cape Coast.
+              </p>
+            </div>
+
+            <div className="glass-panel facet mt-8 rounded-none p-6 sm:p-7">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
+                Education &amp; credentials
+              </p>
+              <ul className="mt-4 grid gap-3.5 text-sm leading-relaxed text-paper/75">
+                <li className="flex gap-3">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-paper">BA, English with Linguistics</span> —
+                    University of Ghana
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-paper">
+                      Postgraduate Diploma in Education
+                    </span>
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-paper">
+                      MEd, Educational Administration and Supervision
+                    </span>{" "}
+                    — University of Cape Coast
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </Section>
 
