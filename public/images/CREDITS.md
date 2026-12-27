@@ -3,6 +3,7 @@
 ## Future Jewels School photographs
 
 - `founder-faustina-agyeman-duah.webp` — portrait of founder Faustina Agyeman-Duah, supplied by the school.
+- `cofounder-kwaku-agyeman-duah.webp` — portrait of co-founder Kwaku Agyeman-Duah, supplied by the school.
 - `school-reading-together.jpg`
 - `school-reading-pair.jpg`
 - `school-classroom-hands-up.jpg`

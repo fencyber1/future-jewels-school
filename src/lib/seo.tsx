@@ -46,6 +46,9 @@ export const FOUNDED_YEAR = "2018";
 export const FOUNDER_NAME = "Faustina Agyeman-Duah";
 export const FOUNDER_ROLE = "Founder & School Director";
 export const FOUNDER_IMAGE_PATH = "/images/founder-faustina-agyeman-duah.webp";
+export const COFOUNDER_NAME = "Kwaku Agyeman-Duah";
+export const COFOUNDER_ROLE = "Co-Founder";
+export const COFOUNDER_IMAGE_PATH = "/images/cofounder-kwaku-agyeman-duah.webp";
 
 export const OG_IMAGE_PATH = "/og-image.jpg";
 export const OG_IMAGE = `${SITE_URL}${OG_IMAGE_PATH}`;
@@ -118,17 +121,26 @@ export const schoolSchema = {
   email: SITE_EMAIL,
   telephone: PHONE_MAIN,
   foundingDate: FOUNDED_YEAR,
-  founder: {
-    "@type": "Person",
-    name: FOUNDER_NAME,
-    jobTitle: FOUNDER_ROLE,
-    image: `${SITE_URL}${FOUNDER_IMAGE_PATH}`,
-    worksFor: { "@type": "School", name: SITE_NAME },
-    alumniOf: [
-      { "@type": "CollegeOrUniversity", name: "University of Ghana" },
-      { "@type": "CollegeOrUniversity", name: "University of Cape Coast" },
-    ],
-  },
+  founder: [
+    {
+      "@type": "Person",
+      name: FOUNDER_NAME,
+      jobTitle: FOUNDER_ROLE,
+      image: `${SITE_URL}${FOUNDER_IMAGE_PATH}`,
+      worksFor: { "@type": "School", name: SITE_NAME },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "University of Ghana" },
+        { "@type": "CollegeOrUniversity", name: "University of Cape Coast" },
+      ],
+    },
+    {
+      "@type": "Person",
+      name: COFOUNDER_NAME,
+      jobTitle: COFOUNDER_ROLE,
+      image: `${SITE_URL}${COFOUNDER_IMAGE_PATH}`,
+      worksFor: { "@type": "School", name: SITE_NAME },
+    },
+  ],
   address: {
     "@type": "PostalAddress",
     streetAddress: ADDRESS_SHORT,
