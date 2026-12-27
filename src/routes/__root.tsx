@@ -12,7 +12,7 @@ import type { ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { WhatsAppButton } from "@/components/school-shared";
 import { SiteShell } from "@/components/site-shell";
-import { OG_IMAGE, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { SITE_NAME, SITE_TAGLINE, resolveOgImage } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -71,8 +71,8 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient; origin: string }>()({
+  head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en_GH" },
-      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image", content: resolveOgImage(match.context.origin) },
       { property: "og:image:alt", content: `${SITE_NAME} — ${SITE_TAGLINE}` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },

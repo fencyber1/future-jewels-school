@@ -23,11 +23,12 @@ import {
 } from "@/lib/seo";
 
 export const Route = createFileRoute("/admissions")({
-  head: () =>
+  head: ({ match }) =>
     seoPage({
       title: "Admissions | Future Jewels School, Kwabenya, Accra",
       description: `Admissions at Future Jewels School, Kwabenya. Call or WhatsApp ${PHONE_DISPLAY} or email ${SITE_EMAIL} about class availability, fees and visits.`,
       path: "/admissions",
+      origin: match.context.origin,
     }),
   component: Admissions,
 });
@@ -57,10 +58,15 @@ function Admissions() {
       <PageHero
         eyebrow="Admissions"
         title="Joining Future Jewels School."
+        highlight="Future Jewels School."
         intro="We keep admissions simple and personal. Reach out, arrange a visit, and we will guide you through every step — from class availability to fees and what your child needs to start."
       />
 
-      <Section eyebrow="How to join" title="Four straightforward steps.">
+      <Section
+        eyebrow="How to join"
+        title="Four straightforward steps."
+        highlight="straightforward steps."
+      >
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => (
             <li key={step.title} className="h-full">
@@ -98,7 +104,12 @@ function Admissions() {
         </Alert>
       </Section>
 
-      <Section soft eyebrow="Frequently asked questions" title="Your questions, answered.">
+      <Section
+        soft
+        eyebrow="Frequently asked questions"
+        title="Your questions, answered."
+        highlight="answered."
+      >
         <JsonLd data={faqSchema} />
         <Card className="max-w-3xl border-ink/10 bg-card shadow-sm">
           <CardContent className="p-2 sm:p-3">
@@ -118,7 +129,12 @@ function Admissions() {
         </Card>
       </Section>
 
-      <Section dark eyebrow="Talk to admissions" title="Tell us about your child.">
+      <Section
+        dark
+        eyebrow="Talk to admissions"
+        title="Tell us about your child."
+        highlight="your child."
+      >
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <p className="max-w-lg leading-relaxed text-paper/70">

@@ -17,10 +17,9 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ContactForm, Eyebrow, Section } from "@/components/school-shared";
+import { ContactForm, Eyebrow, Highlight, Section } from "@/components/school-shared";
 import {
   MAPS_URL,
-  MOTTO,
   PHONE_DISPLAY,
   PHONE_HREF,
   SITE_NAME,
@@ -30,12 +29,13 @@ import {
 } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () =>
+  head: ({ match }) =>
     seoPage({
       title: "Future Jewels School | Early Childhood & Basic School, Kwabenya",
       description:
         "Future Jewels School: a Christian-based early childhood & basic school in Franco Estates, Kwabenya, Accra. Oxford International meets Ghana. Our future is bright.",
       path: "/",
+      origin: match.context.origin,
     }),
   component: Index,
 });
@@ -158,7 +158,9 @@ function Index() {
               Christian-based early childhood &amp; basic school in Kwabenya, Accra
             </Eyebrow>
             <h1 className="rise-in-late mt-6 text-balance font-serif text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.025em] sm:text-6xl lg:text-7xl">
-              <span className="block">Every child is a jewel.</span>
+              <span className="block">
+                Every <Highlight>child is a jewel.</Highlight>
+              </span>
               <span className="block">Every future is bright.</span>
             </h1>
             <p className="rise-in-late mt-6 max-w-xl text-base leading-relaxed text-paper/70 sm:text-lg">
@@ -211,6 +213,7 @@ function Index() {
       <Section
         eyebrow="Why Future Jewels"
         title="A school where every child is known, challenged and cared for."
+        highlight="every child"
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map(({ icon: Icon, title, text }) => (
@@ -239,7 +242,7 @@ function Index() {
           <div>
             <Eyebrow>Our motto</Eyebrow>
             <p className="mt-5 text-balance font-serif text-4xl font-semibold italic leading-[1.08] tracking-[-0.02em] text-ink sm:text-6xl">
-              “{MOTTO}.”
+              “Our future is <Highlight>bright.</Highlight>”
             </p>
           </div>
           <Card className="border-action/20 bg-surface shadow-sm">
@@ -283,6 +286,7 @@ function Index() {
         soft
         eyebrow="Learning for a changing world"
         title="Beyond books: skills that make learning come alive."
+        highlight="learning come alive."
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {futures.map(({ icon: Icon, title, text }) => (
@@ -317,6 +321,7 @@ function Index() {
         dark
         eyebrow="Admissions"
         title="Ready to picture your child at Future Jewels School?"
+        highlight="your child"
       >
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
           <div>

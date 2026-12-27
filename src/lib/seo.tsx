@@ -44,17 +44,34 @@ export const VISIT_NOTE =
   "Visits are by appointment — call, WhatsApp or email us to arrange a time.";
 export const FOUNDED_YEAR = "2018";
 
-export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+export const OG_IMAGE_PATH = "/og-image.jpg";
+export const OG_IMAGE = `${SITE_URL}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const LOGO_URL = `${SITE_URL}/logo.png`;
+
+/** Social crawlers need an absolute image URL reachable on the host being shared. */
+export function resolveOgImage(origin?: string) {
+  if (!origin) return OG_IMAGE;
+  try {
+    return new URL(OG_IMAGE_PATH, origin).href;
+  } catch {
+    return OG_IMAGE;
+  }
+}
 
 export function pageUrl(path: string) {
   return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 }
 
-export function seoPage(opts: { title: string; description: string; path: string }) {
+export function seoPage(opts: {
+  title: string;
+  description: string;
+  path: string;
+  origin?: string;
+}) {
   const url = pageUrl(opts.path);
+  const image = resolveOgImage(opts.origin);
   return {
     meta: [
       { title: opts.title },
@@ -62,7 +79,7 @@ export function seoPage(opts: { title: string; description: string; path: string
       { property: "og:title", content: opts.title },
       { property: "og:description", content: opts.description },
       { property: "og:url", content: url },
-      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image", content: image },
       { property: "og:image:width", content: String(OG_IMAGE_WIDTH) },
       { property: "og:image:height", content: String(OG_IMAGE_HEIGHT) },
       { property: "og:image:type", content: "image/jpeg" },
@@ -72,7 +89,7 @@ export function seoPage(opts: { title: string; description: string; path: string
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: opts.title },
       { name: "twitter:description", content: opts.description },
-      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image", content: image },
       { name: "theme-color", content: "#1b1f25" },
     ],
     links: [{ rel: "canonical", href: url }],

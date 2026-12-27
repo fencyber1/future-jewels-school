@@ -17,12 +17,13 @@ import { CtaBand, PageHero, Section } from "@/components/school-shared";
 import { PHONE_DISPLAY, PHONE_HREF, SITE_EMAIL, WHATSAPP_URL, seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/programs")({
-  head: () =>
+  head: ({ match }) =>
     seoPage({
       title: "Programs & Curriculum | Future Jewels School, Kwabenya",
       description:
         "Programmes at Future Jewels School, Kwabenya: Early Childhood, Basic School and enrichment — coding & robotics, VR exposure trips, keyboarding, gardening.",
       path: "/programs",
+      origin: match.context.origin,
     }),
   component: Programs,
 });
@@ -100,10 +101,15 @@ function Programs() {
       <PageHero
         eyebrow="Programs & Curriculum"
         title="Learning that brings out the shine in every child."
+        highlight="the shine"
         intro="Our programmes pair Oxford International curriculum elements with rich Ghanaian content — taught through child-centred, activity-based learning and grounded in Christian values."
       />
 
-      <Section eyebrow="Learning pathways" title="From first steps to a strong foundation.">
+      <Section
+        eyebrow="Learning pathways"
+        title="From first steps to a strong foundation."
+        highlight="a strong foundation."
+      >
         <Tabs defaultValue="early-childhood" className="flex flex-col gap-6">
           <TabsList
             className="h-auto w-full flex-col items-stretch justify-start gap-1 rounded-xl bg-muted p-1.5 sm:flex-row"
@@ -170,7 +176,12 @@ function Programs() {
         </Tabs>
       </Section>
 
-      <Section soft eyebrow="How we teach" title="Four commitments behind every lesson.">
+      <Section
+        soft
+        eyebrow="How we teach"
+        title="Four commitments behind every lesson."
+        highlight="every lesson."
+      >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map(({ title, text }) => (
             <Card
@@ -191,7 +202,7 @@ function Programs() {
         </div>
       </Section>
 
-      <Section eyebrow="Good to know" title="Classes, placement and fees.">
+      <Section eyebrow="Good to know" title="Classes, placement and fees." highlight="placement">
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
           <Alert className="border-action/30 bg-tint">
             <Info aria-hidden="true" />
@@ -233,6 +244,7 @@ function Programs() {
 
       <CtaBand
         title="See our programmes in action."
+        highlight="in action."
         text="Book a visit to our Franco Estates campus, meet our teachers and see a school day at Future Jewels School for yourself."
       />
     </main>

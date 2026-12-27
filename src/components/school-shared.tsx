@@ -50,13 +50,38 @@ export function Eyebrow({
   );
 }
 
+export function Highlight({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <mark
+      className={cn("box-decoration-clone bg-action px-[0.1em] text-action-foreground", className)}
+    >
+      {children}
+    </mark>
+  );
+}
+
+function withHighlight(title: string, highlight?: string) {
+  if (!highlight) return title;
+  const start = title.indexOf(highlight);
+  if (start === -1) return title;
+  return (
+    <>
+      {title.slice(0, start)}
+      <Highlight>{highlight}</Highlight>
+      {title.slice(start + highlight.length)}
+    </>
+  );
+}
+
 export function PageHero({
   eyebrow,
   title,
+  highlight,
   intro,
 }: {
   eyebrow: string;
   title: string;
+  highlight?: string;
   intro: string;
 }) {
   return (
@@ -76,7 +101,7 @@ export function PageHero({
       <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:py-24">
         <Eyebrow onDark>{eyebrow}</Eyebrow>
         <h1 className="mt-6 max-w-4xl text-balance font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
-          {title}
+          {withHighlight(title, highlight)}
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 sm:text-lg">{intro}</p>
       </div>
@@ -87,12 +112,14 @@ export function PageHero({
 export function Section({
   eyebrow,
   title,
+  highlight,
   children,
   dark = false,
   soft = false,
 }: {
   eyebrow: string;
   title: string;
+  highlight?: string;
   children: ReactNode;
   dark?: boolean;
   soft?: boolean;
@@ -119,7 +146,7 @@ export function Section({
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <Eyebrow onDark={dark}>{eyebrow}</Eyebrow>
         <h2 className="mt-4 max-w-3xl text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl lg:text-[2.6rem]">
-          {title}
+          {withHighlight(title, highlight)}
         </h2>
         <div className="mt-10">{children}</div>
       </div>
@@ -294,9 +321,11 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
 
 export function CtaBand({
   title = "Come and see our school for yourself.",
+  highlight,
   text = "The best way to understand Future Jewels School is to visit. Tell us a little about your child and we will help you take the next step.",
 }: {
   title?: string;
+  highlight?: string;
   text?: string;
 }) {
   return (
@@ -317,7 +346,7 @@ export function CtaBand({
         <div>
           <Eyebrow onDark>Visit Future Jewels School</Eyebrow>
           <h2 className="mt-4 max-w-2xl text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl">
-            {title}
+            {withHighlight(title, highlight)}
           </h2>
           <p className="mt-4 max-w-xl leading-relaxed text-paper/70">{text}</p>
         </div>

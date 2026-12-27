@@ -6,12 +6,13 @@ import { CtaBand, PageHero, Section } from "@/components/school-shared";
 import { seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/gallery")({
-  head: () =>
+  head: ({ match }) =>
     seoPage({
       title: "Gallery | Future Jewels School, Kwabenya, Accra",
       description:
         "A glimpse of school life at Future Jewels School, Kwabenya — classrooms, reading corners, play and hands-on learning. Contact us to arrange a visit.",
       path: "/gallery",
+      origin: match.context.origin,
     }),
   component: Gallery,
 });
@@ -57,10 +58,15 @@ function Gallery() {
       <PageHero
         eyebrow="Gallery"
         title="A glimpse of school life."
+        highlight="school life."
         intro="Bright classrooms, reading corners, play and hands-on discovery — a look at the kind of days children enjoy at school."
       />
 
-      <Section eyebrow="School life" title="Learning, playing and growing together.">
+      <Section
+        eyebrow="School life"
+        title="Learning, playing and growing together."
+        highlight="growing together."
+      >
         <Alert className="mb-8 max-w-3xl border-action/30 bg-tint">
           <Info aria-hidden="true" />
           <AlertTitle className="font-serif text-lg font-semibold tracking-normal text-ink">
@@ -96,6 +102,7 @@ function Gallery() {
 
       <CtaBand
         title="Come and see our school in Kwabenya."
+        highlight="in Kwabenya."
         text="Photos are only a start. Book a visit to walk our campus, meet our team and picture your child at Future Jewels School."
       />
     </main>

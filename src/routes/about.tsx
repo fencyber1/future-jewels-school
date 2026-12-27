@@ -6,11 +6,12 @@ import { CtaBand, PageHero, Section } from "@/components/school-shared";
 import { FOUNDED_YEAR, MOTTO, SITE_NAME, SITE_TAGLINE, seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () =>
+  head: ({ match }) =>
     seoPage({
       title: "About Future Jewels School | Kwabenya, Accra",
       description: `Meet ${SITE_NAME} — a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra. ${MOTTO}.`,
       path: "/about",
+      origin: match.context.origin,
     }),
   component: About,
 });
@@ -44,10 +45,15 @@ function About() {
       <PageHero
         eyebrow="About Future Jewels School"
         title="A bright start, rooted in faith and care."
+        highlight="rooted in faith and care."
         intro="Future Jewels School is a Christian-based early childhood and basic school in Franco Estates, Kwabenya. We exist to raise confident, compassionate, well-rounded learners — one jewel at a time."
       />
 
-      <Section eyebrow="Who we are" title="Total child development, one jewel at a time.">
+      <Section
+        eyebrow="Who we are"
+        title="Total child development, one jewel at a time."
+        highlight="one jewel at a time."
+      >
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
           <div className="flex flex-col gap-4 leading-relaxed text-ink-soft">
             <p>
@@ -98,7 +104,12 @@ function About() {
         </div>
       </Section>
 
-      <Section soft eyebrow="What we believe" title="Values that shape every school day.">
+      <Section
+        soft
+        eyebrow="What we believe"
+        title="Values that shape every school day."
+        highlight="every school day."
+      >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map(({ icon: Icon, title, text }) => (
             <Card
@@ -121,7 +132,11 @@ function About() {
         </div>
       </Section>
 
-      <Section eyebrow="Our story" title={`Rooted in Kwabenya since ${FOUNDED_YEAR}.`}>
+      <Section
+        eyebrow="Our story"
+        title={`Rooted in Kwabenya since ${FOUNDED_YEAR}.`}
+        highlight="Kwabenya"
+      >
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="flex flex-col gap-4 leading-relaxed text-ink-soft">
             <p>
@@ -154,7 +169,7 @@ function About() {
         </div>
       </Section>
 
-      <CtaBand />
+      <CtaBand highlight="see our school" />
     </main>
   );
 }

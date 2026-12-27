@@ -27,11 +27,12 @@ import {
 } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
-  head: () =>
+  head: ({ match }) =>
     seoPage({
       title: "Contact Us | Future Jewels School, Kwabenya, Accra",
       description: `Contact Future Jewels School, Franco Estates, Kwabenya — call or WhatsApp ${PHONE_DISPLAY}, email ${SITE_EMAIL}, or get directions.`,
       path: "/contact",
+      origin: match.context.origin,
     }),
   component: Contact,
 });
@@ -77,10 +78,15 @@ function Contact() {
       <PageHero
         eyebrow="Contact us"
         title="We would love to hear from you."
+        highlight="hear from you."
         intro="Call, message or email us — and come and see the school in Franco Estates, Kwabenya."
       />
 
-      <Section eyebrow="Reach admissions" title="The quickest ways to reach us.">
+      <Section
+        eyebrow="Reach admissions"
+        title="The quickest ways to reach us."
+        highlight="reach us."
+      >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map(({ icon: Icon, title, value, note, href, external }) => (
             <a
@@ -114,7 +120,12 @@ function Contact() {
         </div>
       </Section>
 
-      <Section soft eyebrow="Find us" title="Franco Estates, off the ACP–Kwabenya Road.">
+      <Section
+        soft
+        eyebrow="Find us"
+        title="Franco Estates, off the ACP–Kwabenya Road."
+        highlight="Franco Estates"
+      >
         <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
           <Card className="border-ink/10 bg-card shadow-sm">
             <CardHeader className="space-y-3">
@@ -168,7 +179,7 @@ function Contact() {
         </div>
       </Section>
 
-      <Section dark eyebrow="Send an enquiry" title="How can we help?">
+      <Section dark eyebrow="Send an enquiry" title="How can we help?" highlight="we help?">
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <p className="max-w-lg leading-relaxed text-paper/70">
