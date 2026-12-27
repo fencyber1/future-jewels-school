@@ -39,55 +39,6 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function HeroGem({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 480 480" fill="none" aria-hidden="true" className={className}>
-      <defs>
-        <linearGradient id="gem-stroke" x1="40" y1="40" x2="440" y2="440">
-          <stop stopColor="var(--gold)" />
-          <stop offset="0.55" stopColor="var(--action)" />
-          <stop offset="1" stopColor="var(--trust-deep)" />
-        </linearGradient>
-        <radialGradient id="gem-core" cx="50%" cy="50%" r="50%">
-          <stop stopColor="var(--gold)" stopOpacity="0.95" />
-          <stop offset="1" stopColor="var(--action)" stopOpacity="0.55" />
-        </radialGradient>
-      </defs>
-      <g className="gem-turn">
-        <path
-          d="M240 8 472 240 240 472 8 240Z"
-          stroke="var(--paper)"
-          strokeOpacity="0.25"
-          strokeWidth="1.5"
-          strokeDasharray="3 12"
-        />
-      </g>
-      <path d="M240 18 462 240 240 462 18 240Z" stroke="var(--paper)" strokeOpacity="0.1" />
-      <path d="M240 32 448 240 240 448 32 240Z" stroke="url(#gem-stroke)" strokeWidth="10" />
-      <path
-        d="M240 112 368 240 240 368 112 240Z"
-        stroke="var(--paper)"
-        strokeOpacity="0.5"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M240 150 330 240 240 330 150 240Z"
-        stroke="var(--window)"
-        strokeOpacity="0.35"
-        strokeWidth="1.5"
-      />
-      <path d="M240 206 274 240 240 274 206 240Z" fill="url(#gem-core)" />
-      <path
-        d="M240 32V112M240 368V448M32 240H112M368 240H448"
-        stroke="var(--paper)"
-        strokeOpacity="0.22"
-        strokeWidth="1.5"
-      />
-      <circle cx="240" cy="240" r="180" stroke="var(--action)" strokeOpacity="0.14" />
-    </svg>
-  );
-}
-
 const quickContacts = [
   {
     icon: Phone,
@@ -246,14 +197,35 @@ function Index() {
             </div>
           </div>
 
-          <div aria-hidden="true" className="relative hidden lg:block">
-            <div className="relative mx-auto flex max-w-[31rem] items-center justify-center">
-              <div className="absolute inset-8 rounded-full bg-[radial-gradient(circle,rgba(242,106,27,0.24),transparent_66%)] blur-2xl" />
-              <HeroGem className="gem-glow relative w-full" />
-              <div className="glass-panel absolute left-0 top-4 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+          <div className="relative hidden lg:block">
+            <div className="relative mx-auto flex max-w-[32rem] items-center justify-center py-6">
+              <div
+                aria-hidden="true"
+                className="soft-pulse pointer-events-none absolute inset-x-8 inset-y-2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(242,106,27,0.24),rgba(125,182,232,0.12)_50%,transparent_70%)] opacity-80 blur-3xl"
+              />
+              <figure className="hero-portrait relative w-full">
+                <img
+                  src="/images/school-reading-together.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  width={1080}
+                  height={777}
+                  decoding="async"
+                  className="hero-portrait-halo absolute inset-0 size-full"
+                />
+                <img
+                  src="/images/school-reading-together.jpg"
+                  alt="Four Future Jewels School pupils in uniform reading books together in the school corridor"
+                  width={1080}
+                  height={777}
+                  decoding="async"
+                  className="hero-portrait-photo relative block h-auto w-full"
+                />
+              </figure>
+              <div className="glass-panel absolute left-0 top-1 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
                 Est. {FOUNDED_YEAR}
               </div>
-              <div className="glass-panel absolute bottom-4 right-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/75">
+              <div className="glass-panel absolute bottom-1 right-0 rounded-full px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/75">
                 Franco Estates · Kwabenya
               </div>
             </div>

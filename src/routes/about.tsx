@@ -1,6 +1,7 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
-import { BookOpen, GraduationCap, HeartHandshake, Lightbulb, Sparkles, Users } from "lucide-react";
+import { BookOpen, GraduationCap, HeartHandshake, Lightbulb, Users } from "lucide-react";
 
+import { HeroGem } from "@/components/hero-gem";
 import { CtaBand, Eyebrow, PageHero, Section } from "@/components/school-shared";
 import {
   COFOUNDER_NAME,
@@ -181,9 +182,7 @@ function About() {
             />
             <div className="relative">
               <div className="flex items-start justify-between gap-4">
-                <span aria-hidden="true" className="text-gold">
-                  <Sparkles className="size-6" />
-                </span>
+                <HeroGem className="gem-glow size-16 shrink-0 sm:size-18" />
                 <span className="font-serif text-6xl font-semibold italic leading-none text-gold/80 sm:text-7xl">
                   {FOUNDED_YEAR}
                 </span>
