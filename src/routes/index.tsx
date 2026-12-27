@@ -1,82 +1,361 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
-import { ArrowRight, Award, BookOpen, ShieldCheck, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  BookOpen,
+  Bot,
+  Cpu,
+  Glasses,
+  HeartHandshake,
+  Keyboard,
+  Lightbulb,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Sprout,
+} from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ContactForm, Section } from "@/components/school-shared";
-import { JsonLd, MOTTO, SITE_NAME, seoPage, schoolSchema } from "@/lib/seo";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ContactForm, Eyebrow, Section } from "@/components/school-shared";
+import {
+  MAPS_URL,
+  MOTTO,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  SITE_NAME,
+  SITE_TAGLINE,
+  WHATSAPP_URL,
+  seoPage,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => seoPage({
-    title: "Your School Name, Ghana | Creche to JHS",
-    description:
-      "Your School Name — a school in Ghana offering Creche to JHS with a caring, child-centred approach to learning.",
-    path: "/",
-  }),
+  head: () =>
+    seoPage({
+      title: "Future Jewels School | Early Childhood & Basic School, Kwabenya",
+      description:
+        "Future Jewels School: a Christian-based early childhood & basic school in Franco Estates, Kwabenya, Accra. Oxford International meets Ghana. Our future is bright.",
+      path: "/",
+    }),
   component: Index,
 });
 
-const HERO_VERBS = ["Lead", "Thrive", "Shine", "Soar"] as const;
-
-function RotatingHeroVerb() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % HERO_VERBS.length);
-    }, 2500);
-    return () => window.clearInterval(id);
-  }, []);
-
+function HeroGem({ className = "" }: { className?: string }) {
   return (
-    <>
-      <span className="sr-only">Lead</span>
-      <span key={HERO_VERBS[index]} aria-hidden="true" className="animate-word-in">
-        {HERO_VERBS[index]}
-      </span>
-    </>
+    <svg viewBox="0 0 480 480" fill="none" aria-hidden="true" className={className}>
+      <g className="gem-turn">
+        <path
+          d="M240 8 472 240 240 472 8 240Z"
+          stroke="var(--color-action)"
+          strokeOpacity="0.4"
+          strokeWidth="2"
+          strokeDasharray="3 12"
+        />
+      </g>
+      <path d="M240 24 456 240 240 456 24 240Z" stroke="var(--color-action)" strokeWidth="10" />
+      <path
+        d="M240 112 368 240 240 368 112 240Z"
+        stroke="var(--color-paper)"
+        strokeOpacity="0.45"
+        strokeWidth="3"
+      />
+      <path d="M240 196 284 240 240 284 196 240Z" fill="var(--color-action)" />
+      <path
+        d="M240 24V112M240 368V456M24 240H112M368 240H456"
+        stroke="var(--color-paper)"
+        strokeOpacity="0.2"
+        strokeWidth="2"
+      />
+    </svg>
   );
 }
 
-const testimonials = [
-  [
-    "The teachers know my child as an individual. We have watched confidence grow alongside the academics, and that means everything to us.",
-    "Parent of a Primary 4 pupil",
-  ],
-  [
-    "I left with strong study habits and friendships I still keep. The school gave me a foundation I have carried into secondary school and beyond.",
-    "Former student, Class of 20XX",
-  ],
+const quickContacts = [
+  {
+    icon: Phone,
+    label: "Call us",
+    value: PHONE_DISPLAY,
+    href: PHONE_HREF,
+    external: false,
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: "Chat with admissions",
+    href: WHATSAPP_URL,
+    external: true,
+  },
+  {
+    icon: MapPin,
+    label: "Visit",
+    value: "Franco Estates, Kwabenya",
+    href: MAPS_URL,
+    external: true,
+  },
+] as const;
+
+const pillars = [
+  {
+    icon: HeartHandshake,
+    title: "Faith and character",
+    text: "Christian values, moral instruction and character education shape how our children think, speak and treat others.",
+  },
+  {
+    icon: BookOpen,
+    title: "Oxford International meets Ghana",
+    text: "We pair Oxford International curriculum elements with Ghanaian content — history, creative arts, and religious and moral education.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Learning by doing",
+    text: "Child-centred, activity-based and project-based learning helps each child grow physically, cognitively, morally and socially.",
+  },
+  {
+    icon: Cpu,
+    title: "Future-ready from the start",
+    text: "Computing assessments, keyboarding, coding and robotics, VR exposure trips and school gardening bring learning to life.",
+  },
+] as const;
+
+const futures = [
+  {
+    icon: Keyboard,
+    title: "Computing & keyboarding",
+    text: "Regular computer assessments and keyboarding build confident, practical digital skills from an early age.",
+  },
+  {
+    icon: Bot,
+    title: "Coding & robotics",
+    text: "Children explore programming and robotics through hands-on projects that make problem-solving fun.",
+  },
+  {
+    icon: Glasses,
+    title: "VR exposure trips",
+    text: "Virtual reality trips take learners beyond the classroom, bringing lessons and new places to life.",
+  },
+  {
+    icon: Sprout,
+    title: "School gardening",
+    text: "Caring for our school garden teaches patience, responsibility and a love for the world around us.",
+  },
 ] as const;
 
 function Index() {
   return (
     <main>
-      <JsonLd data={schoolSchema} />
       <section className="relative overflow-hidden bg-ink text-paper">
-        <img
-          src="/images/hero-classroom.jpg"
-          alt="Students learning in a bright classroom"
-          width={1400}
-          height={933}
-          className="absolute inset-0 size-full object-cover opacity-35"
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_38%,rgba(233,117,42,0.24),transparent_58%)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30" />
-        <div className="relative mx-auto max-w-7xl px-5 py-24 sm:py-32 lg:py-40">
-          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-paper/90"><span className="h-px w-10 bg-action" /> Creche to JHS · Ghana</p>
-          <h1 className="mt-6 max-w-5xl text-5xl font-black leading-[0.95] sm:text-6xl lg:text-7xl">Learn. Grow. <span className="font-serif font-medium italic text-action"><RotatingHeroVerb />{" "}together.</span></h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-lg">At {SITE_NAME}, we believe every child's future begins with a strong foundation. From Creche to JHS, we nurture each child's potential through hands-on learning, strong academics, and values that last a lifetime.</p>
-          <div className="mt-8 flex flex-wrap gap-3"><Button asChild className="h-11 rounded-none bg-action text-action-foreground hover:bg-action/90"><Link to="/contact">Contact Admissions <ArrowRight /></Link></Button><Button asChild variant="outline" className="h-11 rounded-none border-paper/20 bg-paper/10 text-paper hover:bg-paper/20 hover:text-paper"><Link to="/programs">Explore programs</Link></Button></div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 size-[22rem] rotate-45 border border-paper/10 lg:hidden"
+        />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:pb-24 lg:pt-24">
+          <div>
+            <Eyebrow onDark className="rise-in">
+              Christian-based early childhood &amp; basic school in Kwabenya, Accra
+            </Eyebrow>
+            <h1 className="rise-in-late mt-6 text-balance font-serif text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.025em] sm:text-6xl lg:text-7xl">
+              <span className="block">Every child is a jewel.</span>
+              <span className="block">Every future is bright.</span>
+            </h1>
+            <p className="rise-in-late mt-6 max-w-xl text-base leading-relaxed text-paper/70 sm:text-lg">
+              {SITE_NAME} is a Christian-based early childhood and basic school in Franco Estates,
+              off the ACP–Kwabenya Road. {SITE_TAGLINE}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="brand" className="h-12 px-6 text-base">
+                <Link to="/contact">
+                  Contact Admissions <ArrowRight data-icon="inline-end" />
+                </Link>
+              </Button>
+              <Button asChild variant="onDark" className="h-12 px-6 text-base">
+                <Link to="/programs">Explore programs</Link>
+              </Button>
+            </div>
+
+            <div className="mt-12 grid max-w-3xl gap-3 sm:grid-cols-3">
+              {quickContacts.map(({ icon: Icon, label, value, href, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                  className="group block h-full rounded-xl"
+                >
+                  <Card className="h-full border-paper/10 bg-paper/[0.04] text-paper shadow-none transition-colors group-hover:border-action/40 group-hover:bg-paper/[0.07]">
+                    <CardHeader className="flex-row items-center gap-3 space-y-0 p-4">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-action/15 text-action">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <CardDescription className="text-xs text-paper/60">{label}</CardDescription>
+                        <CardTitle className="mt-1 text-sm font-semibold leading-snug text-paper transition-colors group-hover:text-action">
+                          {value}
+                        </CardTitle>
+                      </div>
+                    </CardHeader>
+                  </Card>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div aria-hidden="true" className="relative hidden lg:block">
+            <HeroGem className="gem-glow ml-auto w-full max-w-[30rem]" />
+          </div>
         </div>
       </section>
-      <Section eyebrow="Why our school" title="The confidence parents look for. The opportunity children deserve."><div className="grid gap-5 md:grid-cols-4">{[[BookOpen,"Ambitious learning","A curriculum that builds mastery, curiosity, and independent thought."],[Users,"Known personally","Small classes and attentive teachers help every child feel seen."],[ShieldCheck,"Safe & supported","Pastoral care and clear safeguarding shape every school day."],[Award,"Beyond the classroom","Arts, sport, leadership, and service reveal new strengths."]].map(([Icon,title,text]) => { const ItemIcon = Icon as typeof BookOpen; return <article key={String(title)} className="rounded-lg border border-ink/10 bg-surface p-6"><ItemIcon className="size-6 text-action" /><h3 className="mt-4 text-lg font-extrabold">{String(title)}</h3><p className="mt-2 text-sm leading-relaxed text-ink-soft">{String(text)}</p></article>; })}</div><div className="mt-8 border-l-4 border-action bg-surface p-6 sm:p-8"><h3 className="text-xl font-black sm:text-2xl">{MOTTO}</h3><p className="mt-3 max-w-3xl leading-relaxed text-ink-soft">At {SITE_NAME}, our motto shapes every school day — from a child's first steps in Creche to graduation day in JHS.</p></div></Section>
-      <Section eyebrow="School in Ghana" title="What a great school in Ghana looks like."><div className="grid gap-8 lg:grid-cols-2"><div className="space-y-4 leading-relaxed text-ink-soft"><p>Choosing a school in Ghana is one of the most important decisions a family makes. The years from Creche to JHS shape how a child learns, relates to others, and sees themselves. At {SITE_NAME}, we walk that whole journey with your child.</p><p>Our school blends the Ghana curriculum with hands-on, child-centred learning — discovery and practical life in the early years, growing into strong academics, BECE preparation, and leadership in Primary and JHS.</p><p>With a warm and homely environment in Accra, and teachers who genuinely care, {SITE_NAME} gives your child the strongest possible start — and gives you complete peace of mind.</p><Button asChild variant="link" className="mt-2 px-0 text-trust"><Link to="/programs">Explore our programs <ArrowRight /></Link></Button></div><div className="grid gap-3 sm:grid-cols-2">{["Ghana curriculum + child-centred learning","Small, attentive classes","Accra, Ghana","Safe & homely environment"].map(x=><div key={x} className="border-l-4 border-action bg-surface p-5 font-bold">{x}</div>)}</div></div></Section>
-      <Section eyebrow="Academic programs" title="Four stages, one promise: children who thrive."><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{[["Creche","Gentle first steps","Warm care, sensory play, music, and gentle routines for our youngest."],["Nursery & Kindergarten","Confident little explorers","Phonics, numbers through play, art, and growing independence."],["Primary","Strong foundations","English, Mathematics, Science and ICT with sound moral training."],["JHS","Ready for secondary school","Full BECE preparation, guidance, and leadership."]].map(([name,ages,text]) => <article key={name} className="relative overflow-hidden rounded-lg border border-ink/10 bg-surface p-6"><div className="absolute -right-10 -top-10 size-28 -skew-x-12 bg-trust/10"/><p className="text-xs font-bold uppercase tracking-[0.18em] text-trust">{name}</p><h3 className="mt-3 text-xl font-black">{ages}</h3><p className="mt-2 text-sm leading-relaxed text-ink-soft">{text}</p></article>)}</div><Button asChild variant="link" className="mt-5 px-0 text-trust"><Link to="/programs">View full curriculum <ArrowRight /></Link></Button></Section>
-      <Section eyebrow="Parent voices" title="What families say."><div className="grid gap-5 md:grid-cols-2">{testimonials.map(([quote, attribution]) => <figure key={attribution} className="rounded-lg border border-ink/10 bg-surface p-6 sm:p-7"><span aria-hidden="true" className="block font-serif text-5xl leading-none text-action">“</span><blockquote className="mt-2 font-serif text-xl leading-relaxed text-ink">{quote}</blockquote><figcaption className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-ink-soft">{attribution}</figcaption></figure>)}</div></Section>
-      <Section dark eyebrow="Campus life" title="A campus that feels like home, built for growth."><div className="grid items-center gap-10 lg:grid-cols-2"><div className="skew-x-3 overflow-hidden rounded-xl border border-paper/20 bg-paper/10 p-2"><img src="/images/campus-building.jpg" alt="School building and grounds" width={1400} height={933} loading="lazy" className="aspect-[4/3] w-full object-cover" /></div><div><Button asChild className="mt-6 rounded-none bg-action text-action-foreground"><Link to="/campus">Explore campus <ArrowRight /></Link></Button></div></div></Section>
-      <section className="relative overflow-hidden bg-ink py-16 text-paper"><div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-action">Admissions</p><h2 className="mt-2 text-3xl font-black sm:text-4xl">Ready to picture your child at {SITE_NAME}?</h2><p className="mt-4 max-w-lg leading-relaxed text-paper/70">Tell us what matters to your family. An admissions adviser will help you understand the next step.</p><ul className="mt-6 space-y-2 text-sm text-paper/75"><li>✓ Personal campus tour</li><li>✓ Clear application guidance</li><li>✓ Fee and support conversation</li></ul></div><ContactForm compact /></div></section>
+
+      <Section
+        eyebrow="Why Future Jewels"
+        title="A school where every child is known, challenged and cared for."
+      >
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {pillars.map(({ icon: Icon, title, text }) => (
+            <Card
+              key={title}
+              className="facet h-full rounded-none border-ink/10 bg-card transition-colors hover:border-action/40"
+            >
+              <CardHeader className="space-y-4">
+                <span className="grid size-11 place-items-center rounded-lg bg-tint text-trust">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
+                  {title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <section className="bg-tint py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+          <div>
+            <Eyebrow>Our motto</Eyebrow>
+            <p className="mt-5 text-balance font-serif text-4xl font-semibold italic leading-[1.08] tracking-[-0.02em] text-ink sm:text-6xl">
+              “{MOTTO}.”
+            </p>
+          </div>
+          <Card className="border-action/20 bg-surface shadow-sm">
+            <CardContent className="flex flex-col gap-4 p-6 pt-6 leading-relaxed text-ink-soft sm:p-8">
+              <p>
+                Our motto is a promise to every family who joins us. It is also why we call our
+                learners jewels — each one valuable, each one unique, each one with extraordinary
+                potential waiting to shine.
+              </p>
+              <p>
+                From the first days of early childhood through basic school, we work to give
+                children strong academics, a firm moral compass and the confidence to use their
+                gifts for others.
+              </p>
+              <div className="grid gap-2.5 pt-2 sm:grid-cols-2">
+                {[
+                  "Christ-centred values",
+                  "Total child development",
+                  "Inclusiveness & belonging",
+                  "Community & service",
+                ].map((value) => (
+                  <Badge
+                    key={value}
+                    variant="soft"
+                    className="w-full justify-start gap-2 whitespace-normal rounded-lg px-3 py-2 text-left text-sm font-semibold leading-snug"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="inline-block size-1.5 shrink-0 rotate-45 bg-current"
+                    />
+                    {value}
+                  </Badge>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      <Section
+        soft
+        eyebrow="Learning for a changing world"
+        title="Beyond books: skills that make learning come alive."
+      >
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {futures.map(({ icon: Icon, title, text }) => (
+            <Card
+              key={title}
+              className="h-full border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-lg"
+            >
+              <CardHeader className="space-y-4">
+                <span className="grid size-11 place-items-center rounded-lg bg-tint text-trust">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
+                  {title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <div className="mt-8">
+          <Button asChild variant="link" className="h-auto px-0 text-base text-trust">
+            <Link to="/programs">
+              See our full programs <ArrowRight data-icon="inline-end" />
+            </Link>
+          </Button>
+        </div>
+      </Section>
+
+      <Section
+        dark
+        eyebrow="Admissions"
+        title="Ready to picture your child at Future Jewels School?"
+      >
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
+          <div>
+            <p className="max-w-lg leading-relaxed text-paper/70">
+              Tell us a little about your child and what you would like to know. Message us on
+              WhatsApp or send an email, and we will help you confirm class availability, current
+              fees and the next step.
+            </p>
+            <ul className="mt-7 flex flex-col gap-3 text-sm text-paper/80">
+              {[
+                "Ask about class availability and placement",
+                "Arrange a visit to our Franco Estates campus",
+                "Confirm requirements and the current fee schedule",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 inline-block size-2 shrink-0 rotate-45 bg-action"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild variant="onDark" className="h-11 px-5">
+                <a href={PHONE_HREF}>
+                  <Phone data-icon="inline-start" /> Call {PHONE_DISPLAY}
+                </a>
+              </Button>
+              <Button asChild variant="link" className="h-11 px-2 text-action hover:text-paper">
+                <Link to="/admissions">
+                  How admissions works <ArrowRight data-icon="inline-end" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+          <ContactForm compact />
+        </div>
+      </Section>
     </main>
   );
 }

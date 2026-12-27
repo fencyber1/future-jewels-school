@@ -10,9 +10,9 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { AdmissionsChat } from "@/components/school-shared";
+import { WhatsAppButton } from "@/components/school-shared";
 import { SiteShell } from "@/components/site-shell";
-import { OG_IMAGE, SITE_NAME } from "@/lib/seo";
+import { OG_IMAGE, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -76,18 +76,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Your School Name — Creche to JHS in Ghana" },
-      { name: "description", content: "Your School Name — a school in Ghana offering Creche to JHS with a caring, child-centred approach to learning." },
+      { title: "Future Jewels School | Early Childhood & Basic School, Kwabenya, Accra" },
+      {
+        name: "description",
+        content:
+          "Future Jewels School is a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra. Our future is bright.",
+      },
       { name: "author", content: SITE_NAME },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: "en_GH" },
       { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:alt", content: `${SITE_NAME} — ${SITE_TAGLINE}` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/jpeg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#041a36" },
+      { name: "theme-color", content: "#1b1f25" },
     ],
     links: [
       {
@@ -95,10 +100,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "apple-touch-icon", href: "/favicon.svg" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      {
+        rel: "apple-touch-icon",
+        href: "/apple-touch-icon.png",
+        type: "image/png",
+        sizes: "180x180",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -126,8 +141,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SiteShell><Outlet /></SiteShell>
-      <AdmissionsChat />
+      <SiteShell>
+        <Outlet />
+      </SiteShell>
+      <WhatsAppButton />
     </QueryClientProvider>
   );
 }

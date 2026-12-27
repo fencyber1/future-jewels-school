@@ -1,68 +1,360 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, MessageCircle, Send, X } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, Phone, Send } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { PHONE_DISPLAY } from "@/lib/seo";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+import { PHONE_DISPLAY, PHONE_HREF, SITE_EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/seo";
 
-export function PageHero({ eyebrow, title, intro, image, imageAlt }: { eyebrow: string; title: string; intro: string; image?: string; imageAlt?: string }) {
+export function Eyebrow({
+  children,
+  onDark = false,
+  className,
+}: {
+  children: ReactNode;
+  onDark?: boolean;
+  className?: string;
+}) {
+  return (
+    <Badge
+      variant={onDark ? "onDark" : "soft"}
+      className={cn(
+        "w-fit max-w-full gap-2 whitespace-normal rounded-full px-3 py-1 text-left text-xs font-semibold uppercase leading-relaxed tracking-[0.12em]",
+        className,
+      )}
+    >
+      <span aria-hidden="true" className="inline-block size-1.5 shrink-0 rotate-45 bg-current" />
+      {children}
+    </Badge>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  intro,
+}: {
+  eyebrow: string;
+  title: string;
+  intro: string;
+}) {
   return (
     <section className="relative overflow-hidden bg-ink text-paper">
-      <div className="absolute -right-20 -top-24 size-80 rounded-full bg-trust/30 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 lg:grid-cols-12 lg:py-20">
-        <div className={image ? "lg:col-span-7" : "lg:col-span-9"}>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-action">{eyebrow}</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-black leading-none sm:text-6xl">{title}</h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-lg">{intro}</p>
-          <Button asChild className="mt-7 rounded-none bg-action text-action-foreground hover:bg-action/90"><Link to="/contact">Contact Admissions <ArrowRight /></Link></Button>
-        </div>
-        {image && <div className="lg:col-span-5"><div className="-skew-x-3 overflow-hidden rounded-lg border border-paper/20 bg-paper/10 p-2"><img src={image} alt={imageAlt ?? "School campus"} width={1280} height={900} className="aspect-[4/3] w-full object-cover" /></div></div>}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_20%,rgba(233,117,42,0.18),transparent_55%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-28 -top-24 size-[26rem] rotate-45 border border-paper/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-10 top-16 size-56 rotate-45 border border-action/30"
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:py-24">
+        <Eyebrow onDark>{eyebrow}</Eyebrow>
+        <h1 className="mt-6 max-w-4xl text-balance font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+          {title}
+        </h1>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 sm:text-lg">{intro}</p>
       </div>
     </section>
   );
 }
 
-export function Section({ eyebrow, title, children, dark = false }: { eyebrow: string; title: string; children: ReactNode; dark?: boolean }) {
-  return <section className={dark ? "bg-ink py-16 text-paper" : "bg-paper py-16 text-ink"}><div className="mx-auto max-w-7xl px-5"><p className="text-xs font-bold uppercase tracking-[0.2em] text-action">{eyebrow}</p><h2 className="mt-2 max-w-3xl text-3xl font-black sm:text-4xl">{title}</h2><div className="mt-8">{children}</div></div></section>;
-}
-
-export function ContactForm({ compact = false }: { compact?: boolean }) {
-  const [sent, setSent] = useState(false);
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    // Demo only: nothing is sent or stored.
-    setSent(true);
-  }
+export function Section({
+  eyebrow,
+  title,
+  children,
+  dark = false,
+  soft = false,
+}: {
+  eyebrow: string;
+  title: string;
+  children: ReactNode;
+  dark?: boolean;
+  soft?: boolean;
+}) {
   return (
-    <form onSubmit={submit} className="rounded-lg border border-paper/20 bg-paper/10 p-5 backdrop-blur-md sm:p-7">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-sm text-paper/80">Parent name<input required name="name" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="Your name" /></label>
-        <label className="text-sm text-paper/80">Email<input required type="email" name="email" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="yourname@example.com" /></label>
+    <section
+      className={cn(
+        "relative overflow-hidden py-16 sm:py-20 lg:py-24",
+        dark ? "bg-ink text-paper" : soft ? "bg-paper-2 text-ink" : "bg-paper text-ink",
+      )}
+    >
+      {dark ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(233,117,42,0.14),transparent_55%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 size-72 rotate-45 border border-paper/10"
+          />
+        </>
+      ) : null}
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
+        <Eyebrow onDark={dark}>{eyebrow}</Eyebrow>
+        <h2 className="mt-4 max-w-3xl text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl lg:text-[2.6rem]">
+          {title}
+        </h2>
+        <div className="mt-10">{children}</div>
       </div>
-      <label className="mt-4 block text-sm text-paper/80">Phone number<input required type="tel" inputMode="tel" name="phone" className="mt-1 w-full rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="+233 XX XXX XXXX" /></label>
-      <label className="mt-4 block text-sm text-paper/80">Class of interest<select name="class" className="mt-1 w-full rounded-md border border-paper/20 bg-ink px-3 py-2.5 text-paper outline-none focus:border-action"><option>Creche</option><option>Nursery</option><option>Kindergarten</option><option>Primary</option><option>JHS</option><option>Not sure yet</option></select></label>
-      {!compact && <label className="mt-4 block text-sm text-paper/80">How can we help?<textarea required name="message" rows={4} className="mt-1 w-full resize-none rounded-md border border-paper/20 bg-paper/10 px-3 py-2.5 text-paper outline-none placeholder:text-paper/40 focus:border-action" placeholder="Tell us about your child and what you would like to know." /></label>}
-      <Button type="submit" className="mt-5 h-11 w-full rounded-none bg-action text-action-foreground hover:bg-action/90"><Send /> Send to Admissions</Button>
-      {sent ? <p role="status" className="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-paper"><Check className="size-4 text-growth" /> Thank you — this is a demo enquiry and was not sent.</p> : <p className="mt-3 text-center text-[11px] text-paper/50">Prefer to talk? Call {PHONE_DISPLAY}.</p>}
-    </form>
+    </section>
   );
 }
 
-const answers = [
-  ["How do I apply?", "Visit Admissions for the four-step application guide and enquiry form."],
-  ["Can I tour the campus?", "Yes. Use Contact Admissions to request a weekday visit."],
-  ["What ages do you serve?", "We welcome children from 18 months to 15 years, from Creche to JHS, and we are happy to help with class placement."],
-] as const;
+export function ContactForm({ compact = false }: { compact?: boolean }) {
+  const [status, setStatus] = useState<string | null>(null);
 
-export function AdmissionsChat() {
-  const [open, setOpen] = useState(false);
-  const [answer, setAnswer] = useState("Choose a common question below.");
-  return <div className="fixed bottom-20 right-4 z-40 hidden sm:block lg:bottom-5">
-    {open && <div className="mb-3 w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-ink/10 bg-paper p-4 shadow-2xl"><div className="flex items-center justify-between"><div><p className="font-black text-ink">Admissions assistant</p><p className="text-xs text-ink-soft">Ask us anything</p></div><Button size="icon" variant="ghost" onClick={() => setOpen(false)} aria-label="Close chat"><X /></Button></div><div className="mt-4 rounded-md bg-paper-2 p-3 text-sm text-ink">{answer}</div><div className="mt-3 grid gap-2">{answers.map(([question, response]) => <Button key={question} type="button" variant="outline" className="h-auto justify-start whitespace-normal py-2 text-left" onClick={() => setAnswer(response)}>{question}</Button>)}</div></div>}
-    <Button onClick={() => setOpen((value) => !value)} className="ml-auto size-12 rounded-full bg-action text-action-foreground shadow-xl hover:bg-action/90" aria-label="Open admissions chat"><MessageCircle /></Button>
-  </div>;
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const phone = String(data.get("phone") ?? "").trim();
+    const className = String(data.get("class") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+
+    const lines = [
+      "Hello Future Jewels School,",
+      "",
+      "I would like to ask about admissions.",
+      `Parent name: ${name}`,
+      `Phone: ${phone}`,
+      ...(email ? [`Email: ${email}`] : []),
+      `Class of interest: ${className}`,
+      ...(message ? [`Message: ${message}`] : []),
+    ];
+    const body = lines.join("\n");
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+
+    if (submitter?.value === "email") {
+      window.location.href = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(
+        `Admissions enquiry from ${name}`,
+      )}&body=${encodeURIComponent(body)}`;
+      setStatus(
+        `Your email app is opening with the message ready to send. You can also write to ${SITE_EMAIL} directly.`,
+      );
+      return;
+    }
+
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(body)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+    setStatus(
+      `WhatsApp is opening with your message ready — press send there to reach us. Prefer to call? ${PHONE_DISPLAY}.`,
+    );
+  }
+
+  return (
+    <Card className="border-ink/10 shadow-xl shadow-ink/20">
+      <form onSubmit={submit}>
+        <CardHeader>
+          <CardTitle className="font-serif text-2xl font-semibold leading-tight tracking-[-0.01em] text-ink">
+            {compact ? "Ask us a question" : "Send us an enquiry"}
+          </CardTitle>
+          <CardDescription className="leading-relaxed text-ink-soft">
+            Fill this in and choose WhatsApp or email — your message opens ready for you to send.
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <FieldGroup className="grid gap-4 sm:grid-cols-2">
+            <Field>
+              <FieldLabel htmlFor="parent-name">Parent name</FieldLabel>
+              <Input
+                required
+                id="parent-name"
+                name="name"
+                autoComplete="name"
+                className="h-10"
+                placeholder="Your full name"
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="phone-number">Phone number</FieldLabel>
+              <Input
+                required
+                id="phone-number"
+                type="tel"
+                inputMode="tel"
+                name="phone"
+                autoComplete="tel"
+                className="h-10"
+                placeholder="+233 XX XXX XXXX"
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="email-address">
+                Email <span className="font-normal text-muted-foreground">(optional)</span>
+              </FieldLabel>
+              <Input
+                id="email-address"
+                type="email"
+                name="email"
+                autoComplete="email"
+                className="h-10"
+                placeholder="you@example.com"
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="class-of-interest">Class of interest</FieldLabel>
+              <Select name="class" defaultValue="Early Childhood">
+                <SelectTrigger id="class-of-interest" className="h-10 w-full">
+                  <SelectValue placeholder="Choose a class" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="Early Childhood">Early Childhood</SelectItem>
+                    <SelectItem value="Basic School">Basic School</SelectItem>
+                    <SelectItem value="Not sure yet">Not sure yet</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </Field>
+            {!compact && (
+              <Field className="sm:col-span-2">
+                <FieldLabel htmlFor="message">How can we help?</FieldLabel>
+                <Textarea
+                  required
+                  id="message"
+                  name="message"
+                  rows={4}
+                  className="min-h-28 resize-none"
+                  placeholder="Tell us about your child and what you would like to know."
+                />
+              </Field>
+            )}
+          </FieldGroup>
+        </CardContent>
+
+        <CardFooter className="flex flex-col items-stretch gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Button
+              type="submit"
+              name="via"
+              value="whatsapp"
+              variant="brand"
+              className="h-11 flex-1"
+            >
+              <MessageCircle data-icon="inline-start" /> Send on WhatsApp
+            </Button>
+            <Button
+              type="submit"
+              name="via"
+              value="email"
+              variant="outline"
+              className="h-11 flex-1"
+            >
+              <Send data-icon="inline-start" /> Send by email
+            </Button>
+          </div>
+
+          {status ? (
+            <Alert role="status" className="border-growth/60 bg-tint">
+              <Check />
+              <AlertDescription className="leading-relaxed text-ink">{status}</AlertDescription>
+            </Alert>
+          ) : (
+            <p className="text-xs leading-relaxed text-ink-soft">
+              Prefer to talk? Call or WhatsApp {PHONE_DISPLAY}.
+            </p>
+          )}
+        </CardFooter>
+      </form>
+    </Card>
+  );
 }
 
-export function StatGrid({ items, dark = false }: { items: Array<[string, string]>; dark?: boolean }) {
-  return <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{items.map(([value, label]) => <div key={label} className={dark ? "rounded-lg border border-paper/15 bg-paper/10 p-5" : "rounded-lg border border-ink/10 bg-surface p-5"}><dt className="text-3xl font-black">{value}</dt><dd className={dark ? "mt-1 text-xs font-bold uppercase tracking-[0.14em] text-paper/60" : "mt-1 text-xs font-bold uppercase tracking-[0.14em] text-ink-soft"}>{label}</dd></div>)}</dl>;
+export function CtaBand({
+  title = "Come and see our school for yourself.",
+  text = "The best way to understand Future Jewels School is to visit. Tell us a little about your child and we will help you take the next step.",
+}: {
+  title?: string;
+  text?: string;
+}) {
+  return (
+    <section className="relative overflow-hidden bg-ink py-16 text-paper sm:py-20 lg:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_88%_25%,rgba(233,117,42,0.16),transparent_55%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 size-80 rotate-45 border border-action/25"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-6 top-12 size-52 rotate-45 border border-paper/10"
+      />
+      <div className="relative mx-auto grid max-w-7xl items-end gap-8 px-5 sm:px-6 lg:grid-cols-[1.4fr_auto]">
+        <div>
+          <Eyebrow onDark>Visit Future Jewels School</Eyebrow>
+          <h2 className="mt-4 max-w-2xl text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl">
+            {title}
+          </h2>
+          <p className="mt-4 max-w-xl leading-relaxed text-paper/70">{text}</p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="brand" className="h-12 px-6 text-base">
+            <Link to="/contact">
+              Contact Admissions <ArrowRight data-icon="inline-end" />
+            </Link>
+          </Button>
+          <Button asChild variant="onDark" className="h-12 px-6 text-base">
+            <a href={PHONE_HREF}>
+              <Phone data-icon="inline-start" /> {PHONE_DISPLAY}
+            </a>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WhatsAppButton() {
+  return (
+    <Button
+      asChild
+      variant="brand"
+      size="icon"
+      className="fixed bottom-24 right-4 z-40 size-12 rounded-full shadow-xl ring-4 ring-ink/10 lg:bottom-6 lg:right-6"
+    >
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat with Future Jewels School on WhatsApp"
+        title="Chat with us on WhatsApp"
+      >
+        <MessageCircle />
+      </a>
+    </Button>
+  );
 }

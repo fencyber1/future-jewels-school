@@ -1,20 +1,53 @@
-export const SITE_URL = "https://example.com";
-export const SITE_NAME = "Your School Name";
-export const SITE_SHORT_NAME = "YSN";
+/**
+ * Single source of truth for Future Jewels School details.
+ *
+ * TODO(domain): Set VITE_SITE_URL (or edit the fallback below) to the school's
+ * confirmed domain before launch, then update public/robots.txt and
+ * public/sitemap.xml to match.
+ */
+const configuredSiteUrl = String(import.meta.env["VITE_SITE_URL"] ?? "")
+  .trim()
+  .replace(/\/+$/, "");
+
+export const SITE_URL = configuredSiteUrl || "https://futurejewelsschool.com";
+export const SITE_NAME = "Future Jewels School";
+export const SITE_SHORT_NAME = "FJS";
+export const MOTTO = "Our future is bright";
+export const SITE_TAGLINE = "Every child is a jewel with extraordinary potential waiting to shine.";
+export const SITE_EMAIL = "futurejewelsschool@gmail.com";
+export const PHONE_MAIN = "+233277444422";
+export const PHONE_DISPLAY = "+233 27 744 4422";
+export const PHONE_LOCAL = "027 744 4422";
+export const PHONE_HREF = `tel:${PHONE_MAIN}`;
+export const WHATSAPP_NUMBER = "233277444422";
+export const WHATSAPP_DEFAULT_MESSAGE =
+  "Hello Future Jewels School, I would like to ask about admissions.";
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  WHATSAPP_DEFAULT_MESSAGE,
+)}`;
+export const FACEBOOK_URL = "https://www.facebook.com/p/Future-Jewels-School-100047138564051";
+export const INSTAGRAM_URL = "https://www.instagram.com/future_jewels_school/";
+
+export const ADDRESS_SHORT = "Franco Estates, off ACP–Kwabenya Road, Kwabenya, Accra";
+export const ADDRESS_LONG =
+  "Franco Estates, off ACP–Kwabenya Road (near the ACP roofing tiles junction), Kwabenya, Greater Accra Region, Ghana";
+export const ADDRESS_LOCALITY = "Kwabenya, Accra";
+export const ADDRESS_REGION = "Greater Accra Region";
+export const ADDRESS_COUNTRY = "GH";
+export const SCHOOL_LATITUDE = 5.6783243;
+export const SCHOOL_LONGITUDE = -0.2637091;
+export const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Future+Jewels+School+Franco+Estates+Kwabenya&query_place_id=ChIJraNpAFaf3w8RcqFqdtzZ5JQ";
+export const MAP_EMBED_URL =
+  "https://maps.google.com/maps?q=5.6783243,-0.2637091&z=17&hl=en&output=embed";
+export const VISIT_NOTE =
+  "Visits are by appointment — call, WhatsApp or email us to arrange a time.";
+export const FOUNDED_YEAR = "2018";
+
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
-export const PHONE_MAIN = "+233 XX XXX XXXX";
-export const PHONE_DISPLAY = "+233 XX XXX XXXX";
-export const SITE_EMAIL = "info@yourschool.com";
-export const MOTTO = "Your School Motto Goes Here";
-export const ADDRESS_SHORT = "Your School Address, City, Ghana";
-export const ADDRESS_LOCALITY = "Accra";
-export const MAPS_URL = "https://www.openstreetmap.org/#map=13/5.6037/-0.1870";
-// OpenStreetMap embed centred on Accra with no marker.
-export const MAP_EMBED_URL =
-  "https://www.openstreetmap.org/export/embed.html?bbox=-0.3000%2C5.5300%2C-0.0700%2C5.6700&layer=mapnik";
-export const HOURS_SHORT = "Mon–Fri · 8:00am–4:00pm · Sat–Sun Closed";
+export const LOGO_URL = `${SITE_URL}/logo.png`;
 
 export function pageUrl(path: string) {
   return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
@@ -33,14 +66,14 @@ export function seoPage(opts: { title: string; description: string; path: string
       { property: "og:image:width", content: String(OG_IMAGE_WIDTH) },
       { property: "og:image:height", content: String(OG_IMAGE_HEIGHT) },
       { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:alt", content: SITE_NAME },
+      { property: "og:image:alt", content: `${SITE_NAME} — ${MOTTO}` },
       { property: "og:locale", content: "en_GH" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: opts.title },
       { name: "twitter:description", content: opts.description },
       { name: "twitter:image", content: OG_IMAGE },
-      { name: "theme-color", content: "#041a36" },
+      { name: "theme-color", content: "#1b1f25" },
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -55,99 +88,79 @@ export const schoolSchema = {
   "@context": "https://schema.org",
   "@type": "School",
   name: SITE_NAME,
+  alternateName: "FJS",
   slogan: MOTTO,
+  description:
+    "Future Jewels School is a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra, pairing Oxford International curriculum elements with Ghanaian content and child-centred, activity-based learning.",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.svg`,
+  logo: LOGO_URL,
   image: OG_IMAGE,
   email: SITE_EMAIL,
   telephone: PHONE_MAIN,
+  foundingDate: FOUNDED_YEAR,
   address: {
     "@type": "PostalAddress",
     streetAddress: ADDRESS_SHORT,
     addressLocality: ADDRESS_LOCALITY,
-    addressCountry: "GH",
+    addressRegion: ADDRESS_REGION,
+    addressCountry: ADDRESS_COUNTRY,
   },
-  location: [
-    {
-      "@type": "Place",
-      name: SITE_NAME,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: ADDRESS_SHORT,
-        addressLocality: ADDRESS_LOCALITY,
-        addressCountry: "GH",
-      },
-      telephone: PHONE_MAIN,
-    },
-  ],
-  openingHours: "Mo-Fr 08:00-16:00",
-  sameAs: [] as string[],
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: SCHOOL_LATITUDE,
+    longitude: SCHOOL_LONGITUDE,
+  },
+  areaServed: "Kwabenya and the ACP area, Accra, Ghana",
+  sameAs: [FACEBOOK_URL, INSTAGRAM_URL],
 };
+
+/**
+ * Shared between the visible FAQ on the Admissions page and the FAQPage
+ * structured data, so the two can never drift apart.
+ */
+export const faqItems = [
+  {
+    q: "Where is Future Jewels School located?",
+    a: `We are in ${ADDRESS_LONG}.`,
+  },
+  {
+    q: "What kind of school is Future Jewels School?",
+    a: "We are a Christian-based early childhood and basic school. Our approach combines child-centred, activity-based learning with Christian values, character education and community involvement.",
+  },
+  {
+    q: "What curriculum do you teach?",
+    a: "We pair Oxford International curriculum elements with Ghanaian content — including history, creative arts, and religious and moral education — so children build strong foundations while understanding their own culture and world.",
+  },
+  {
+    q: "What activities are offered beyond core lessons?",
+    a: "Children take part in computing and keyboarding, coding and robotics, virtual reality (VR) exposure trips, school gardening, creative arts, public speaking and other confidence-building activities.",
+  },
+  {
+    q: "How do I apply, and how do I find out which classes are available?",
+    a: `Call or WhatsApp ${PHONE_DISPLAY}, or email ${SITE_EMAIL}. We will confirm which classes currently have space, the requirements for your child and the current fee schedule.`,
+  },
+  {
+    q: "Can I visit the school before enrolling?",
+    a: `Yes. ${VISIT_NOTE} We would love to meet you and show you around.`,
+  },
+] as const;
 
 export const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What ages do you accept?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We welcome children from 18 months to 15 years, from Creche to JHS, and we are happy to help with class placement.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I apply for admission?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Admission forms are collected from the school premises. Submit the completed form with your child's birth certificate and health/immunization cards, then book a school visit.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I tour the campus before enrolling?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Appointments may be booked in advance and we will arrange a weekday visit.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What are the school hours?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "School runs Monday to Friday, 8:00 a.m. to 4:00 p.m. Saturday and Sunday are closed.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How are fees structured?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Registration is paid once per child, and tuition is charged each term. The school year has three terms. Contact the administrator for the current fee schedule.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where is the school located?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Our school is located at Your School Address, City, Ghana.",
-      },
-    },
-  ],
+  mainEntity: faqItems.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
 };
 
 const breadcrumbLabels: Record<string, string> = {
   "/about": "About",
   "/programs": "Programs & Curriculum",
   "/admissions": "Admissions",
-  "/campus": "Campus & Facilities",
-  "/team": "Meet the Team",
-  "/gallery": "Photo Gallery",
-  "/tour": "School Tour",
-  "/contact": "Contact Admissions",
+  "/gallery": "Gallery",
+  "/contact": "Contact Us",
 };
 
 export function breadcrumbSchema(pathname: string) {

@@ -1,37 +1,160 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { UserRound } from "lucide-react";
+import { BookOpen, HeartHandshake, Lightbulb, Users } from "lucide-react";
 
-import { PageHero, Section } from "@/components/school-shared";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CtaBand, PageHero, Section } from "@/components/school-shared";
+import { FOUNDED_YEAR, MOTTO, SITE_NAME, SITE_TAGLINE, seoPage } from "@/lib/seo";
 
-import { MOTTO, SITE_NAME, seoPage } from "@/lib/seo";
+export const Route = createFileRoute("/about")({
+  head: () =>
+    seoPage({
+      title: "About Future Jewels School | Kwabenya, Accra",
+      description: `Meet ${SITE_NAME} — a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra. ${MOTTO}.`,
+      path: "/about",
+    }),
+  component: About,
+});
 
+const values = [
+  {
+    icon: HeartHandshake,
+    title: "Faith and character",
+    text: "Christian values, moral instruction and character training sit at the heart of school life. We want our children to grow in honesty, respect, kindness and responsibility.",
+  },
+  {
+    icon: Users,
+    title: "Total child development",
+    text: "We care for the whole child — physical, cognitive, moral and socio-emotional growth — in a rich academic environment where every learner is encouraged to thrive.",
+  },
+  {
+    icon: Lightbulb,
+    title: "Inclusiveness and wellbeing",
+    text: "We practise inclusiveness and nurture a positive school climate. The wellbeing of our learners, families and team is a priority.",
+  },
+  {
+    icon: BookOpen,
+    title: "Learning by doing",
+    text: "Project-based, activity-based lessons make learning practical and memorable — children discover, question and create rather than simply memorise.",
+  },
+] as const;
 
-export const Route = createFileRoute("/about")({ head: () => seoPage({ title: "About Your School Name in Ghana", description: "Meet the mission and values behind Your School Name — a Creche to JHS school in Ghana where children learn through hands-on, caring education.", path: "/about" }), component: About });
+function About() {
+  return (
+    <main>
+      <PageHero
+        eyebrow="About Future Jewels School"
+        title="A bright start, rooted in faith and care."
+        intro="Future Jewels School is a Christian-based early childhood and basic school in Franco Estates, Kwabenya. We exist to raise confident, compassionate, well-rounded learners — one jewel at a time."
+      />
 
-function About(){return <main>
-<PageHero eyebrow="About us" title="A school should know your child — not just their name." intro="Our school is a warm, ambitious community where strong relationships give children the courage to stretch themselves — from Creche to JHS."/>
-<Section eyebrow="Our motto" title={`${MOTTO}.`}>
-<div className="grid gap-8 lg:grid-cols-2">
-<p className="font-serif text-2xl leading-relaxed">We believe children do their best learning when they feel secure enough to ask difficult questions, supported enough to try again, and inspired enough to care about the world beyond themselves.</p>
-<div className="grid gap-3 sm:grid-cols-2">{["Belonging before achievement","Curiosity with discipline","Character through service","Opportunity for every learner"].map(x=>
-<div key={x} className="border-l-4 border-action bg-surface p-5 font-bold">{x}</div>)}</div>
-</div>
-</Section>
-<Section dark eyebrow="Our story" title="Rooted in community. Ready for the future.">
-<div className="grid gap-8 lg:grid-cols-2">
-<div>
-<p className="leading-relaxed text-paper/70">Founded in 20XX, {SITE_NAME} began as a small neighbourhood school and has grown into a full basic school — Creche to JHS — without losing its personal character.</p>
-</div>
-<div className="rounded-lg border border-paper/15 bg-paper/10 p-7">
-<p className="font-serif text-2xl">“Our promise is simple: high expectations, human warmth, and a place where every child can make meaningful progress.”</p>
-<div className="mt-6 flex items-center gap-4">
-<div className="grid size-16 shrink-0 place-items-center rounded-full bg-action text-action-foreground" role="img" aria-label="Headteacher placeholder avatar"><UserRound className="size-8" /></div>
-<div>
-<p className="font-bold">Headteacher</p>
-<p className="text-sm text-paper/60">Headteacher, {SITE_NAME}</p>
-</div>
-</div>
-</div>
-</div>
-</Section>
-</main>}
+      <Section eyebrow="Who we are" title="Total child development, one jewel at a time.">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+          <div className="flex flex-col gap-4 leading-relaxed text-ink-soft">
+            <p>
+              At Future Jewels School, we believe every child is a jewel with extraordinary
+              potential waiting to shine. Our work is to give that potential room to grow — through
+              strong academics, Christian values and a school community where every learner is known
+              and included.
+            </p>
+            <p>
+              We describe our approach as total child development: caring for each child's physical,
+              cognitive, moral and socio-emotional growth in a rich academic environment. From early
+              childhood through basic school, lessons are child-centred and activity-based, with
+              Oxford International curriculum elements paired with Ghanaian content.
+            </p>
+            <p>
+              Our motto, “{MOTTO}”, is more than a phrase on our badge. It is the confidence we work
+              to build in every child who walks through our doors.
+            </p>
+          </div>
+          <div className="grid gap-4">
+            <Card className="facet rounded-none border-ink/10 bg-card">
+              <CardHeader>
+                <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
+                  Our vision
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="font-serif text-2xl font-semibold leading-snug text-ink">
+                  Raising quality global citizens.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="facet rounded-none border-action/20 bg-tint">
+              <CardHeader>
+                <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
+                  Our mission
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="leading-relaxed text-ink-soft">
+                  To provide total child development care, focusing on each child's physical,
+                  cognitive, moral and socio-emotional growth in a rich academic environment — so
+                  every learner can reach their full potential.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </Section>
+
+      <Section soft eyebrow="What we believe" title="Values that shape every school day.">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map(({ icon: Icon, title, text }) => (
+            <Card
+              key={title}
+              className="h-full border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-lg"
+            >
+              <CardHeader className="space-y-4">
+                <span className="grid size-11 place-items-center rounded-lg bg-tint text-trust">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
+                  {title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section eyebrow="Our story" title={`Rooted in Kwabenya since ${FOUNDED_YEAR}.`}>
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="flex flex-col gap-4 leading-relaxed text-ink-soft">
+            <p>
+              Future Jewels School was founded in {FOUNDED_YEAR} with a simple conviction: quality
+              education should begin early, be rooted in strong values and be within reach of
+              families in our community.
+            </p>
+            <p>
+              Today we are a basic school in Franco Estates, off the ACP–Kwabenya Road, where
+              children learn in a positive, inclusive school climate. Our teachers know their
+              learners personally, and our parents are partners in every step of the journey.
+            </p>
+            <p>
+              From computing and coding to gardening and creative arts, we want our children to be
+              curious, confident and ready for the opportunities of a changing world.
+            </p>
+          </div>
+          <figure className="facet bg-ink p-7 text-paper sm:p-9">
+            <span aria-hidden="true" className="block font-serif text-6xl leading-none text-action">
+              “
+            </span>
+            <blockquote className="mt-2 text-balance font-serif text-3xl font-semibold italic leading-tight sm:text-4xl">
+              {SITE_TAGLINE}
+            </blockquote>
+            <figcaption className="mt-6 flex items-center gap-3 text-sm text-paper/60">
+              <span aria-hidden="true" className="inline-block size-2 rotate-45 bg-action" />
+              {SITE_NAME} · Franco Estates, Kwabenya
+            </figcaption>
+          </figure>
+        </div>
+      </Section>
+
+      <CtaBand />
+    </main>
+  );
+}

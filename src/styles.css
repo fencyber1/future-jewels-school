@@ -5,22 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * Future Jewels School design system — "brilliant cut".
+ * Palette is drawn from the school's logo: brand orange (#F26A1B), jewel grey
+ * (#7A7A7A) and a crisp paper white, anchored by deep charcoal ink. Deeper
+ * orange tones carry small text on light surfaces, and dark button text on
+ * orange keeps the primary action readable (WCAG AA).
  */
 
 @theme inline {
-  --font-display: "Archivo", sans-serif;
-  --font-serif: "Fraunces", serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -71,20 +65,22 @@
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
 }
 
 :root {
   --radius: 0.5rem;
-  --ink: oklch(0.22 0.065 254);
-  --ink-soft: oklch(0.38 0.055 252);
-  --trust: oklch(0.43 0.115 252);
-  --trust-deep: oklch(0.31 0.09 252);
-  --growth: oklch(0.5 0.105 157);
-  --action: oklch(0.66 0.22 40);
-  --action-foreground: oklch(0.99 0.003 250);
-  --paper: oklch(0.96 0.012 255);
-  --paper-2: oklch(0.92 0.018 255);
-  --surface: oklch(0.995 0.003 250);
+  --ink: oklch(0.238 0.013 258.4);
+  --ink-soft: oklch(0.487 0.015 255.6);
+  --trust: oklch(0.52 0.141 45.4);
+  --trust-deep: oklch(0.464 0.124 45.5);
+  --growth: oklch(0.78 0.12 62);
+  --action: oklch(0.682 0.186 44.8);
+  --action-foreground: oklch(0.225 0.02 55);
+  --paper: oklch(0.968 0.003 250);
+  --paper-2: oklch(0.94 0.004 250);
+  --surface: oklch(0.996 0.001 250);
+  --tint: oklch(0.955 0.027 62);
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--surface);
@@ -101,10 +97,10 @@
   --accent-foreground: var(--action-foreground);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.82 0.025 255);
-  --input: oklch(0.82 0.025 255);
+  --border: oklch(0.87 0.006 250);
+  --input: oklch(0.87 0.006 250);
   --ring: var(--action);
-  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-1: oklch(0.682 0.186 44.8);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
@@ -164,48 +160,89 @@
     color: var(--color-foreground);
     font-family: var(--font-display);
     letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
   }
 
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+  }
 
-  :focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--action);
+    color: var(--action-foreground);
+  }
+}
+
+@layer components {
+  /* A single chamfered corner echoes the cut of a brilliant diamond. */
+  .facet {
+    clip-path: polygon(0 0, calc(100% - 1.6rem) 0, 100% 1.6rem, 100% 100%, 0 100%);
+  }
+
+  .facet-sm {
+    clip-path: polygon(0 0, calc(100% - 0.65rem) 0, 100% 0.65rem, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes gem-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gem-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.gem-turn {
+  transform-origin: center;
+  animation: gem-turn 140s linear infinite;
+}
+
+.gem-glow {
+  animation: gem-glow 9s ease-in-out infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+.rise-in-late {
+  animation: rise-in 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) 0.12s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-}
-
-@keyframes word-in {
-  from { opacity: 0; transform: translateY(0.35em); filter: blur(4px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-.animate-word-in {
-  display: inline-block;
-  animation: word-in 0.5s ease both;
-}
-
-@keyframes ticker {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
-.promo-ticker {
-  overflow: hidden;
-}
-
-.promo-ticker__track {
-  display: flex;
-  width: max-content;
-  animation: ticker 32s linear infinite;
-  will-change: transform;
-}
-
-.promo-ticker:hover .promo-ticker__track,
-.promo-ticker:focus-within .promo-ticker__track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .promo-ticker__track { animation: none; }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
