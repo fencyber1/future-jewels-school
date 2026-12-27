@@ -90,7 +90,7 @@ export function seoPage(opts: {
       { name: "twitter:title", content: opts.title },
       { name: "twitter:description", content: opts.description },
       { name: "twitter:image", content: image },
-      { name: "theme-color", content: "#1b1f25" },
+      { name: "theme-color", content: "#0f1728" },
     ],
     links: [{ rel: "canonical", href: url }],
   };

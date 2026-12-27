@@ -1,9 +1,8 @@
-import { Link } from "@tanstack/react-router";
+﻿import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, MessageCircle, Phone, Send } from "lucide-react";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -27,6 +26,53 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { PHONE_DISPLAY, PHONE_HREF, SITE_EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/seo";
 
+const BRIGHT_WORDS = ["bright", "brilliant", "radiant", "golden", "shining"] as const;
+
+/** The five-word hero rotation. SSR and reduced-motion both settle on "bright". */
+export function BrightWord() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+
+    const start = () => {
+      window.clearInterval(timer);
+      if (reduce.matches) {
+        setActive(0);
+        return;
+      }
+      timer = window.setInterval(
+        () => setActive((current) => (current + 1) % BRIGHT_WORDS.length),
+        2800,
+      );
+    };
+
+    start();
+    reduce.addEventListener("change", start);
+    return () => {
+      window.clearInterval(timer);
+      reduce.removeEventListener("change", start);
+    };
+  }, []);
+
+  return (
+    <span className="bright-rotator">
+      {BRIGHT_WORDS.map((word, index) => (
+        <span
+          key={word}
+          className="bright-item"
+          data-active={index === active ? "true" : "false"}
+          aria-hidden={index === active ? undefined : true}
+        >
+          <span className="bright-word">{word}</span>
+          <span className="bright-period">.</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Eyebrow({
   children,
   onDark = false,
@@ -37,23 +83,26 @@ export function Eyebrow({
   className?: string;
 }) {
   return (
-    <Badge
-      variant={onDark ? "onDark" : "soft"}
+    <span
       className={cn(
-        "w-fit max-w-full gap-2 whitespace-normal rounded-full px-3 py-1 text-left text-xs font-semibold uppercase leading-relaxed tracking-[0.12em]",
+        "inline-flex items-center gap-2.5 text-[0.68rem] font-semibold uppercase leading-relaxed tracking-[0.2em]",
+        onDark ? "text-gold" : "text-trust",
         className,
       )}
     >
-      <span aria-hidden="true" className="inline-block size-1.5 shrink-0 rotate-45 bg-current" />
+      <span aria-hidden="true" className="inline-block size-1.5 shrink-0 rotate-45 bg-action" />
       {children}
-    </Badge>
+    </span>
   );
 }
 
 export function Highlight({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <mark
-      className={cn("box-decoration-clone bg-action px-[0.1em] text-action-foreground", className)}
+      className={cn(
+        "box-decoration-clone bg-action px-[0.12em] py-[0.015em] text-action-foreground [text-shadow:none] [box-shadow:0_0_36px_-14px_var(--action)]",
+        className,
+      )}
     >
       {children}
     </mark>
@@ -85,25 +134,38 @@ export function PageHero({
   intro: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink text-paper">
+    <section className="relative isolate overflow-hidden bg-ink text-paper">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_20%,rgba(233,117,42,0.18),transparent_55%)]"
+        className="blueprint pointer-events-none absolute inset-0 opacity-70"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 -top-24 size-[26rem] rotate-45 border border-paper/10"
+        className="soft-pulse pointer-events-none absolute -right-40 -top-48 size-[38rem] rounded-full bg-[radial-gradient(circle,rgba(242,106,27,0.3),transparent_65%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-10 top-16 size-56 rotate-45 border border-action/30"
+        className="pointer-events-none absolute -bottom-56 left-[8%] size-[30rem] rounded-full bg-[radial-gradient(circle,rgba(125,182,232,0.16),transparent_65%)] blur-2xl"
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:py-24">
-        <Eyebrow onDark>{eyebrow}</Eyebrow>
-        <h1 className="mt-6 max-w-4xl text-balance font-serif text-4xl font-semibold leading-[1.05] tracking-[-0.02em] sm:text-5xl lg:text-6xl">
-          {withHighlight(title, highlight)}
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/70 sm:text-lg">{intro}</p>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[7%] top-1/2 hidden size-[23rem] -translate-y-1/2 rotate-45 border border-paper/10 lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[11%] top-1/2 hidden size-[15rem] -translate-y-1/2 rotate-45 border border-action/30 lg:block"
+      />
+      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-6 sm:py-24 lg:py-32">
+        <div className="max-w-4xl">
+          <Eyebrow onDark>{eyebrow}</Eyebrow>
+          <h1 className="mt-6 text-balance font-serif text-[2.55rem] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+            {withHighlight(title, highlight)}
+          </h1>
+          <p className="mt-7 max-w-2xl text-base leading-relaxed text-paper/70 sm:text-lg">
+            {intro}
+          </p>
+          <div aria-hidden="true" className="gold-rule mt-9 h-px w-28" />
+        </div>
       </div>
     </section>
   );
@@ -127,28 +189,43 @@ export function Section({
   return (
     <section
       className={cn(
-        "relative overflow-hidden py-16 sm:py-20 lg:py-24",
-        dark ? "bg-ink text-paper" : soft ? "bg-paper-2 text-ink" : "bg-paper text-ink",
+        "relative isolate overflow-hidden border-t border-paper/[0.06] py-20 sm:py-24 lg:py-28",
+        dark ? "bg-ink text-paper" : soft ? "bg-night-2 text-paper" : "bg-night text-paper",
       )}
     >
       {dark ? (
         <>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(233,117,42,0.14),transparent_55%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_84%_14%,rgba(242,106,27,0.2),transparent_55%)]"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 size-72 rotate-45 border border-paper/10"
+            className="pointer-events-none absolute -right-28 -top-24 size-80 rotate-45 border border-paper/10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-48 left-1/4 size-[28rem] rounded-full bg-[radial-gradient(circle,rgba(125,182,232,0.1),transparent_65%)] blur-2xl"
           />
         </>
-      ) : null}
+      ) : (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 h-72 w-72 bg-[radial-gradient(circle_at_top_right,rgba(242,106,27,0.1),transparent_65%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-28 top-1/3 size-80 rounded-full bg-[radial-gradient(circle,rgba(125,182,232,0.08),transparent_65%)] blur-2xl"
+          />
+        </>
+      )}
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6">
         <Eyebrow onDark={dark}>{eyebrow}</Eyebrow>
-        <h2 className="mt-4 max-w-3xl text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl lg:text-[2.6rem]">
+        <h2 className="mt-5 max-w-4xl text-balance font-serif text-[2rem] font-semibold leading-[1.06] tracking-[-0.025em] sm:text-[2.65rem] lg:text-[3.05rem]">
           {withHighlight(title, highlight)}
         </h2>
-        <div className="mt-10">{children}</div>
+        <div className="mt-10 sm:mt-12">{children}</div>
       </div>
     </section>
   );
@@ -200,32 +277,40 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <Card className="border-ink/10 shadow-xl shadow-ink/20">
+    <Card className="glass-panel rounded-xl border-paper/10 text-paper shadow-none">
       <form onSubmit={submit}>
-        <CardHeader>
-          <CardTitle className="font-serif text-2xl font-semibold leading-tight tracking-[-0.01em] text-ink">
+        <CardHeader className="p-6 sm:p-8">
+          <span
+            aria-hidden="true"
+            className="mb-3 inline-block h-px w-10 bg-gradient-to-r from-action to-gold"
+          />
+          <CardTitle className="font-serif text-2xl font-semibold leading-tight tracking-[-0.015em] text-paper sm:text-[1.75rem]">
             {compact ? "Ask us a question" : "Send us an enquiry"}
           </CardTitle>
-          <CardDescription className="leading-relaxed text-ink-soft">
+          <CardDescription className="mt-1 leading-relaxed text-paper/65">
             Fill this in and choose WhatsApp or email — your message opens ready for you to send.
           </CardDescription>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="px-6 pb-0 sm:px-8">
           <FieldGroup className="grid gap-4 sm:grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="parent-name">Parent name</FieldLabel>
+              <FieldLabel htmlFor="parent-name" className="text-paper/80">
+                Parent name
+              </FieldLabel>
               <Input
                 required
                 id="parent-name"
                 name="name"
                 autoComplete="name"
-                className="h-10"
+                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                 placeholder="Your full name"
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="phone-number">Phone number</FieldLabel>
+              <FieldLabel htmlFor="phone-number" className="text-paper/80">
+                Phone number
+              </FieldLabel>
               <Input
                 required
                 id="phone-number"
@@ -233,47 +318,69 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
                 inputMode="tel"
                 name="phone"
                 autoComplete="tel"
-                className="h-10"
+                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                 placeholder="+233 XX XXX XXXX"
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="email-address">
-                Email <span className="font-normal text-muted-foreground">(optional)</span>
+              <FieldLabel htmlFor="email-address" className="text-paper/80">
+                Email <span className="font-normal text-paper/60">(optional)</span>
               </FieldLabel>
               <Input
                 id="email-address"
                 type="email"
                 name="email"
                 autoComplete="email"
-                className="h-10"
+                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                 placeholder="you@example.com"
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="class-of-interest">Class of interest</FieldLabel>
+              <FieldLabel htmlFor="class-of-interest" className="text-paper/80">
+                Class of interest
+              </FieldLabel>
               <Select name="class" defaultValue="Early Childhood">
-                <SelectTrigger id="class-of-interest" className="h-10 w-full">
+                <SelectTrigger
+                  id="class-of-interest"
+                  className="h-11 w-full border-paper/15 bg-paper/[0.045] text-paper focus:border-action focus:ring-2 focus:ring-action/35"
+                >
                   <SelectValue placeholder="Choose a class" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="border-paper/15 bg-surface text-paper shadow-2xl shadow-black/50">
                   <SelectGroup>
-                    <SelectItem value="Early Childhood">Early Childhood</SelectItem>
-                    <SelectItem value="Basic School">Basic School</SelectItem>
-                    <SelectItem value="Not sure yet">Not sure yet</SelectItem>
+                    <SelectItem
+                      value="Early Childhood"
+                      className="focus:bg-action focus:text-action-foreground"
+                    >
+                      Early Childhood
+                    </SelectItem>
+                    <SelectItem
+                      value="Basic School"
+                      className="focus:bg-action focus:text-action-foreground"
+                    >
+                      Basic School
+                    </SelectItem>
+                    <SelectItem
+                      value="Not sure yet"
+                      className="focus:bg-action focus:text-action-foreground"
+                    >
+                      Not sure yet
+                    </SelectItem>
                   </SelectGroup>
                 </SelectContent>
               </Select>
             </Field>
             {!compact && (
               <Field className="sm:col-span-2">
-                <FieldLabel htmlFor="message">How can we help?</FieldLabel>
+                <FieldLabel htmlFor="message" className="text-paper/80">
+                  How can we help?
+                </FieldLabel>
                 <Textarea
                   required
                   id="message"
                   name="message"
                   rows={4}
-                  className="min-h-28 resize-none"
+                  className="min-h-28 resize-none border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                   placeholder="Tell us about your child and what you would like to know."
                 />
               </Field>
@@ -281,7 +388,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           </FieldGroup>
         </CardContent>
 
-        <CardFooter className="flex flex-col items-stretch gap-4">
+        <CardFooter className="flex flex-col items-stretch gap-4 p-6 sm:p-8">
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button
               type="submit"
@@ -304,12 +411,12 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           </div>
 
           {status ? (
-            <Alert role="status" className="border-growth/60 bg-tint">
+            <Alert role="status" className="border-growth/40 bg-growth/10 text-paper">
               <Check />
-              <AlertDescription className="leading-relaxed text-ink">{status}</AlertDescription>
+              <AlertDescription className="leading-relaxed text-paper">{status}</AlertDescription>
             </Alert>
           ) : (
-            <p className="text-xs leading-relaxed text-ink-soft">
+            <p className="text-xs leading-relaxed text-paper/60">
               Prefer to talk? Call or WhatsApp {PHONE_DISPLAY}.
             </p>
           )}
@@ -329,26 +436,30 @@ export function CtaBand({
   text?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink py-16 text-paper sm:py-20 lg:py-24">
+    <section className="relative isolate overflow-hidden bg-ink py-20 text-paper sm:py-24 lg:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_88%_25%,rgba(233,117,42,0.16),transparent_55%)]"
+        className="blueprint pointer-events-none absolute inset-0 opacity-60"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 size-80 rotate-45 border border-action/25"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_88%_22%,rgba(242,106,27,0.24),transparent_55%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-6 top-12 size-52 rotate-45 border border-paper/10"
+        className="pointer-events-none absolute -right-20 -top-24 size-80 rotate-45 border border-action/25"
       />
-      <div className="relative mx-auto grid max-w-7xl items-end gap-8 px-5 sm:px-6 lg:grid-cols-[1.4fr_auto]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-10 top-14 size-52 rotate-45 border border-paper/10"
+      />
+      <div className="relative mx-auto grid max-w-7xl items-end gap-10 px-5 sm:px-6 lg:grid-cols-[1.4fr_auto]">
         <div>
           <Eyebrow onDark>Visit Future Jewels School</Eyebrow>
-          <h2 className="mt-4 max-w-2xl text-balance font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl">
+          <h2 className="mt-5 max-w-3xl text-balance font-serif text-[2rem] font-semibold leading-[1.06] tracking-[-0.025em] sm:text-[2.65rem] lg:text-[3rem]">
             {withHighlight(title, highlight)}
           </h2>
-          <p className="mt-4 max-w-xl leading-relaxed text-paper/70">{text}</p>
+          <p className="mt-5 max-w-xl leading-relaxed text-paper/70">{text}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="brand" className="h-12 px-6 text-base">
@@ -373,7 +484,7 @@ export function WhatsAppButton() {
       asChild
       variant="brand"
       size="icon"
-      className="fixed bottom-24 right-4 z-40 size-12 rounded-full shadow-xl ring-4 ring-ink/10 lg:bottom-6 lg:right-6"
+      className="fixed bottom-7 right-7 z-40 hidden h-12 w-auto rounded-full px-5 shadow-2xl shadow-black/50 ring-1 ring-gold/40 lg:inline-flex"
     >
       <a
         href={WHATSAPP_URL}
@@ -383,6 +494,7 @@ export function WhatsAppButton() {
         title="Chat with us on WhatsApp"
       >
         <MessageCircle />
+        <span className="hidden text-sm font-semibold sm:inline">Chat with admissions</span>
       </a>
     </Button>
   );

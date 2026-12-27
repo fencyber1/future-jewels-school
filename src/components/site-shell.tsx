@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+﻿import { Link, useLocation } from "@tanstack/react-router";
 import {
   ChevronDown,
   Facebook,
@@ -82,7 +82,7 @@ function SchoolCrest({
   }
   const classes = [
     "shrink-0 object-contain",
-    plate ? "rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-white/15" : "",
+    plate ? "rounded-xl bg-paper p-1.5 shadow-lg shadow-black/30 ring-1 ring-paper/20" : "",
     className,
   ]
     .filter(Boolean)
@@ -104,35 +104,41 @@ const socials = [
   { label: "Instagram", href: INSTAGRAM_URL, icon: Instagram },
 ] as const;
 
+const navLinkClass =
+  "relative py-1 text-sm font-medium text-paper/65 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gradient-to-r after:from-action after:to-gold after:transition-transform after:duration-300 hover:text-paper hover:after:scale-x-100 data-[status=active]:text-gold data-[status=active]:after:scale-x-100";
+
+const menuItemClass =
+  "cursor-pointer rounded-lg px-2.5 py-2 text-paper/85 focus:bg-action/15 focus:text-gold [&_svg]:text-gold/80";
+
 export function SiteShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const crumbs = breadcrumbSchema(pathname);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-paper font-display text-ink">
+    <div className="min-h-screen overflow-x-clip bg-night font-display text-paper">
       <JsonLd data={schoolSchema} />
       {crumbs && <JsonLd data={crumbs} />}
 
-      <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-paper/10 bg-night/80 backdrop-blur-xl supports-[backdrop-filter]:bg-night/65">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-6">
-          <Link to="/" className="flex items-center gap-3 rounded-md">
-            <SchoolCrest alt="" className="size-12 sm:size-14" />
+          <Link to="/" className="flex items-center gap-3 rounded-lg">
+            <SchoolCrest alt="" plate className="size-11 sm:size-12" />
             <span className="leading-tight">
-              <span className="block font-serif text-lg font-semibold tracking-[-0.01em] sm:text-xl">
+              <span className="block font-serif text-lg font-semibold tracking-[-0.015em] text-paper sm:text-xl">
                 {SITE_NAME}
               </span>
-              <span className="mt-0.5 block text-[11px] font-medium text-ink-soft sm:text-xs">
+              <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.18em] text-gold/80 sm:text-[11px]">
                 {MOTTO}
               </span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
             {navigation.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="text-sm font-semibold text-ink-soft transition-colors hover:text-ink data-[status=active]:text-trust"
+                className={navLinkClass}
                 {...(item.to === "/" ? { activeOptions: { exact: true } } : {})}
               >
                 {item.label}
@@ -140,8 +146,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 lg:flex">
-            <Button asChild variant="ghost" size="icon" aria-label={`Call ${PHONE_DISPLAY}`}>
+          <div className="hidden items-center gap-1.5 lg:flex">
+            <Button
+              asChild
+              variant="ghost"
+              size="icon"
+              className="rounded-full text-paper/75 hover:bg-paper/10 hover:text-gold"
+              aria-label={`Call ${PHONE_DISPLAY}`}
+            >
               <a href={PHONE_HREF}>
                 <Phone />
               </a>
@@ -149,44 +161,47 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="brand" className="h-10 px-4">
+                <Button variant="brand" className="h-10 px-5">
                   Enquire <ChevronDown data-icon="inline-end" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64">
-                <DropdownMenuLabel className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              <DropdownMenuContent
+                align="end"
+                className="w-72 rounded-xl border-paper/15 bg-surface/95 p-2 text-paper shadow-2xl shadow-black/50 backdrop-blur-xl"
+              >
+                <DropdownMenuLabel className="px-2.5 pb-2 pt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
                   Talk to admissions
                 </DropdownMenuLabel>
                 <DropdownMenuGroup>
-                  <DropdownMenuItem asChild className="cursor-pointer">
+                  <DropdownMenuItem asChild className={menuItemClass}>
                     <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                       <MessageCircle /> WhatsApp us
                     </a>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer">
+                  <DropdownMenuItem asChild className={menuItemClass}>
                     <a href={PHONE_HREF}>
                       <Phone /> Call {PHONE_DISPLAY}
                     </a>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer">
+                  <DropdownMenuItem asChild className={menuItemClass}>
                     <a href={`mailto:${SITE_EMAIL}`}>
                       <Mail /> Email admissions
                     </a>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer">
+                  <DropdownMenuItem asChild className={menuItemClass}>
                     <a href={MAPS_URL} target="_blank" rel="noreferrer">
                       <MapPin /> Get directions
                     </a>
                   </DropdownMenuItem>
                 </DropdownMenuGroup>
-                <DropdownMenuSeparator />
+                <DropdownMenuSeparator className="my-1.5 bg-paper/10" />
                 <DropdownMenuGroup>
-                  <DropdownMenuItem asChild className="cursor-pointer">
+                  <DropdownMenuItem asChild className={menuItemClass}>
                     <Link to="/admissions">
                       <GraduationCap /> Admissions steps
                     </Link>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer">
+                  <DropdownMenuItem asChild className={menuItemClass}>
                     <Link to="/contact">
                       <Send /> Contact page
                     </Link>
@@ -207,13 +222,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-[88%] overflow-y-auto">
+            <SheetContent className="w-[88%] overflow-y-auto border-paper/10 bg-night-2 text-paper">
               <SheetHeader className="text-left">
-                <SchoolCrest alt="" className="size-12" />
-                <SheetTitle className="mt-2 font-serif text-2xl font-semibold text-ink">
+                <SchoolCrest alt="" plate className="size-12" />
+                <SheetTitle className="mt-2 font-serif text-2xl font-semibold text-paper">
                   {SITE_NAME}
                 </SheetTitle>
-                <SheetDescription className="leading-relaxed text-ink-soft">
+                <SheetDescription className="leading-relaxed text-paper/60">
                   {MOTTO}. Explore our school or reach admissions directly.
                 </SheetDescription>
               </SheetHeader>
@@ -223,12 +238,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
                     <SheetClose asChild>
                       <Link
                         to={item.to}
-                        className="py-3.5 text-base font-semibold text-ink transition-colors hover:text-trust data-[status=active]:text-trust"
+                        className="py-3.5 text-base font-semibold text-paper transition-colors hover:text-gold data-[status=active]:text-gold"
                       >
                         {item.label}
                       </Link>
                     </SheetClose>
-                    {index < navigation.length - 1 ? <Separator className="bg-ink/10" /> : null}
+                    {index < navigation.length - 1 ? <Separator className="bg-paper/10" /> : null}
                   </Fragment>
                 ))}
               </nav>
@@ -251,21 +266,40 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       {children}
 
-      <footer className="bg-ink pb-24 text-paper/70 lg:pb-0">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-[1.25fr_0.75fr_1fr]">
+      <footer className="relative isolate overflow-hidden bg-ink pb-24 text-paper/65 lg:pb-0">
+        <div
+          aria-hidden="true"
+          className="blueprint pointer-events-none absolute inset-0 opacity-60"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-40 right-[-6rem] size-[28rem] rotate-45 border border-paper/[0.07]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 right-10 size-[18rem] rotate-45 border border-action/15"
+        />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-6 md:grid-cols-[1.25fr_0.65fr_1.1fr] md:py-20">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3.5">
               <SchoolCrest plate className="size-14 sm:size-16" />
-              <span className="font-serif text-xl font-semibold text-paper">{SITE_NAME}</span>
+              <div>
+                <span className="block font-serif text-xl font-semibold text-paper">
+                  {SITE_NAME}
+                </span>
+                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold/80">
+                  Kwabenya · Accra
+                </span>
+              </div>
             </div>
-            <p className="mt-5 max-w-sm font-serif text-2xl italic leading-snug text-paper">
-              “{MOTTO}.”
+            <p className="mt-6 max-w-sm font-serif text-[1.7rem] italic leading-snug text-paper">
+              “Our future is <span className="text-gold">bright.</span>”
             </p>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-paper/55">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/60">
               A Christian-based early childhood and basic school in Franco Estates, Kwabenya — where
               every child is a jewel with extraordinary potential waiting to shine.
             </p>
-            <div className="mt-5 flex items-center gap-2">
+            <div className="mt-6 flex items-center gap-2">
               {socials.map(({ label, href, icon: Icon }) => (
                 <Button
                   key={label}
@@ -284,13 +318,15 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-action">Explore</p>
-            <div className="mt-4 flex flex-col gap-2.5 text-sm">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+              Explore
+            </p>
+            <div className="mt-5 flex flex-col gap-3 text-sm">
               {navigation.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="w-fit transition-colors hover:text-paper"
+                  className="w-fit text-paper/65 transition-colors hover:text-paper"
                 >
                   {item.label}
                 </Link>
@@ -299,37 +335,43 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-action">Contact</p>
-            <div className="mt-4 flex flex-col gap-3 text-sm">
-              <a href={PHONE_HREF} className="flex items-center gap-2 hover:text-paper">
-                <Phone className="size-4 shrink-0" /> {PHONE_DISPLAY}
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+              Contact
+            </p>
+            <div className="mt-5 flex flex-col gap-3.5 text-sm">
+              <a href={PHONE_HREF} className="flex items-center gap-2.5 hover:text-paper">
+                <Phone className="size-4 shrink-0 text-action" /> {PHONE_DISPLAY}
               </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 hover:text-paper"
+                className="flex items-center gap-2.5 hover:text-paper"
               >
-                <MessageCircle className="size-4 shrink-0" /> WhatsApp us
+                <MessageCircle className="size-4 shrink-0 text-action" /> WhatsApp us
               </a>
-              <a href={`mailto:${SITE_EMAIL}`} className="flex items-center gap-2 hover:text-paper">
-                <Mail className="size-4 shrink-0" /> {SITE_EMAIL}
+              <a
+                href={`mailto:${SITE_EMAIL}`}
+                className="flex items-center gap-2.5 hover:text-paper"
+              >
+                <Mail className="size-4 shrink-0 text-action" /> {SITE_EMAIL}
               </a>
               <a
                 href={MAPS_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-start gap-2 hover:text-paper"
+                className="flex items-start gap-2.5 hover:text-paper"
               >
-                <MapPin className="mt-0.5 size-4 shrink-0" /> <span>{ADDRESS_LONG}</span>
+                <MapPin className="mt-0.5 size-4 shrink-0 text-action" />{" "}
+                <span>{ADDRESS_LONG}</span>
               </a>
-              <p className="text-xs leading-relaxed text-paper/65">{VISIT_NOTE}</p>
+              <p className="text-xs leading-relaxed text-paper/60">{VISIT_NOTE}</p>
             </div>
           </div>
         </div>
 
-        <Separator className="bg-paper/10" />
-        <div className="px-5 py-5 text-xs text-paper/65 sm:px-6">
+        <Separator className="relative bg-paper/10" />
+        <div className="relative px-5 py-5 text-xs text-paper/60 sm:px-6">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row sm:pr-16">
             <span>
               © 2026 {SITE_NAME} · {ADDRESS_SHORT}
@@ -346,7 +388,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-paper/10 bg-night/90 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-md gap-2">
           <Button asChild variant="outline" size="icon" className="size-11 shrink-0">
             <a href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>

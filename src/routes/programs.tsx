@@ -1,17 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, Cpu, Info, MessageCircle, Phone, Sprout } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CtaBand, PageHero, Section } from "@/components/school-shared";
 import { PHONE_DISPLAY, PHONE_HREF, SITE_EMAIL, WHATSAPP_URL, seoPage } from "@/lib/seo";
@@ -112,59 +104,86 @@ function Programs() {
       >
         <Tabs defaultValue="early-childhood" className="flex flex-col gap-6">
           <TabsList
-            className="h-auto w-full flex-col items-stretch justify-start gap-1 rounded-xl bg-muted p-1.5 sm:flex-row"
+            className="h-auto w-full flex-col items-stretch justify-start gap-1 rounded-2xl border border-paper/10 bg-night-2/80 p-1.5 backdrop-blur sm:flex-row"
             aria-label="Learning pathways"
           >
-            {pathways.map(({ value, icon: Icon, name }) => (
+            {pathways.map(({ value, icon: Icon, name }, index) => (
               <TabsTrigger
                 key={value}
                 value={value}
-                className="flex-1 gap-2 whitespace-normal rounded-lg px-4 py-3 text-left text-sm font-semibold text-muted-foreground transition-all hover:text-ink data-[state=active]:bg-card data-[state=active]:text-ink sm:justify-center sm:text-center [&_svg]:size-4 [&_svg]:shrink-0"
+                className="group relative flex-1 gap-2.5 whitespace-normal rounded-xl px-4 py-3.5 text-left text-sm font-semibold text-paper/60 transition-all hover:bg-paper/[0.04] hover:text-paper data-[state=active]:bg-surface data-[state=active]:text-paper data-[state=active]:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] sm:justify-center sm:text-center [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-trust data-[state=active]:[&_svg]:text-gold"
               >
+                <span className="hidden font-serif text-xs italic text-paper/65 lg:inline">
+                  0{index + 1}
+                </span>
                 <Icon aria-hidden="true" />
                 <span>{name}</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-5 bottom-0 h-0.5 origin-center scale-x-0 rounded-full bg-gradient-to-r from-action to-gold transition-transform duration-300 group-data-[state=active]:scale-x-100"
+                />
               </TabsTrigger>
             ))}
           </TabsList>
 
-          {pathways.map(({ value, icon: Icon, name, tagline, text, items }) => (
+          {pathways.map(({ value, icon: Icon, name, tagline, text, items }, index) => (
             <TabsContent
               key={value}
               value={value}
               forceMount
               className="mt-0 data-[state=inactive]:hidden"
             >
-              <Card className="border-ink/10 bg-card shadow-sm">
-                <CardHeader className="gap-4 space-y-0">
-                  <span className="grid size-12 place-items-center rounded-xl bg-tint text-trust">
-                    <Icon className="size-6" aria-hidden="true" />
-                  </span>
-                  <div className="flex flex-col gap-1.5">
-                    <CardDescription className="text-sm font-semibold text-trust">
+              <Card className="glass-panel facet rounded-none border-paper/10 text-paper shadow-none">
+                <CardHeader className="gap-5 space-y-0 p-6 sm:p-8 lg:p-10">
+                  <div className="flex items-start justify-between gap-6">
+                    <span className="grid size-13 place-items-center rounded-full border border-action/30 bg-action/10 text-gold">
+                      <Icon className="size-6" aria-hidden="true" />
+                    </span>
+                    <span className="font-serif text-5xl italic leading-none text-paper/40 sm:text-6xl">
+                      0{index + 1}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
                       {tagline}
-                    </CardDescription>
-                    <CardTitle className="font-serif text-2xl font-semibold leading-tight tracking-normal text-ink sm:text-3xl">
+                    </p>
+                    <CardTitle className="font-serif text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-paper sm:text-4xl">
                       {name}
                     </CardTitle>
                   </div>
                 </CardHeader>
-                <CardContent className="flex flex-col gap-6">
-                  <p className="max-w-3xl leading-relaxed text-ink-soft">{text}</p>
-                  <Separator />
-                  <ul className="grid gap-x-8 gap-y-3 text-sm text-ink sm:grid-cols-2">
-                    {items.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 inline-block size-1.5 shrink-0 rotate-45 bg-action"
-                        />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+
+                <CardContent className="flex flex-col gap-7 px-6 pb-8 sm:px-8 lg:px-10">
+                  <p className="max-w-3xl text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
+                    {text}
+                  </p>
+                  <div className="hairline h-px w-full" />
+                  <div>
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-paper/65">
+                      What this includes
+                    </p>
+                    <ul className="mt-4 grid gap-x-10 gap-y-3 text-sm text-paper/85 sm:grid-cols-2">
+                      {items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 border-b border-paper/[0.07] pb-3 last:border-b-0 sm:last:border-b"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 inline-block size-1.5 shrink-0 rotate-45 bg-action"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </CardContent>
-                <CardFooter>
-                  <Button asChild variant="brand" className="h-10 px-4">
+
+                <CardFooter className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 px-6 py-5 sm:px-8 lg:px-10">
+                  <span className="text-xs leading-relaxed text-paper/60">
+                    Availability, placement and current fees are confirmed directly by the school.
+                  </span>
+                  <Button asChild variant="brand" className="h-11 px-5">
                     <Link to="/contact">
                       Ask about admissions <ArrowRight data-icon="inline-end" />
                     </Link>
@@ -182,34 +201,39 @@ function Programs() {
         title="Four commitments behind every lesson."
         highlight="every lesson."
       >
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map(({ title, text }) => (
-            <Card
-              key={title}
-              className="h-full border-ink/10 bg-surface shadow-sm transition-shadow hover:shadow-lg"
-            >
-              <CardHeader className="space-y-3">
-                <span aria-hidden="true" className="inline-block size-3 rotate-45 bg-action" />
-                <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
-                  {title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
-              </CardContent>
-            </Card>
+        <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map(({ title, text }, index) => (
+            <article key={title} className="group relative border-t border-paper/10 pt-6">
+              <span
+                aria-hidden="true"
+                className="absolute -top-px left-0 h-px w-14 bg-gradient-to-r from-action to-gold transition-all duration-500 group-hover:w-28"
+              />
+              <div className="flex items-center justify-between gap-4">
+                <span
+                  aria-hidden="true"
+                  className="inline-block size-2.5 rotate-45 bg-action transition-transform duration-300 group-hover:rotate-[135deg]"
+                />
+                <span className="font-serif text-2xl italic leading-none text-paper/45">
+                  0{index + 1}
+                </span>
+              </div>
+              <h3 className="mt-5 font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper">
+                {title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-paper/60">{text}</p>
+            </article>
           ))}
         </div>
       </Section>
 
       <Section eyebrow="Good to know" title="Classes, placement and fees." highlight="placement">
-        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
-          <Alert className="border-action/30 bg-tint">
-            <Info aria-hidden="true" />
-            <AlertTitle className="font-serif text-lg font-semibold tracking-normal text-ink">
+        <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+          <Alert className="facet relative overflow-hidden rounded-none border-action/30 bg-tint p-6 sm:p-8">
+            <Info aria-hidden="true" className="text-gold" />
+            <AlertTitle className="font-serif text-2xl font-semibold tracking-[-0.01em] text-paper">
               Every family's needs are different
             </AlertTitle>
-            <AlertDescription className="mt-1 leading-relaxed text-ink-soft">
+            <AlertDescription className="mt-3 leading-relaxed text-paper/70">
               <p>
                 Class availability, placement and fees can change through the year. Call, WhatsApp
                 or email us and we will confirm which classes currently have space, how placement
@@ -218,7 +242,7 @@ function Programs() {
               <p className="mt-3">
                 Email{" "}
                 <a
-                  className="font-semibold text-trust underline decoration-action/50 underline-offset-4 hover:decoration-action"
+                  className="font-semibold text-gold underline decoration-gold/40 underline-offset-4 transition-colors hover:decoration-gold"
                   href={`mailto:${SITE_EMAIL}`}
                 >
                   {SITE_EMAIL}

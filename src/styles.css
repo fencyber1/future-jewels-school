@@ -5,11 +5,11 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Future Jewels School design system — "brilliant cut".
- * Palette is drawn from the school's logo: brand orange (#F26A1B), jewel grey
- * (#7A7A7A) and a crisp paper white, anchored by deep charcoal ink. Deeper
- * orange tones carry small text on light surfaces, and dark button text on
- * orange keeps the primary action readable (WCAG AA).
+ * Future Jewels School design system — "Jewel at Dusk".
+ * Drawn from the school facade after sunset: midnight navy shadows, warm cream
+ * trim, school orange from the crest, window blue and champagne gold light.
+ * Orange actions always carry dark ink text; cream or cream-mixed text sits on
+ * navy so every surface pair clears WCAG AA.
  */
 
 @theme inline {
@@ -66,93 +66,83 @@
   --color-paper-2: var(--paper-2);
   --color-surface: var(--surface);
   --color-tint: var(--tint);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-window: var(--window);
+  --color-gold: var(--gold);
 }
 
 :root {
-  --radius: 0.5rem;
-  --ink: oklch(0.238 0.013 258.4);
-  --ink-soft: oklch(0.487 0.015 255.6);
-  --trust: oklch(0.52 0.141 45.4);
-  --trust-deep: oklch(0.464 0.124 45.5);
-  --growth: oklch(0.78 0.12 62);
+  --radius: 0.75rem;
+
+  /* Text & ink */
+  --paper: oklch(0.957 0.012 86);
+  --ink: oklch(0.112 0.024 260);
+  --ink-soft: oklch(0.78 0.026 250);
+
+  /* Brand & light accents */
   --action: oklch(0.682 0.186 44.8);
-  --action-foreground: oklch(0.225 0.02 55);
-  --paper: oklch(0.968 0.003 250);
-  --paper-2: oklch(0.94 0.004 250);
-  --surface: oklch(0.996 0.001 250);
-  --tint: oklch(0.955 0.027 62);
-  --background: var(--paper);
-  --foreground: var(--ink);
+  --action-foreground: oklch(0.19 0.024 50);
+  --trust: oklch(0.82 0.108 76);
+  --trust-deep: oklch(0.72 0.145 55);
+  --growth: oklch(0.8 0.105 155);
+  --window: oklch(0.76 0.082 240);
+  --gold: oklch(0.86 0.1 82);
+
+  /* Night surfaces */
+  --night: oklch(0.135 0.026 258);
+  --night-2: oklch(0.168 0.028 258);
+  --paper-2: oklch(0.18 0.028 258);
+  --surface: oklch(0.194 0.03 256);
+  --tint: oklch(0.218 0.032 58);
+
+  --background: var(--night);
+  --foreground: var(--paper);
   --card: var(--surface);
-  --card-foreground: var(--ink);
-  --popover: var(--surface);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--paper-2);
-  --secondary-foreground: var(--ink);
-  --muted: var(--paper-2);
+  --card-foreground: var(--paper);
+  --popover: oklch(0.185 0.03 256);
+  --popover-foreground: var(--paper);
+  --primary: var(--action);
+  --primary-foreground: var(--action-foreground);
+  --secondary: oklch(0.245 0.03 256);
+  --secondary-foreground: var(--paper);
+  --muted: oklch(0.225 0.028 256);
   --muted-foreground: var(--ink-soft);
   --accent: var(--action);
   --accent-foreground: var(--action-foreground);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.87 0.006 250);
-  --input: oklch(0.87 0.006 250);
-  --ring: var(--action);
+  --destructive: oklch(0.65 0.19 25);
+  --destructive-foreground: var(--paper);
+  --border: oklch(0.84 0.02 250 / 14%);
+  --input: oklch(0.86 0.02 250 / 18%);
+  --ring: var(--gold);
   --chart-1: oklch(0.682 0.186 44.8);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --chart-2: oklch(0.76 0.082 240);
+  --chart-3: oklch(0.86 0.1 82);
+  --chart-4: oklch(0.8 0.105 155);
+  --chart-5: oklch(0.72 0.145 55);
+  --sidebar: var(--night-2);
+  --sidebar-foreground: var(--paper);
+  --sidebar-primary: var(--action);
+  --sidebar-primary-foreground: var(--action-foreground);
+  --sidebar-accent: var(--surface);
+  --sidebar-accent-foreground: var(--paper);
+  --sidebar-border: oklch(0.84 0.02 250 / 12%);
+  --sidebar-ring: var(--gold);
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  color-scheme: dark;
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background-color: var(--night);
   }
 
   body {
@@ -161,20 +151,38 @@
     font-family: var(--font-display);
     letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  html {
-    scroll-behavior: smooth;
+  h1,
+  h2,
+  h3 {
+    font-optical-sizing: auto;
   }
 
   :focus-visible {
-    outline: 2px solid var(--action);
+    outline: 2px solid var(--gold);
     outline-offset: 3px;
   }
 
   ::selection {
     background-color: var(--action);
     color: var(--action-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--night);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--night);
+    border-radius: 999px;
+    background: oklch(0.42 0.03 255);
   }
 }
 
@@ -185,9 +193,45 @@
   }
 
   .facet-sm {
-    clip-path: polygon(0 0, calc(100% - 0.65rem) 0, 100% 0.65rem, 100% 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - 0.7rem) 0, 100% 0.7rem, 100% 100%, 0 100%);
+  }
+
+  /* Smoked-glass surface for forms, nav and feature plates. */
+  .glass-panel {
+    background:
+      linear-gradient(145deg, oklch(0.27 0.035 256 / 78%), oklch(0.165 0.028 258 / 88%)),
+      var(--surface);
+    border: 1px solid oklch(0.9 0.02 250 / 12%);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 8%),
+      0 32px 80px -36px oklch(0.04 0.02 260 / 80%);
+    backdrop-filter: blur(18px);
+  }
+
+  .hairline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.86 0.02 250 / 24%) 18%,
+      oklch(0.86 0.02 250 / 24%) 82%,
+      transparent
+    );
+  }
+
+  .blueprint {
+    background-image:
+      linear-gradient(oklch(0.85 0.03 250 / 4.5%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.85 0.03 250 / 4.5%) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+  }
+
+  .gold-rule {
+    background: linear-gradient(90deg, var(--action), var(--gold), transparent);
   }
 }
+
+/* ---------- Brand light: gem + rotating word ---------- */
 
 @keyframes gem-turn {
   from {
@@ -204,13 +248,13 @@
     opacity: 0.55;
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.9;
   }
 }
 
 .gem-turn {
   transform-origin: center;
-  animation: gem-turn 140s linear infinite;
+  animation: gem-turn 110s linear infinite;
 }
 
 .gem-glow {
@@ -220,7 +264,7 @@
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -229,11 +273,94 @@
 }
 
 .rise-in {
-  animation: rise-in 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  animation: rise-in 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) both;
 }
 
 .rise-in-late {
-  animation: rise-in 0.7s cubic-bezier(0.22, 0.8, 0.3, 1) 0.12s both;
+  animation: rise-in 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.14s both;
+}
+
+/* Five-word hero rotator. All words share one grid cell so width never jumps. */
+.bright-rotator {
+  display: inline-grid;
+  align-items: baseline;
+  overflow: visible;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.bright-item {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.16em);
+  filter: blur(7px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 0.8, 0.3, 1),
+    transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1),
+    filter 0.5s ease,
+    visibility 0s linear 0.55s;
+}
+
+.bright-item[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  filter: blur(0);
+  transition-delay: 0s;
+}
+
+.bright-word {
+  font-style: italic;
+  background: linear-gradient(
+    100deg,
+    var(--gold) 0%,
+    oklch(0.83 0.13 64) 18%,
+    oklch(0.97 0.055 92) 34%,
+    var(--action) 50%,
+    var(--gold) 68%,
+    oklch(0.9 0.09 76) 84%,
+    var(--gold) 100%
+  );
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.03em;
+  filter: drop-shadow(0 0 20px oklch(0.72 0.16 55 / 28%));
+  animation: bright-shimmer 5.6s linear infinite;
+}
+
+.bright-period {
+  color: var(--paper);
+}
+
+@keyframes bright-shimmer {
+  from {
+    background-position: 110% 50%;
+  }
+  to {
+    background-position: -120% 50%;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+}
+
+.soft-pulse {
+  animation: soft-pulse 10s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -244,5 +371,14 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .bright-word {
+    background-position: 28% 50%;
+  }
+
+  .bright-item {
+    filter: none;
+    transform: none;
   }
 }

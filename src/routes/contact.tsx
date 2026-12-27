@@ -1,16 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { ContactForm, PageHero, Section } from "@/components/school-shared";
 import {
   ADDRESS_LONG,
@@ -88,33 +79,40 @@ function Contact() {
         highlight="reach us."
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ icon: Icon, title, value, note, href, external }) => (
+          {cards.map(({ icon: Icon, title, value, note, href, external }, index) => (
             <a
               key={title}
               href={href}
               {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="group block h-full rounded-none"
+              className="group block h-full outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-night"
             >
-              <Card className="facet h-full rounded-none border-ink/10 bg-card shadow-none transition-colors group-hover:border-action/50">
-                <CardHeader className="space-y-4">
-                  <div className="flex items-start justify-between">
-                    <span className="grid size-11 place-items-center rounded-lg bg-tint text-trust">
-                      <Icon className="size-5" aria-hidden="true" />
+              <article className="glass-panel facet relative flex h-full flex-col overflow-hidden rounded-none p-6 transition-colors duration-300 group-hover:border-gold/40 sm:p-7">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-px w-0 bg-gradient-to-r from-action to-gold transition-all duration-500 group-hover:w-full"
+                />
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid size-11 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="font-serif text-2xl italic leading-none text-paper/45">
+                      0{index + 1}
                     </span>
                     <ArrowUpRight
-                      className="size-5 text-ink/30 transition-colors group-hover:text-trust"
+                      className="size-5 text-paper/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
                       aria-hidden="true"
                     />
                   </div>
-                  <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
-                    {title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="break-words text-sm font-semibold text-ink">{value}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">{note}</p>
-                </CardContent>
-              </Card>
+                </div>
+                <h3 className="mt-6 font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper">
+                  {title}
+                </h3>
+                <p className="mt-2 break-words text-sm font-semibold leading-relaxed text-paper/85">
+                  {value}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-paper/65">{note}</p>
+              </article>
             </a>
           ))}
         </div>
@@ -126,29 +124,32 @@ function Contact() {
         title="Franco Estates, off the ACP–Kwabenya Road."
         highlight="Franco Estates"
       >
-        <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <Card className="border-ink/10 bg-card shadow-sm">
-            <CardHeader className="space-y-3">
-              <span className="grid size-11 place-items-center rounded-lg bg-tint text-trust">
+        <div className="grid items-stretch gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <article className="facet relative flex flex-col overflow-hidden rounded-none border border-paper/10 bg-night-2 p-7 sm:p-9">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-12 -top-14 size-40 rotate-45 border border-paper/[0.07]"
+            />
+            <div className="relative">
+              <span className="grid size-11 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
                 <MapPin className="size-5" aria-hidden="true" />
               </span>
-              <CardTitle className="font-serif text-2xl font-semibold tracking-normal text-ink">
+              <h3 className="mt-5 font-serif text-2xl font-semibold tracking-[-0.015em] text-paper">
                 {SITE_NAME}
-              </CardTitle>
-              <CardDescription className="text-sm leading-relaxed text-ink-soft">
-                {ADDRESS_LONG}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4">
-              <Separator />
-              <p className="text-sm font-semibold text-ink">Near the ACP roofing tiles junction</p>
-              <p className="text-sm leading-relaxed text-ink-soft">{VISIT_NOTE}</p>
-            </CardContent>
-            <CardFooter className="flex flex-wrap gap-3">
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-paper/65">{ADDRESS_LONG}</p>
+            </div>
+            <div className="relative mt-6 flex flex-1 flex-col gap-3 border-t border-paper/10 pt-5">
+              <p className="text-sm font-semibold text-paper">
+                Near the ACP roofing tiles junction
+              </p>
+              <p className="text-sm leading-relaxed text-paper/60">{VISIT_NOTE}</p>
+            </div>
+            <div className="relative mt-7 flex flex-wrap gap-3">
               <Button
                 asChild
                 variant="brand"
-                className="h-auto min-h-10 whitespace-normal px-4 py-2"
+                className="h-auto min-h-11 whitespace-normal px-5 py-2.5"
               >
                 <a href={MAPS_URL} target="_blank" rel="noreferrer">
                   Get directions on Google Maps <ArrowUpRight data-icon="inline-end" />
@@ -157,15 +158,16 @@ function Contact() {
               <Button
                 asChild
                 variant="outline"
-                className="h-auto min-h-10 whitespace-normal px-4 py-2"
+                className="h-auto min-h-11 whitespace-normal px-5 py-2.5"
               >
                 <a href={PHONE_HREF}>
                   <Phone data-icon="inline-start" /> Call {PHONE_DISPLAY}
                 </a>
               </Button>
-            </CardFooter>
-          </Card>
-          <Card className="facet overflow-hidden rounded-none border-ink/10 bg-card shadow-none">
+            </div>
+          </article>
+
+          <div className="facet relative overflow-hidden rounded-none border border-paper/10 bg-surface p-1.5 shadow-2xl shadow-black/40">
             <iframe
               title="Map showing Future Jewels School, Franco Estates, Kwabenya, Accra"
               src={MAP_EMBED_URL}
@@ -173,46 +175,84 @@ function Contact() {
               height="400"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block h-[400px] w-full border-0"
+              className="block h-full min-h-[24rem] w-full border-0 brightness-[0.88] contrast-[0.92] grayscale-[0.15] hue-rotate-180 invert-[0.9] saturate-[0.72]"
             />
-          </Card>
+          </div>
         </div>
       </Section>
 
       <Section dark eyebrow="Send an enquiry" title="How can we help?" highlight="we help?">
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
-            <p className="max-w-lg leading-relaxed text-paper/70">
+            <p className="max-w-lg text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
               Ask about class availability, programmes, fees or visiting the school. Fill in the
               form and choose WhatsApp or email — your message opens in the app ready for you to
               send.
             </p>
-            <div className="mt-7 flex flex-col gap-3 text-sm">
+            <div className="mt-8 flex flex-col gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10">
               <a
                 href={PHONE_HREF}
-                className="flex items-center gap-3 text-paper transition-colors hover:text-action"
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
               >
-                <Phone className="size-4 shrink-0 text-action" aria-hidden="true" /> {PHONE_DISPLAY}
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Phone className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    Call
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
+                    {PHONE_DISPLAY}
+                  </span>
+                </span>
               </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-paper transition-colors hover:text-action"
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
               >
-                <MessageCircle className="size-4 shrink-0 text-action" aria-hidden="true" />{" "}
-                WhatsApp us
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    WhatsApp
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
+                    Message admissions
+                  </span>
+                </span>
               </a>
               <a
                 href={`mailto:${SITE_EMAIL}`}
-                className="flex items-center gap-3 break-all text-paper transition-colors hover:text-action"
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
               >
-                <Mail className="size-4 shrink-0 text-action" aria-hidden="true" /> {SITE_EMAIL}
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Mail className="size-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    Email
+                  </span>
+                  <span className="mt-0.5 block break-all text-sm font-semibold transition-colors group-hover:text-gold">
+                    {SITE_EMAIL}
+                  </span>
+                </span>
               </a>
-              <p className="flex items-start gap-3 text-paper/75">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-action" aria-hidden="true" />{" "}
-                {ADDRESS_SHORT}
-              </p>
+              <div className="flex items-start gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <MapPin className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    Visit
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold leading-relaxed">
+                    {ADDRESS_SHORT}
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
           <ContactForm />

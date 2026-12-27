@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { Info, Mail, MessageCircle, Phone } from "lucide-react";
 
 import {
@@ -8,8 +8,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ContactForm, PageHero, Section } from "@/components/school-shared";
 import {
   JsonLd,
@@ -67,34 +65,40 @@ function Admissions() {
         title="Four straightforward steps."
         highlight="straightforward steps."
       >
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative grid gap-y-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-x-6">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 right-0 top-[0.92rem] hidden h-px bg-gradient-to-r from-action/60 via-paper/15 to-paper/5 lg:block"
+          />
           {steps.map((step, index) => (
-            <li key={step.title} className="h-full">
-              <Card className="facet h-full rounded-none border-ink/10 bg-card">
-                <CardHeader className="space-y-4">
-                  <Badge
-                    variant="brand"
-                    className="w-fit rounded-full px-3 py-1 font-serif text-sm font-semibold italic"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </Badge>
-                  <CardTitle className="font-serif text-xl font-semibold leading-snug tracking-normal text-ink">
-                    {step.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm leading-relaxed text-ink-soft">{step.text}</p>
-                </CardContent>
-              </Card>
+            <li key={step.title} className="relative lg:pt-0">
+              <div className="relative flex items-center gap-4">
+                <span className="relative z-10 grid size-8 place-items-center border border-action/40 bg-night">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block size-2 rotate-45 bg-action shadow-[0_0_16px_var(--action)]"
+                  />
+                </span>
+                <span className="font-serif text-5xl font-semibold italic leading-none tracking-[-0.03em] text-paper/45 lg:text-6xl">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <div className="mt-5 border-t border-paper/10 pt-5">
+                <h3 className="font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper sm:text-2xl">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-paper/65">{step.text}</p>
+              </div>
             </li>
           ))}
         </ol>
-        <Alert className="mt-8 max-w-3xl border-action/30 bg-tint">
-          <Info aria-hidden="true" />
-          <AlertTitle className="font-serif text-lg font-semibold tracking-normal text-ink">
+
+        <Alert className="facet relative mt-12 max-w-3xl overflow-hidden rounded-none border-action/30 bg-tint p-6 sm:p-8">
+          <Info aria-hidden="true" className="text-gold" />
+          <AlertTitle className="font-serif text-2xl font-semibold tracking-[-0.01em] text-paper">
             Good to know
           </AlertTitle>
-          <AlertDescription className="mt-1 leading-relaxed text-ink-soft">
+          <AlertDescription className="mt-3 leading-relaxed text-paper/70">
             <p>
               Class availability, placement and fees are confirmed directly by the school, so you
               always have current information before you apply. Call or WhatsApp {PHONE_DISPLAY} to
@@ -111,22 +115,32 @@ function Admissions() {
         highlight="answered."
       >
         <JsonLd data={faqSchema} />
-        <Card className="max-w-3xl border-ink/10 bg-card shadow-sm">
-          <CardContent className="p-2 sm:p-3">
-            <Accordion type="single" collapsible defaultValue={faqItems[0].q}>
-              {faqItems.map(({ q, a }) => (
-                <AccordionItem key={q} value={q} className="border-ink/10 last:border-b-0">
-                  <AccordionTrigger className="gap-4 px-3 py-4 text-left font-serif text-lg font-semibold leading-snug text-ink hover:no-underline sm:px-4">
+        <div className="glass-panel max-w-4xl overflow-hidden rounded-none">
+          <Accordion type="single" collapsible defaultValue={faqItems[0].q}>
+            {faqItems.map(({ q, a }, index) => (
+              <AccordionItem
+                key={q}
+                value={q}
+                className="border-paper/10 px-5 last:border-b-0 sm:px-8"
+              >
+                <AccordionTrigger className="group gap-5 py-5 text-left font-serif text-lg font-semibold leading-snug tracking-[-0.005em] text-paper transition-colors hover:text-gold hover:no-underline sm:py-6 sm:text-xl [&>svg]:text-gold/80">
+                  <span className="flex items-baseline gap-4">
+                    <span
+                      aria-hidden="true"
+                      className="hidden font-serif text-sm italic text-paper/60 sm:inline"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                     {q}
-                  </AccordionTrigger>
-                  <AccordionContent className="px-3 pb-5 pt-0 text-sm leading-relaxed text-ink-soft sm:px-4">
-                    {a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </CardContent>
-        </Card>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-6 pl-0 pr-2 text-sm leading-relaxed text-paper/70 sm:pl-9 sm:text-[0.95rem]">
+                  {a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
       </Section>
 
       <Section
@@ -135,34 +149,63 @@ function Admissions() {
         title="Tell us about your child."
         highlight="your child."
       >
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr]">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
           <div>
-            <p className="max-w-lg leading-relaxed text-paper/70">
+            <p className="max-w-lg text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
               The quickest way to get answers about class availability, fees or a visit is to
               message or call us directly. You can also use the form and your message will open in
               WhatsApp or your email app, ready to send.
             </p>
-            <div className="mt-7 flex flex-col gap-3 text-sm">
+            <div className="mt-8 flex flex-col gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10">
               <a
                 href={PHONE_HREF}
-                className="flex items-center gap-3 text-paper transition-colors hover:text-action"
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
               >
-                <Phone className="size-4 shrink-0 text-action" aria-hidden="true" /> {PHONE_DISPLAY}
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Phone className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    Call
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
+                    {PHONE_DISPLAY}
+                  </span>
+                </span>
               </a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 text-paper transition-colors hover:text-action"
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
               >
-                <MessageCircle className="size-4 shrink-0 text-action" aria-hidden="true" />{" "}
-                WhatsApp us
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    WhatsApp
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
+                    Message admissions
+                  </span>
+                </span>
               </a>
               <a
                 href={`mailto:${SITE_EMAIL}`}
-                className="flex items-center gap-3 break-all text-paper transition-colors hover:text-action"
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
               >
-                <Mail className="size-4 shrink-0 text-action" aria-hidden="true" /> {SITE_EMAIL}
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Mail className="size-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    Email
+                  </span>
+                  <span className="mt-0.5 block break-all text-sm font-semibold transition-colors group-hover:text-gold">
+                    {SITE_EMAIL}
+                  </span>
+                </span>
               </a>
             </div>
           </div>
