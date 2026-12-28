@@ -201,11 +201,11 @@ function About() {
 
       <Section
         soft
-        eyebrow="Meet the founder"
-        title="Founded by an educator, built around every child."
-        highlight="every child."
+        eyebrow="Meet our school director"
+        title="Meet our School Director: Faustina Agyeman-Duah"
+        highlight="Faustina Agyeman-Duah"
       >
-        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-14">
+        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-14">
           <figure className="relative mx-auto w-full max-w-[24rem] lg:mx-0">
             <div
               aria-hidden="true"
@@ -255,46 +255,98 @@ function About() {
             </h3>
             <div className="mt-6 flex flex-col gap-5 text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
               <p>
-                Faustina Agyeman-Duah is an Accra-based educator who founded Future Jewels School in{" "}
-                {FOUNDED_YEAR} and serves as its School Director. She believes every child is a
-                jewel with extraordinary potential waiting to shine — and that strong values, caring
-                teachers and a positive school climate help that potential come alive.
+                Faustina Agyeman-Duah is an accomplished educationist and the Director of Future
+                Jewels School, with a strong academic background and a passion for nurturing the
+                full potential of every child.
               </p>
               <p>
-                Alongside leading the school, she works as an educational consultant with New Age
-                Edu Consult. Her studies include a BA in English with Linguistics from the
-                University of Ghana, a Postgraduate Diploma in Education, and a Master of Education
-                in Educational Administration and Supervision from the University of Cape Coast.
+                She holds a Master’s Degree in Educational Administration and Management from the
+                University of Education, Winneba; a Postgraduate Degree in Education from the
+                University of Cape Coast; and a Bachelor’s Degree in English with Linguistics from
+                the University of Ghana.
+              </p>
+              <p>
+                With ten years of teaching experience across both international and local schools,
+                Faustina brings a wealth of knowledge, experience, and educational insight to school
+                leadership. Her commitment to quality education, effective school management, and
+                learner-centred development continues to shape the vision and direction of Future
+                Jewels School.
               </p>
             </div>
 
             <div className="glass-panel facet mt-8 rounded-none p-6 sm:p-7">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
-                Education &amp; credentials
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold sm:text-xs">
+                Her educational philosophy
+              </p>
+              <div className="mt-4 flex flex-col gap-4 text-sm leading-relaxed text-paper/75 sm:text-[0.95rem]">
+                <p>
+                  Faustina firmly believes that every child has the right to a comprehensive and
+                  holistic education that nurtures their intellectual, social, emotional, moral, and
+                  practical development.
+                </p>
+                <p>
+                  She advocates for learning environments where children feel valued, supported, and
+                  empowered to thrive, develop confidence, and embrace a growth mindset. To her,
+                  education extends far beyond the classroom. While academic excellence is
+                  important, the ability to identify challenges, think critically, solve problems,
+                  and apply knowledge meaningfully in real-life situations is equally essential.
+                </p>
+                <p>
+                  Her vision is to nurture independent, confident, responsible, and lifelong
+                  learners who are equipped with the knowledge, skills, and values to make
+                  meaningful contributions to society.
+                </p>
+                <p>
+                  At Future Jewels School, she is committed to creating an environment where every
+                  child is given the opportunity to discover their potential, develop their talents,
+                  and shine.
+                </p>
+                <p className="border-t border-paper/10 pt-4 font-serif text-lg font-semibold italic leading-snug text-paper sm:text-xl">
+                  Her guiding belief is simple: Every child is a jewel, deserving the opportunity to
+                  thrive, grow, and shine.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-panel facet mt-6 rounded-none p-6 sm:p-7">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold sm:text-xs">
+                Education &amp; experience
               </p>
               <ul className="mt-4 grid gap-3.5 text-sm leading-relaxed text-paper/75">
                 <li className="flex gap-3">
                   <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   <span>
-                    <span className="font-semibold text-paper">BA, English with Linguistics</span> —
-                    University of Ghana
+                    <span className="font-semibold text-paper">
+                      Master’s Degree in Educational Administration and Management
+                    </span>{" "}
+                    — University of Education, Winneba
                   </span>
                 </li>
                 <li className="flex gap-3">
                   <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
                   <span>
                     <span className="font-semibold text-paper">
-                      Postgraduate Diploma in Education
-                    </span>
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-                  <span>
-                    <span className="font-semibold text-paper">
-                      MEd, Educational Administration and Supervision
+                      Postgraduate Degree in Education
                     </span>{" "}
                     — University of Cape Coast
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-paper">
+                      Bachelor’s Degree in English with Linguistics
+                    </span>{" "}
+                    — University of Ghana
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-paper">
+                      Ten years of teaching experience
+                    </span>{" "}
+                    — international and local schools
                   </span>
                 </li>
               </ul>
@@ -305,8 +357,8 @@ function About() {
 
       <Section
         eyebrow="Meet the co-founder"
-        title="Co-founded by a partner in life and school."
-        highlight="life and school."
+        title="Co-founded with a shared commitment to every child."
+        highlight="every child."
       >
         <div className="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:items-center lg:gap-14">
           <figure className="relative order-first mx-auto w-full max-w-[24rem] lg:order-2 lg:mx-0">
@@ -338,7 +390,7 @@ function About() {
                     {COFOUNDER_NAME}
                   </p>
                   <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                    Co-Founder &amp; Husband of the Founder
+                    Co-Founder
                   </p>
                 </div>
                 <span
@@ -351,19 +403,19 @@ function About() {
 
           <div className="order-2 flex flex-col lg:order-1">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold sm:text-xs">
-              Co-Founder &amp; Husband of the Founder
+              Co-Founder
             </p>
             <h3 className="mt-3 font-serif text-3xl font-semibold leading-tight tracking-[-0.02em] text-paper sm:text-4xl">
               {COFOUNDER_NAME}
             </h3>
             <div className="mt-6 flex flex-col gap-5 text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
               <p>
-                Kwaku Agyeman-Duah is Co-Founder of Future Jewels School and the husband of founder
-                Faustina Agyeman-Duah. Together they founded the school in {FOUNDED_YEAR}.
+                Kwaku Agyeman-Duah is Co-Founder of Future Jewels School, which he co-founded with
+                Faustina Agyeman-Duah in {FOUNDED_YEAR}.
               </p>
               <p>
-                Their partnership reflects the school&rsquo;s belief that raising a child takes a
-                caring community — and that every jewel deserves the chance to shine.
+                The co-founders&rsquo; partnership reflects the school&rsquo;s belief that raising a
+                child takes a caring community — and that every jewel deserves the chance to shine.
               </p>
             </div>
 
@@ -388,10 +440,10 @@ function About() {
                 </li>
                 <li className="flex items-start justify-between gap-4">
                   <span className="shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-paper/60">
-                    Family
+                    Co-founded with
                   </span>
                   <span className="text-right font-medium text-paper">
-                    Husband of founder {FOUNDER_NAME}
+                    {FOUNDER_NAME}, Founder &amp; School Director
                   </span>
                 </li>
               </ul>

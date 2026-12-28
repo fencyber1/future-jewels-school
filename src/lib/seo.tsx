@@ -131,6 +131,7 @@ export const schoolSchema = {
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "University of Ghana" },
         { "@type": "CollegeOrUniversity", name: "University of Cape Coast" },
+        { "@type": "CollegeOrUniversity", name: "University of Education, Winneba" },
       ],
     },
     {
