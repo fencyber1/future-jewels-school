@@ -461,12 +461,13 @@ function About() {
             </h3>
             <div className="mt-6 flex flex-col gap-5 text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
               <p>
-                Kwaku Agyeman-Duah is Co-Founder of Future Jewels School, which he co-founded with
-                Faustina Agyeman-Duah in {FOUNDED_YEAR}.
+                Kwaku Agyeman-Duah is the Co-Founder of Future Jewels School, which he established
+                with Faustina Agyeman-Duah in {FOUNDED_YEAR}.
               </p>
               <p>
-                The co-founders&rsquo; partnership reflects the school&rsquo;s belief that raising a
-                child takes a caring community — and that every jewel deserves the chance to shine.
+                He believes every child deserves quality education, care and the opportunity to
+                reach their full potential. His commitment is to helping build a school where every
+                child can learn, grow and shine.
               </p>
             </div>
 
