@@ -10,7 +10,7 @@
 - `school-library-workbooks.jpg`
 - `school-early-years-play.jpg`
 
-The five `school-*.jpg` photographs were supplied by Future Jewels School and show its pupils and teachers on campus.
+The original five `school-*.jpg` photographs and the category photographs under `gallery/` (`competition/`, `events/`, `community/`, `extracurricular/`, `lab-computing/`) were supplied by Future Jewels School and show its pupils, staff, events and facilities on campus.
 
 ## Legacy placeholder stock images (no longer referenced)
 
