@@ -41,6 +41,8 @@ import {
   JsonLd,
   MAPS_URL,
   MOTTO,
+  PHONE_ALT_DISPLAY,
+  PHONE_ALT_HREF,
   PHONE_DISPLAY,
   PHONE_HREF,
   SITE_EMAIL,
@@ -184,6 +186,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild className={menuItemClass}>
+                    <a href={PHONE_ALT_HREF}>
+                      <Phone /> Call {PHONE_ALT_DISPLAY}
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className={menuItemClass}>
                     <a href={`mailto:${SITE_EMAIL}`}>
                       <Mail /> Email admissions
                     </a>
@@ -256,6 +263,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <Button asChild variant="outline" className="h-11">
                   <a href={PHONE_HREF}>
                     <Phone data-icon="inline-start" /> Call {PHONE_DISPLAY}
+                  </a>
+                </Button>
+                <Button asChild variant="outline" className="h-11">
+                  <a href={PHONE_ALT_HREF}>
+                    <Phone data-icon="inline-start" /> Call {PHONE_ALT_DISPLAY}
                   </a>
                 </Button>
               </div>
@@ -341,6 +353,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div className="mt-5 flex flex-col gap-3.5 text-sm">
               <a href={PHONE_HREF} className="flex items-center gap-2.5 hover:text-paper">
                 <Phone className="size-4 shrink-0 text-action" /> {PHONE_DISPLAY}
+              </a>
+              <a href={PHONE_ALT_HREF} className="flex items-center gap-2.5 hover:text-paper">
+                <Phone className="size-4 shrink-0 text-action" /> {PHONE_ALT_DISPLAY}
               </a>
               <a
                 href={WHATSAPP_URL}

@@ -2,12 +2,16 @@
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { PhotoPlate } from "@/components/photo-plate";
 import { ContactForm, PageHero, Section } from "@/components/school-shared";
+import { campusBuilding } from "@/lib/school-photos";
 import {
   ADDRESS_LONG,
   ADDRESS_SHORT,
   MAPS_URL,
   MAP_EMBED_URL,
+  PHONE_ALT_DISPLAY,
+  PHONE_ALT_HREF,
   PHONE_DISPLAY,
   PHONE_HREF,
   SITE_EMAIL,
@@ -21,7 +25,7 @@ export const Route = createFileRoute("/contact")({
   head: ({ match }) =>
     seoPage({
       title: "Contact Us | Future Jewels School, Kwabenya, Accra",
-      description: `Contact Future Jewels School, Franco Estates, Kwabenya — call or WhatsApp ${PHONE_DISPLAY}, email ${SITE_EMAIL}, or get directions.`,
+      description: `Contact Future Jewels School, Franco Estates, Kwabenya — call ${PHONE_DISPLAY} or ${PHONE_ALT_DISPLAY}, WhatsApp us, email ${SITE_EMAIL}, or get directions.`,
       path: "/contact",
       origin: match.context.origin,
     }),
@@ -32,34 +36,29 @@ const cards = [
   {
     icon: Phone,
     title: "Call",
-    value: PHONE_DISPLAY,
-    note: "Tap to call from your phone",
-    href: PHONE_HREF,
-    external: false,
+    note: "Tap a number to call from your phone",
+    links: [
+      { value: PHONE_DISPLAY, href: PHONE_HREF, external: false },
+      { value: PHONE_ALT_DISPLAY, href: PHONE_ALT_HREF, external: false },
+    ],
   },
   {
     icon: MessageCircle,
     title: "WhatsApp",
-    value: "Chat with admissions",
     note: "Opens WhatsApp with a ready message",
-    href: WHATSAPP_URL,
-    external: true,
+    links: [{ value: "Chat with admissions", href: WHATSAPP_URL, external: true }],
   },
   {
     icon: Mail,
     title: "Email",
-    value: SITE_EMAIL,
     note: "We reply as soon as we can",
-    href: `mailto:${SITE_EMAIL}`,
-    external: false,
+    links: [{ value: SITE_EMAIL, href: `mailto:${SITE_EMAIL}`, external: false }],
   },
   {
     icon: MapPin,
     title: "Visit",
-    value: ADDRESS_SHORT,
     note: "By appointment — see the map below",
-    href: MAPS_URL,
-    external: true,
+    links: [{ value: ADDRESS_SHORT, href: MAPS_URL, external: true }],
   },
 ] as const;
 
@@ -79,41 +78,48 @@ function Contact() {
         highlight="reach us."
       >
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map(({ icon: Icon, title, value, note, href, external }, index) => (
-            <a
+          {cards.map(({ icon: Icon, title, note, links }, index) => (
+            <article
               key={title}
-              href={href}
-              {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="group block h-full outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-night"
+              className="glass-panel facet group relative flex h-full flex-col overflow-hidden rounded-none p-6 transition-colors duration-300 hover:border-gold/40 focus-within:border-gold/40 sm:p-7"
             >
-              <article className="glass-panel facet relative flex h-full flex-col overflow-hidden rounded-none p-6 transition-colors duration-300 group-hover:border-gold/40 sm:p-7">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-px w-0 bg-gradient-to-r from-action to-gold transition-all duration-500 group-hover:w-full"
-                />
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-11 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
-                    <Icon className="size-5" aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px w-0 bg-gradient-to-r from-action to-gold transition-all duration-500 group-hover:w-full"
+              />
+              <div className="flex items-start justify-between gap-4">
+                <span className="grid size-11 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <div className="flex items-center gap-3">
+                  <span className="font-serif text-2xl italic leading-none text-paper/45">
+                    0{index + 1}
                   </span>
-                  <div className="flex items-center gap-3">
-                    <span className="font-serif text-2xl italic leading-none text-paper/45">
-                      0{index + 1}
-                    </span>
-                    <ArrowUpRight
-                      className="size-5 text-paper/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
-                      aria-hidden="true"
-                    />
-                  </div>
+                  <ArrowUpRight
+                    className="size-5 text-paper/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold"
+                    aria-hidden="true"
+                  />
                 </div>
-                <h3 className="mt-6 font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper">
-                  {title}
-                </h3>
-                <p className="mt-2 break-words text-sm font-semibold leading-relaxed text-paper/85">
-                  {value}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-paper/65">{note}</p>
-              </article>
-            </a>
+              </div>
+              <h3 className="mt-6 font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper">
+                {title}
+              </h3>
+              <div className="mt-2 flex flex-col gap-1">
+                {links.map(({ value, href, external }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className={`block w-fit break-words text-sm font-semibold leading-relaxed text-paper/85 transition-colors hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      links.length === 1 ? "after:absolute after:inset-0" : "py-0.5"
+                    }`}
+                  >
+                    {value}
+                  </a>
+                ))}
+              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-paper/65">{note}</p>
+            </article>
           ))}
         </div>
       </Section>
@@ -164,19 +170,33 @@ function Contact() {
                   <Phone data-icon="inline-start" /> Call {PHONE_DISPLAY}
                 </a>
               </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-auto min-h-11 whitespace-normal px-5 py-2.5"
+              >
+                <a href={PHONE_ALT_HREF}>{PHONE_ALT_DISPLAY}</a>
+              </Button>
             </div>
           </article>
 
-          <div className="facet relative overflow-hidden rounded-none border border-paper/10 bg-surface p-1.5 shadow-2xl shadow-black/10">
-            <iframe
-              title="Map showing Future Jewels School, Franco Estates, Kwabenya, Accra"
-              src={MAP_EMBED_URL}
-              width="100%"
-              height="400"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block h-full min-h-[24rem] w-full border-0 grayscale-[0.1]"
+          <div className="flex min-w-0 flex-col gap-4">
+            <PhotoPlate
+              photo={campusBuilding}
+              aspect="aspect-[16/7]"
+              sizes="(min-width: 1024px) 56vw, 100vw"
             />
+            <div className="facet relative flex-1 overflow-hidden rounded-none border border-paper/10 bg-surface p-1.5 shadow-2xl shadow-black/10">
+              <iframe
+                title="Map showing Future Jewels School, Franco Estates, Kwabenya, Accra"
+                src={MAP_EMBED_URL}
+                width="100%"
+                height="400"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-full min-h-[20rem] w-full border-0 grayscale-[0.1]"
+              />
+            </div>
           </div>
         </div>
       </Section>
@@ -203,6 +223,22 @@ function Contact() {
                   </span>
                   <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
                     {PHONE_DISPLAY}
+                  </span>
+                </span>
+              </a>
+              <a
+                href={PHONE_ALT_HREF}
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Phone className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    Call
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
+                    {PHONE_ALT_DISPLAY}
                   </span>
                 </span>
               </a>

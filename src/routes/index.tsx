@@ -11,7 +11,9 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { PhotoPlate } from "@/components/photo-plate";
 import { BrightWord, ContactForm, Eyebrow, Highlight, Section } from "@/components/school-shared";
+import { homePhotoStory } from "@/lib/school-photos";
 import {
   EXTRA_ENRICHMENT,
   SCHOOL_GOAL,
@@ -21,6 +23,8 @@ import {
 import {
   FOUNDED_YEAR,
   MAPS_URL,
+  PHONE_ALT_DISPLAY,
+  PHONE_ALT_HREF,
   PHONE_DISPLAY,
   PHONE_HREF,
   SITE_NAME,
@@ -34,7 +38,7 @@ export const Route = createFileRoute("/")({
     seoPage({
       title: "Future Jewels School | Early Childhood & Basic School, Kwabenya",
       description:
-        "Future Jewels School: a Christian-based early childhood & basic school in Franco Estates, Kwabenya, Accra. Oxford International meets Ghana. Our future is bright.",
+        "Future Jewels School: a Christian-based early childhood & basic school in Franco Estates, Kwabenya, Accra. NaCCA and Oxford International curriculum. Our future is bright.",
       path: "/",
       origin: match.context.origin,
     }),
@@ -45,23 +49,20 @@ const quickContacts = [
   {
     icon: Phone,
     label: "Call us",
-    value: PHONE_DISPLAY,
-    href: PHONE_HREF,
-    external: false,
+    links: [
+      { value: PHONE_DISPLAY, href: PHONE_HREF, external: false },
+      { value: PHONE_ALT_DISPLAY, href: PHONE_ALT_HREF, external: false },
+    ],
   },
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "Chat with admissions",
-    href: WHATSAPP_URL,
-    external: true,
+    links: [{ value: "Chat with admissions", href: WHATSAPP_URL, external: true }],
   },
   {
     icon: MapPin,
     label: "Visit",
-    value: "Franco Estates, Kwabenya",
-    href: MAPS_URL,
-    external: true,
+    links: [{ value: "Franco Estates, Kwabenya", href: MAPS_URL, external: true }],
   },
 ] as const;
 
@@ -73,8 +74,8 @@ const pillars = [
   },
   {
     icon: BookOpen,
-    title: "Oxford International meets Ghana",
-    text: "We pair Oxford International curriculum elements with Ghanaian content — history, creative arts, and religious and moral education.",
+    title: "NaCCA and Oxford International",
+    text: "Our curriculum follows Ghana's NaCCA national curriculum alongside Oxford International materials — history, creative arts, and religious and moral education included.",
   },
   {
     icon: Lightbulb,
@@ -85,24 +86,6 @@ const pillars = [
     icon: Cpu,
     title: "Future-ready from the start",
     text: "Our eight programs — from swimming and coding to public speaking and drama — sit alongside computing, keyboarding and VR exposure trips that bring learning to life.",
-  },
-] as const;
-
-const schoolMoments = [
-  {
-    src: "/images/school-reading-together.jpg",
-    alt: "Four pupils in Future Jewels School uniforms reading books together in the school corridor",
-    label: "Reading together",
-  },
-  {
-    src: "/images/school-early-years-play.jpg",
-    alt: "A teacher and young children playing with colourful building blocks on the classroom floor",
-    label: "Learning through play",
-  },
-  {
-    src: "/images/school-classroom-hands-up.jpg",
-    alt: "Pupils raising their hands during a lesson at Future Jewels School",
-    label: "Active lessons",
   },
 ] as const;
 
@@ -153,12 +136,10 @@ function Index() {
             </div>
 
             <div className="mt-12 grid max-w-3xl gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10 sm:grid-cols-3">
-              {quickContacts.map(({ icon: Icon, label, value, href, external }) => (
-                <a
+              {quickContacts.map(({ icon: Icon, label, links }) => (
+                <div
                   key={label}
-                  href={href}
-                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className="group flex min-h-[5.25rem] items-center gap-3.5 bg-night/65 px-4 py-4 backdrop-blur transition-colors hover:bg-surface/90"
+                  className="group relative flex min-h-[5.25rem] items-center gap-3.5 bg-night/65 px-4 py-4 backdrop-blur transition-colors hover:bg-surface/90"
                 >
                   <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
                     <Icon className="size-4.5" aria-hidden="true" />
@@ -167,11 +148,22 @@ function Index() {
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-paper/65">
                       {label}
                     </span>
-                    <span className="mt-1 block text-sm font-semibold leading-snug text-paper transition-colors group-hover:text-gold">
-                      {value}
+                    <span className="mt-1 flex flex-col gap-0.5">
+                      {links.map(({ value, href, external }) => (
+                        <a
+                          key={href}
+                          href={href}
+                          {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                          className={`block w-fit text-sm font-semibold leading-snug text-paper transition-colors hover:text-gold ${
+                            links.length === 1 ? "after:absolute after:inset-0" : "py-0.5"
+                          }`}
+                        >
+                          {value}
+                        </a>
+                      ))}
                     </span>
                   </span>
-                </a>
+                </div>
               ))}
             </div>
           </div>
@@ -359,34 +351,39 @@ function Index() {
       </Section>
 
       <Section eyebrow="School life" title="A window into school days." highlight="school days.">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {schoolMoments.map((moment) => (
-            <figure
-              key={moment.src}
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-paper/10 bg-surface"
-            >
-              <img
-                src={moment.src}
-                alt={moment.alt}
-                width={1080}
-                height={720}
-                loading="lazy"
-                decoding="async"
-                className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent opacity-85"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 p-5 text-sm font-semibold text-paper">
-                <span aria-hidden="true" className="inline-block size-1.5 rotate-45 bg-gold" />
-                {moment.label}
-              </figcaption>
-            </figure>
-          ))}
+        <div className="grid gap-x-5 gap-y-11 sm:grid-cols-12 sm:gap-x-6 sm:gap-y-14 lg:gap-x-8">
+          <PhotoPlate
+            photo={homePhotoStory.lead}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-8"
+            priority
+            plate="01"
+            sizes="(min-width: 640px) 62vw, 100vw"
+          />
+          <PhotoPlate
+            photo={homePhotoStory.tall}
+            aspect="sm:aspect-[3/4]"
+            className="sm:col-span-4 sm:mt-10"
+            plate="02"
+            sizes="(min-width: 640px) 30vw, 100vw"
+          />
+          <PhotoPlate
+            photo={homePhotoStory.arts}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-5 sm:col-start-2"
+            plate="03"
+            sizes="(min-width: 640px) 38vw, 100vw"
+          />
+          <PhotoPlate
+            photo={homePhotoStory.play}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-4 sm:col-start-8 sm:mt-12"
+            plate="04"
+            sizes="(min-width: 640px) 30vw, 100vw"
+          />
         </div>
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
-          <p className="max-w-xl text-xs leading-relaxed text-paper/65">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+          <p className="max-w-xl text-sm leading-relaxed text-paper/70">
             Snapshots from Future Jewels School, Franco Estates, Kwabenya — arrange a visit to see
             our campus in person.
           </p>

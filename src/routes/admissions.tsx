@@ -8,9 +8,14 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { PhotoPlate } from "@/components/photo-plate";
 import { ContactForm, PageHero, Section } from "@/components/school-shared";
+import { admissionsPhotos } from "@/lib/school-photos";
+import { SCHOOL_MOTTO_FULL } from "@/lib/school-profile";
 import {
   JsonLd,
+  PHONE_ALT_DISPLAY,
+  PHONE_ALT_HREF,
   PHONE_DISPLAY,
   PHONE_HREF,
   SITE_EMAIL,
@@ -24,7 +29,7 @@ export const Route = createFileRoute("/admissions")({
   head: ({ match }) =>
     seoPage({
       title: "Admissions | Future Jewels School, Kwabenya, Accra",
-      description: `Admissions at Future Jewels School, Kwabenya. Call or WhatsApp ${PHONE_DISPLAY} or email ${SITE_EMAIL} about class availability, fees and visits.`,
+      description: `Admissions at Future Jewels School, Kwabenya. Call ${PHONE_DISPLAY} or ${PHONE_ALT_DISPLAY}, WhatsApp us or email ${SITE_EMAIL} about class availability, fees and visits.`,
       path: "/admissions",
       origin: match.context.origin,
     }),
@@ -101,12 +106,62 @@ function Admissions() {
           <AlertDescription className="mt-3 leading-relaxed text-paper/70">
             <p>
               Class availability, placement and fees are confirmed directly by the school, so you
-              always have current information before you apply. Call or WhatsApp {PHONE_DISPLAY} to
-              begin.
+              always have current information before you apply. Call or WhatsApp {PHONE_DISPLAY}, or
+              call {PHONE_ALT_DISPLAY}, to begin.
             </p>
           </AlertDescription>
         </Alert>
+
+        <div className="mt-14 grid gap-x-5 gap-y-10 sm:mt-16 sm:grid-cols-12 sm:gap-x-6 lg:gap-x-8">
+          <PhotoPlate
+            photo={admissionsPhotos.campus}
+            aspect="sm:aspect-[16/10]"
+            className="sm:col-span-7"
+            plate="01"
+            sizes="(min-width: 640px) 55vw, 100vw"
+          />
+          <PhotoPlate
+            photo={admissionsPhotos.classrooms}
+            aspect="sm:aspect-[16/10]"
+            className="sm:col-span-5 sm:mt-12"
+            plate="02"
+            sizes="(min-width: 640px) 38vw, 100vw"
+          />
+        </div>
       </Section>
+
+      <section
+        aria-label="Life on stage at Future Jewels School"
+        className="relative isolate overflow-hidden border-t border-paper/[0.06] bg-night"
+      >
+        <figure className="relative">
+          <img
+            src={admissionsPhotos.performance.src}
+            alt={admissionsPhotos.performance.alt}
+            width={admissionsPhotos.performance.width}
+            height={admissionsPhotos.performance.height}
+            loading="lazy"
+            decoding="async"
+            className="h-[19rem] w-full object-cover object-[50%_32%] sm:h-[26rem] lg:h-[32rem]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#1d1916]/80 via-[#1d1916]/35 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#1d1916]/55 via-transparent to-transparent"
+          />
+          <figcaption className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-5 pb-7 sm:px-6 sm:pb-10">
+            <span className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-amber-100/90">
+              On stage · Cultural performance
+            </span>
+            <blockquote className="mt-3 max-w-2xl text-balance font-serif text-3xl font-semibold italic leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">
+              “{SCHOOL_MOTTO_FULL}”
+            </blockquote>
+          </figcaption>
+        </figure>
+      </section>
 
       <Section
         soft
@@ -170,6 +225,22 @@ function Admissions() {
                   </span>
                   <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
                     {PHONE_DISPLAY}
+                  </span>
+                </span>
+              </a>
+              <a
+                href={PHONE_ALT_HREF}
+                className="group flex items-center gap-4 bg-night/70 px-5 py-4 text-paper backdrop-blur transition-colors hover:bg-surface"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Phone className="size-4" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
+                    Call
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold transition-colors group-hover:text-gold">
+                    {PHONE_ALT_DISPLAY}
                   </span>
                 </span>
               </a>

@@ -5,9 +5,19 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PhotoPlate } from "@/components/photo-plate";
 import { CtaBand, PageHero, Section } from "@/components/school-shared";
+import { pathwayPhotos, programPhotoStory } from "@/lib/school-photos";
 import { SCHOOL_PROGRAMS } from "@/lib/school-profile";
-import { PHONE_DISPLAY, PHONE_HREF, SITE_EMAIL, WHATSAPP_URL, seoPage } from "@/lib/seo";
+import {
+  PHONE_ALT_DISPLAY,
+  PHONE_ALT_HREF,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  SITE_EMAIL,
+  WHATSAPP_URL,
+  seoPage,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/programs")({
   head: ({ match }) =>
@@ -42,9 +52,9 @@ const pathways = [
     icon: BookOpen,
     name: "Basic School",
     tagline: "Strong foundations, broad horizons",
-    text: "At the basic level, we pair Oxford International curriculum elements with Ghanaian content so learners understand their world and their heritage. Lessons stay practical and project-based, with regular assessments that show real progress.",
+    text: "At the basic level, we teach Ghana's NaCCA national curriculum alongside Oxford International curriculum materials so learners understand their world and their heritage. Lessons stay practical and project-based, with regular assessments that show real progress.",
     items: [
-      "Oxford International curriculum elements",
+      "NaCCA and Oxford International curriculum",
       "Ghanaian history and culture",
       "Creative arts and religious & moral education",
       "English, Mathematics and Science foundations",
@@ -95,7 +105,7 @@ function Programs() {
         eyebrow="Programs & Curriculum"
         title="Learning that brings out the shine in every child."
         highlight="the shine"
-        intro="Our programmes pair Oxford International curriculum elements with rich Ghanaian content — taught through child-centred, activity-based learning and grounded in Christian values."
+        intro="Our programmes follow Ghana's NaCCA curriculum alongside Oxford International materials — taught through child-centred, activity-based learning and grounded in Christian values."
       />
 
       <Section
@@ -135,6 +145,64 @@ function Programs() {
         </div>
       </Section>
 
+      <Section eyebrow="Programs in action" title="Learning you can see." highlight="you can see.">
+        <p className="mb-10 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-[1.05rem]">
+          From the swimming pool and the art easel to the computing bench and the stage — a glimpse
+          of our programs in full swing.
+        </p>
+        <div className="grid gap-x-5 gap-y-11 sm:grid-cols-12 sm:gap-x-6 sm:gap-y-14 lg:gap-x-8">
+          <PhotoPlate
+            photo={programPhotoStory.swimming}
+            aspect="sm:aspect-[3/4]"
+            className="sm:col-span-4"
+            plate="01"
+            sizes="(min-width: 640px) 30vw, 100vw"
+          />
+          <PhotoPlate
+            photo={programPhotoStory.arts}
+            aspect="sm:aspect-[3/2]"
+            className="sm:col-span-8"
+            plate="02"
+            sizes="(min-width: 640px) 62vw, 100vw"
+          />
+          <PhotoPlate
+            photo={programPhotoStory.coding}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-4"
+            plate="03"
+            sizes="(min-width: 640px) 30vw, 100vw"
+          />
+          <PhotoPlate
+            photo={programPhotoStory.music}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-4 sm:mt-10"
+            plate="04"
+            sizes="(min-width: 640px) 30vw, 100vw"
+          />
+          <PhotoPlate
+            photo={programPhotoStory.speaking}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-4 sm:mt-20"
+            plate="05"
+            sizes="(min-width: 640px) 30vw, 100vw"
+          />
+          <PhotoPlate
+            photo={programPhotoStory.garden}
+            aspect="sm:aspect-[16/10]"
+            className="sm:col-span-5"
+            plate="06"
+            sizes="(min-width: 640px) 38vw, 100vw"
+          />
+          <PhotoPlate
+            photo={programPhotoStory.culture}
+            aspect="sm:aspect-[16/10]"
+            className="sm:col-span-7 sm:mt-10"
+            plate="07"
+            sizes="(min-width: 640px) 55vw, 100vw"
+          />
+        </div>
+      </Section>
+
       <Section
         eyebrow="Learning pathways"
         title="From first steps to a strong foundation."
@@ -164,72 +232,98 @@ function Programs() {
             ))}
           </TabsList>
 
-          {pathways.map(({ value, icon: Icon, name, tagline, text, items }, index) => (
-            <TabsContent
-              key={value}
-              value={value}
-              forceMount
-              className="mt-0 data-[state=inactive]:hidden"
-            >
-              <Card className="glass-panel facet rounded-none border-paper/10 text-paper shadow-none">
-                <CardHeader className="gap-5 space-y-0 p-6 sm:p-8 lg:p-10">
-                  <div className="flex items-start justify-between gap-6">
-                    <span className="grid size-13 place-items-center rounded-full border border-action/30 bg-action/10 text-gold">
-                      <Icon className="size-6" aria-hidden="true" />
-                    </span>
-                    <span className="font-serif text-5xl italic leading-none text-paper/40 sm:text-6xl">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
-                      {tagline}
-                    </p>
-                    <CardTitle className="font-serif text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-paper sm:text-4xl">
-                      {name}
-                    </CardTitle>
-                  </div>
-                </CardHeader>
+          {pathways.map(({ value, icon: Icon, name, tagline, text, items }, index) => {
+            const photo = pathwayPhotos[value];
+            return (
+              <TabsContent
+                key={value}
+                value={value}
+                forceMount
+                className="mt-0 data-[state=inactive]:hidden"
+              >
+                <Card className="glass-panel facet rounded-none border-paper/10 text-paper shadow-none">
+                  <figure className="relative overflow-hidden">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-52 w-full object-cover sm:h-64 lg:h-72 ${photo.position ?? ""}`}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"
+                    />
+                    <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 px-5 pb-4 font-serif text-sm italic text-white sm:px-8 lg:px-10">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block size-1.5 shrink-0 rotate-45 bg-action"
+                      />
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
 
-                <CardContent className="flex flex-col gap-7 px-6 pb-8 sm:px-8 lg:px-10">
-                  <p className="max-w-3xl text-base leading-relaxed text-paper/75 sm:text-[1.05rem]">
-                    {text}
-                  </p>
-                  <div className="hairline h-px w-full" />
-                  <div>
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-paper/65">
-                      What this includes
-                    </p>
-                    <ul className="mt-4 grid gap-x-10 gap-y-3 text-sm text-paper/85 sm:grid-cols-2">
-                      {items.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-3 border-b border-paper/[0.07] pb-3 last:border-b-0 sm:last:border-b"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 inline-block size-1.5 shrink-0 rotate-45 bg-action"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </CardContent>
+                  <CardHeader className="gap-5 space-y-0 p-6 sm:p-8 lg:p-10">
+                    <div className="flex items-start justify-between gap-6">
+                      <span className="grid size-13 place-items-center rounded-full border border-action/30 bg-action/10 text-gold">
+                        <Icon className="size-6" aria-hidden="true" />
+                      </span>
+                      <span className="font-serif text-5xl italic leading-none text-paper/40 sm:text-6xl">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
+                        {tagline}
+                      </p>
+                      <CardTitle className="font-serif text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-paper sm:text-4xl">
+                        {name}
+                      </CardTitle>
+                    </div>
+                  </CardHeader>
 
-                <CardFooter className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 px-6 py-5 sm:px-8 lg:px-10">
-                  <span className="text-xs leading-relaxed text-paper/70">
-                    Availability, placement and current fees are confirmed directly by the school.
-                  </span>
-                  <Button asChild variant="brand" className="h-11 px-5">
-                    <Link to="/contact">
-                      Ask about admissions <ArrowRight data-icon="inline-end" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            </TabsContent>
-          ))}
+                  <CardContent className="flex flex-col gap-7 px-6 pb-8 sm:px-8 lg:px-10">
+                    <p className="max-w-3xl text-base leading-relaxed text-paper/75 sm:text-[1.05rem]">
+                      {text}
+                    </p>
+                    <div className="hairline h-px w-full" />
+                    <div>
+                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-paper/65">
+                        What this includes
+                      </p>
+                      <ul className="mt-4 grid gap-x-10 gap-y-3 text-sm text-paper/85 sm:grid-cols-2">
+                        {items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 border-b border-paper/[0.07] pb-3 last:border-b-0 sm:last:border-b"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-1.5 inline-block size-1.5 shrink-0 rotate-45 bg-action"
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </CardContent>
+
+                  <CardFooter className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 px-6 py-5 sm:px-8 lg:px-10">
+                    <span className="text-xs leading-relaxed text-paper/70">
+                      Availability, placement and current fees are confirmed directly by the school.
+                    </span>
+                    <Button asChild variant="brand" className="h-11 px-5">
+                      <Link to="/contact">
+                        Ask about admissions <ArrowRight data-icon="inline-end" />
+                      </Link>
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </TabsContent>
+            );
+          })}
         </Tabs>
       </Section>
 
@@ -285,7 +379,7 @@ function Programs() {
                 >
                   {SITE_EMAIL}
                 </a>{" "}
-                or call {PHONE_DISPLAY}.
+                or call {PHONE_DISPLAY} or {PHONE_ALT_DISPLAY}.
               </p>
             </AlertDescription>
           </Alert>
@@ -297,7 +391,12 @@ function Programs() {
             </Button>
             <Button asChild variant="outline" className="h-12 px-6 text-base">
               <a href={PHONE_HREF}>
-                <Phone data-icon="inline-start" /> Call us
+                <Phone data-icon="inline-start" /> {PHONE_DISPLAY}
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="h-12 px-6 text-base">
+              <a href={PHONE_ALT_HREF}>
+                <Phone data-icon="inline-start" /> {PHONE_ALT_DISPLAY}
               </a>
             </Button>
           </div>

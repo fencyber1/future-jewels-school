@@ -207,6 +207,22 @@
     backdrop-filter: blur(18px);
   }
 
+  /* Matted print: an ivory mount with a soft shadow, like a photograph in a prospectus. */
+  .photo-mat {
+    padding: 0.45rem;
+    background: linear-gradient(155deg, oklch(0.995 0.004 85), oklch(0.965 0.01 84));
+    border: 1px solid oklch(0.28 0.014 65 / 13%);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 80%),
+      0 28px 56px -34px oklch(0.25 0.02 65 / 48%);
+  }
+
+  @media (min-width: 640px) {
+    .photo-mat {
+      padding: 0.65rem;
+    }
+  }
+
   .hairline {
     background: linear-gradient(
       90deg,

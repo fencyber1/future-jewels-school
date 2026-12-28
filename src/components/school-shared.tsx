@@ -24,7 +24,15 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import { PHONE_DISPLAY, PHONE_HREF, SITE_EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL } from "@/lib/seo";
+import {
+  PHONE_ALT_DISPLAY,
+  PHONE_ALT_HREF,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  SITE_EMAIL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
+} from "@/lib/seo";
 
 const BRIGHT_WORDS = ["bright", "brilliant", "radiant", "golden", "shining"] as const;
 
@@ -263,7 +271,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       "noopener,noreferrer",
     );
     setStatus(
-      `WhatsApp is opening with your message ready — press send there to reach us. Prefer to call? ${PHONE_DISPLAY}.`,
+      `WhatsApp is opening with your message ready — press send there to reach us. Prefer to call? ${PHONE_DISPLAY} or ${PHONE_ALT_DISPLAY}.`,
     );
   }
 
@@ -408,7 +416,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
             </Alert>
           ) : (
             <p className="text-xs leading-relaxed text-paper/70">
-              Prefer to talk? Call or WhatsApp {PHONE_DISPLAY}.
+              Prefer to talk? Call or WhatsApp {PHONE_DISPLAY}, or call {PHONE_ALT_DISPLAY}.
             </p>
           )}
         </CardFooter>
@@ -461,6 +469,11 @@ export function CtaBand({
           <Button asChild variant="onDark" className="h-12 px-6 text-base">
             <a href={PHONE_HREF}>
               <Phone data-icon="inline-start" /> {PHONE_DISPLAY}
+            </a>
+          </Button>
+          <Button asChild variant="onDark" className="h-12 px-6 text-base">
+            <a href={PHONE_ALT_HREF}>
+              <Phone data-icon="inline-start" /> {PHONE_ALT_DISPLAY}
             </a>
           </Button>
         </div>

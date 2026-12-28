@@ -2,7 +2,9 @@
 import { GraduationCap } from "lucide-react";
 
 import { HeroGem } from "@/components/hero-gem";
+import { PhotoPlate } from "@/components/photo-plate";
 import { CtaBand, Eyebrow, PageHero, Section } from "@/components/school-shared";
+import { aboutPhotoStory } from "@/lib/school-photos";
 import {
   SCHOOL_GOAL,
   SCHOOL_MISSION,
@@ -55,8 +57,9 @@ function About() {
             <p>
               We describe our approach as total child development: caring for each child's physical,
               cognitive, moral and socio-emotional growth in a rich academic environment. From early
-              childhood through basic school, lessons are child-centred and activity-based, with
-              Oxford International curriculum elements paired with Ghanaian content.
+              childhood through basic school, lessons are child-centred and activity-based,
+              following Ghana's NaCCA national curriculum alongside Oxford International curriculum
+              materials.
             </p>
             <p>
               Our motto is “{SCHOOL_MOTTO_FULL}”. It is more than a phrase on our badge — it is the
@@ -185,10 +188,64 @@ function About() {
             </div>
           </figure>
         </div>
+
+        <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-12 sm:gap-x-6 lg:mt-16 lg:gap-x-8">
+          <PhotoPlate
+            photo={aboutPhotoStory.campus}
+            aspect="sm:aspect-[16/10]"
+            className="sm:col-span-7"
+            plate="01"
+            sizes="(min-width: 640px) 55vw, 100vw"
+          />
+          <PhotoPlate
+            photo={aboutPhotoStory.classrooms}
+            aspect="sm:aspect-[16/10]"
+            className="sm:col-span-5 sm:mt-12"
+            plate="02"
+            sizes="(min-width: 640px) 38vw, 100vw"
+          />
+        </div>
       </Section>
 
       <Section
         soft
+        eyebrow="Everyday life"
+        title="Learning by doing, every single day."
+        highlight="every single day."
+      >
+        <div className="grid gap-x-5 gap-y-11 sm:grid-cols-12 sm:gap-x-6 sm:gap-y-14 lg:gap-x-8">
+          <PhotoPlate
+            photo={aboutPhotoStory.lead}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-7"
+            plate="03"
+            sizes="(min-width: 640px) 55vw, 100vw"
+          />
+          <PhotoPlate
+            photo={aboutPhotoStory.art}
+            aspect="sm:aspect-[4/5]"
+            className="sm:col-span-5 sm:mt-10"
+            plate="04"
+            sizes="(min-width: 640px) 38vw, 100vw"
+          />
+          <PhotoPlate
+            photo={aboutPhotoStory.reading}
+            aspect="sm:aspect-[4/3]"
+            className="sm:col-span-5 sm:col-start-1"
+            plate="05"
+            sizes="(min-width: 640px) 38vw, 100vw"
+          />
+          <PhotoPlate
+            photo={aboutPhotoStory.facilities}
+            aspect="sm:aspect-[16/10]"
+            className="sm:col-span-6 sm:col-start-7 sm:mt-12"
+            plate="06"
+            sizes="(min-width: 640px) 48vw, 100vw"
+          />
+        </div>
+      </Section>
+
+      <Section
         eyebrow="Meet our school director"
         title="Meet our School Director: Faustina Agyeman-Duah"
         highlight="Faustina Agyeman-Duah"

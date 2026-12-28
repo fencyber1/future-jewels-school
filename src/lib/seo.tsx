@@ -19,6 +19,10 @@ export const PHONE_MAIN = "+233277444422";
 export const PHONE_DISPLAY = "+233 27 744 4422";
 export const PHONE_LOCAL = "027 744 4422";
 export const PHONE_HREF = `tel:${PHONE_MAIN}`;
+export const PHONE_ALT_MAIN = "+233277202323";
+export const PHONE_ALT_DISPLAY = "+233 27 720 2323";
+export const PHONE_ALT_LOCAL = "027 720 2323";
+export const PHONE_ALT_HREF = `tel:${PHONE_ALT_MAIN}`;
 export const WHATSAPP_NUMBER = "233277444422";
 export const WHATSAPP_DEFAULT_MESSAGE =
   "Hello Future Jewels School, I would like to ask about admissions.";
@@ -114,12 +118,28 @@ export const schoolSchema = {
   alternateName: "FJS",
   slogan: MOTTO,
   description:
-    "Future Jewels School is a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra, pairing Oxford International curriculum elements with Ghanaian content and child-centred, activity-based learning.",
+    "Future Jewels School is a Christian-based early childhood and basic school in Franco Estates, Kwabenya, Accra, teaching Ghana's NaCCA national curriculum alongside Oxford International curriculum materials through child-centred, activity-based learning.",
   url: SITE_URL,
   logo: LOGO_URL,
   image: OG_IMAGE,
   email: SITE_EMAIL,
   telephone: PHONE_MAIN,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: PHONE_MAIN,
+      contactType: "admissions",
+      areaServed: "GH",
+      availableLanguage: "English",
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: PHONE_ALT_MAIN,
+      contactType: "admissions",
+      areaServed: "GH",
+      availableLanguage: "English",
+    },
+  ],
   foundingDate: FOUNDED_YEAR,
   founder: [
     {
@@ -173,7 +193,7 @@ export const faqItems = [
   },
   {
     q: "What curriculum do you teach?",
-    a: "We pair Oxford International curriculum elements with Ghanaian content — including history, creative arts, and religious and moral education — so children build strong foundations while understanding their own culture and world.",
+    a: "We teach Ghana's NaCCA national curriculum alongside Oxford International curriculum materials — including history, creative arts, and religious and moral education — so children build strong foundations while understanding their own culture and world.",
   },
   {
     q: "What activities are offered beyond core lessons?",
@@ -181,7 +201,7 @@ export const faqItems = [
   },
   {
     q: "How do I apply, and how do I find out which classes are available?",
-    a: `Call or WhatsApp ${PHONE_DISPLAY}, or email ${SITE_EMAIL}. We will confirm which classes currently have space, the requirements for your child and the current fee schedule.`,
+    a: `Call or WhatsApp ${PHONE_DISPLAY} or call ${PHONE_ALT_DISPLAY}, or email ${SITE_EMAIL}. We will confirm which classes currently have space, the requirements for your child and the current fee schedule.`,
   },
   {
     q: "Can I visit the school before enrolling?",
