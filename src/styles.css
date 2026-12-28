@@ -235,6 +235,7 @@
   .text-highlight {
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+    background-color: transparent;
     background-image: linear-gradient(var(--action), var(--action));
     background-repeat: no-repeat;
     background-position: 0 0.17em;
