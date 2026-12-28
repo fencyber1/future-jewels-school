@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; orig
       { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/jpeg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#0f1728" },
+      { name: "theme-color", content: "#f3f0ea" },
     ],
     links: [
       {

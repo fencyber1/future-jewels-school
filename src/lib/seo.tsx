@@ -96,7 +96,7 @@ export function seoPage(opts: {
       { name: "twitter:title", content: opts.title },
       { name: "twitter:description", content: opts.description },
       { name: "twitter:image", content: image },
-      { name: "theme-color", content: "#0f1728" },
+      { name: "theme-color", content: "#f3f0ea" },
     ],
     links: [{ rel: "canonical", href: url }],
   };
@@ -177,7 +177,7 @@ export const faqItems = [
   },
   {
     q: "What activities are offered beyond core lessons?",
-    a: "Children take part in computing and keyboarding, coding and robotics, virtual reality (VR) exposure trips, school gardening, creative arts, public speaking and other confidence-building activities.",
+    a: "Our programs include swimming, arts, dance, gardening, coding and robotics, public speaking, drama and creative writing. Children also take part in computing and keyboarding, computing assessments, virtual reality (VR) exposure trips and other confidence-building activities as part of our enrichment offering.",
   },
   {
     q: "How do I apply, and how do I find out which classes are available?",

@@ -5,11 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Future Jewels School design system — "Jewel at Dusk".
- * Drawn from the school facade after sunset: midnight navy shadows, warm cream
- * trim, school orange from the crest, window blue and champagne gold light.
- * Orange actions always carry dark ink text; cream or cream-mixed text sits on
- * navy so every surface pair clears WCAG AA.
+ * Future Jewels School design system — warm-gray daylight.
+ * Soft warm-gray page surfaces, ivory cards and deep charcoal type, with the
+ * school orange from the crest and burnished gold accents. Orange actions
+ * always carry dark ink text, and every text/surface pair targets WCAG AA.
  */
 
 @theme inline {
@@ -76,57 +75,57 @@
   --radius: 0.75rem;
 
   /* Text & ink */
-  --paper: oklch(0.957 0.012 86);
-  --ink: oklch(0.112 0.024 260);
-  --ink-soft: oklch(0.78 0.026 250);
+  --paper: oklch(0.19 0.013 60);
+  --ink: oklch(0.91 0.011 82);
+  --ink-soft: oklch(0.43 0.014 65);
 
-  /* Brand & light accents */
+  /* Brand & accents */
   --action: oklch(0.682 0.186 44.8);
   --action-foreground: oklch(0.19 0.024 50);
-  --trust: oklch(0.82 0.108 76);
-  --trust-deep: oklch(0.72 0.145 55);
-  --growth: oklch(0.8 0.105 155);
-  --window: oklch(0.76 0.082 240);
-  --gold: oklch(0.86 0.1 82);
+  --trust: oklch(0.48 0.125 55);
+  --trust-deep: oklch(0.42 0.115 48);
+  --growth: oklch(0.48 0.105 155);
+  --window: oklch(0.46 0.1 245);
+  --gold: oklch(0.43 0.105 65);
 
-  /* Night surfaces */
-  --night: oklch(0.135 0.026 258);
-  --night-2: oklch(0.168 0.028 258);
-  --paper-2: oklch(0.18 0.028 258);
-  --surface: oklch(0.194 0.03 256);
-  --tint: oklch(0.218 0.032 58);
+  /* Warm-gray daylight surfaces */
+  --night: oklch(0.952 0.008 84);
+  --night-2: oklch(0.928 0.01 82);
+  --paper-2: oklch(0.9 0.012 80);
+  --surface: oklch(0.985 0.005 85);
+  --tint: oklch(0.94 0.024 70);
 
   --background: var(--night);
   --foreground: var(--paper);
   --card: var(--surface);
   --card-foreground: var(--paper);
-  --popover: oklch(0.185 0.03 256);
+  --popover: oklch(0.985 0.005 85);
   --popover-foreground: var(--paper);
   --primary: var(--action);
   --primary-foreground: var(--action-foreground);
-  --secondary: oklch(0.245 0.03 256);
+  --secondary: oklch(0.9 0.012 80);
   --secondary-foreground: var(--paper);
-  --muted: oklch(0.225 0.028 256);
+  --muted: oklch(0.91 0.011 82);
   --muted-foreground: var(--ink-soft);
   --accent: var(--action);
   --accent-foreground: var(--action-foreground);
-  --destructive: oklch(0.65 0.19 25);
-  --destructive-foreground: var(--paper);
-  --border: oklch(0.84 0.02 250 / 14%);
-  --input: oklch(0.86 0.02 250 / 18%);
+  --destructive: oklch(0.5 0.18 25);
+  --destructive-foreground: oklch(0.985 0.005 85);
+  --border: oklch(0.28 0.014 65 / 15%);
+  --input: oklch(0.28 0.014 65 / 21%);
   --ring: var(--gold);
   --chart-1: oklch(0.682 0.186 44.8);
-  --chart-2: oklch(0.76 0.082 240);
-  --chart-3: oklch(0.86 0.1 82);
-  --chart-4: oklch(0.8 0.105 155);
-  --chart-5: oklch(0.72 0.145 55);
+  --chart-2: oklch(0.46 0.1 245);
+  --chart-3: oklch(0.43 0.105 65);
+  --chart-4: oklch(0.48 0.105 155);
+  --chart-5: oklch(0.48 0.125 55);
   --sidebar: var(--night-2);
   --sidebar-foreground: var(--paper);
   --sidebar-primary: var(--action);
   --sidebar-primary-foreground: var(--action-foreground);
   --sidebar-accent: var(--surface);
   --sidebar-accent-foreground: var(--paper);
-  --sidebar-border: oklch(0.84 0.02 250 / 12%);
+  --sidebar-border: oklch(0.28 0.014 65 / 13%);
   --sidebar-ring: var(--gold);
 }
 
@@ -141,7 +140,7 @@
 
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
     background-color: var(--night);
   }
 
@@ -182,7 +181,7 @@
   ::-webkit-scrollbar-thumb {
     border: 2px solid var(--night);
     border-radius: 999px;
-    background: oklch(0.42 0.03 255);
+    background: oklch(0.72 0.014 75);
   }
 }
 
@@ -196,15 +195,15 @@
     clip-path: polygon(0 0, calc(100% - 0.7rem) 0, 100% 0.7rem, 100% 100%, 0 100%);
   }
 
-  /* Smoked-glass surface for forms, nav and feature plates. */
+  /* Soft ivory surface for forms, nav and feature plates. */
   .glass-panel {
     background:
-      linear-gradient(145deg, oklch(0.27 0.035 256 / 78%), oklch(0.165 0.028 258 / 88%)),
+      linear-gradient(145deg, oklch(0.995 0.004 85 / 92%), oklch(0.965 0.009 82 / 88%)),
       var(--surface);
-    border: 1px solid oklch(0.9 0.02 250 / 12%);
+    border: 1px solid oklch(0.28 0.014 65 / 13%);
     box-shadow:
-      inset 0 1px 0 oklch(1 0 0 / 8%),
-      0 32px 80px -36px oklch(0.04 0.02 260 / 80%);
+      inset 0 1px 0 oklch(1 0 0 / 78%),
+      0 30px 74px -42px oklch(0.25 0.02 65 / 38%);
     backdrop-filter: blur(18px);
   }
 
@@ -212,16 +211,16 @@
     background: linear-gradient(
       90deg,
       transparent,
-      oklch(0.86 0.02 250 / 24%) 18%,
-      oklch(0.86 0.02 250 / 24%) 82%,
+      oklch(0.28 0.014 65 / 18%) 18%,
+      oklch(0.28 0.014 65 / 18%) 82%,
       transparent
     );
   }
 
   .blueprint {
     background-image:
-      linear-gradient(oklch(0.85 0.03 250 / 4.5%) 1px, transparent 1px),
-      linear-gradient(90deg, oklch(0.85 0.03 250 / 4.5%) 1px, transparent 1px);
+      linear-gradient(oklch(0.28 0.014 65 / 5.5%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.28 0.014 65 / 5.5%) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: linear-gradient(to bottom, black, transparent 88%);
   }
@@ -243,7 +242,7 @@
     padding-inline: 0.08em;
     color: var(--action-foreground);
     text-shadow: none;
-    box-shadow: 0 0 32px -16px var(--action);
+    box-shadow: 0 0 28px -15px var(--action);
   }
 }
 
@@ -277,7 +276,7 @@
   animation: gem-glow 9s ease-in-out infinite;
 }
 
-/* ---------- Home hero portrait: feathered into the midnight hero ---------- */
+/* ---------- Home hero portrait: feathered into the warm-gray hero ---------- */
 
 .hero-portrait-photo {
   -webkit-mask-image: radial-gradient(
@@ -382,20 +381,20 @@
   font-style: italic;
   background: linear-gradient(
     100deg,
-    var(--gold) 0%,
-    oklch(0.83 0.13 64) 18%,
-    oklch(0.97 0.055 92) 34%,
-    var(--action) 50%,
-    var(--gold) 68%,
-    oklch(0.9 0.09 76) 84%,
-    var(--gold) 100%
+    oklch(0.43 0.105 65) 0%,
+    oklch(0.52 0.15 52) 18%,
+    oklch(0.68 0.18 44.8) 34%,
+    oklch(0.4 0.105 68) 50%,
+    oklch(0.55 0.155 50) 68%,
+    oklch(0.46 0.115 62) 84%,
+    oklch(0.43 0.105 65) 100%
   );
   background-size: 230% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   padding-right: 0.03em;
-  filter: drop-shadow(0 0 20px oklch(0.72 0.16 55 / 28%));
+  filter: drop-shadow(0 8px 16px oklch(0.68 0.17 45 / 18%));
   animation: bright-shimmer 5.6s linear infinite;
 }
 

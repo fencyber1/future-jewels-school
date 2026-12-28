@@ -278,7 +278,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
           <CardTitle className="font-serif text-2xl font-semibold leading-tight tracking-[-0.015em] text-paper sm:text-[1.75rem]">
             {compact ? "Ask us a question" : "Send us an enquiry"}
           </CardTitle>
-          <CardDescription className="mt-1 leading-relaxed text-paper/65">
+          <CardDescription className="mt-1 leading-relaxed text-paper/75">
             Fill this in and choose WhatsApp or email — your message opens ready for you to send.
           </CardDescription>
         </CardHeader>
@@ -294,7 +294,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
                 id="parent-name"
                 name="name"
                 autoComplete="name"
-                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
+                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/65 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                 placeholder="Your full name"
               />
             </Field>
@@ -309,20 +309,20 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
                 inputMode="tel"
                 name="phone"
                 autoComplete="tel"
-                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
+                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/65 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                 placeholder="+233 XX XXX XXXX"
               />
             </Field>
             <Field>
               <FieldLabel htmlFor="email-address" className="text-paper/80">
-                Email <span className="font-normal text-paper/60">(optional)</span>
+                Email <span className="font-normal text-paper/70">(optional)</span>
               </FieldLabel>
               <Input
                 id="email-address"
                 type="email"
                 name="email"
                 autoComplete="email"
-                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
+                className="h-11 border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/65 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                 placeholder="you@example.com"
               />
             </Field>
@@ -337,7 +337,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
                 >
                   <SelectValue placeholder="Choose a class" />
                 </SelectTrigger>
-                <SelectContent className="border-paper/15 bg-surface text-paper shadow-2xl shadow-black/50">
+                <SelectContent className="border-paper/15 bg-surface text-paper shadow-2xl shadow-black/15">
                   <SelectGroup>
                     <SelectItem
                       value="Early Childhood"
@@ -371,7 +371,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
                   id="message"
                   name="message"
                   rows={4}
-                  className="min-h-28 resize-none border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/55 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
+                  className="min-h-28 resize-none border-paper/15 bg-paper/[0.045] text-paper placeholder:text-paper/65 focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/35"
                   placeholder="Tell us about your child and what you would like to know."
                 />
               </Field>
@@ -407,7 +407,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
               <AlertDescription className="leading-relaxed text-paper">{status}</AlertDescription>
             </Alert>
           ) : (
-            <p className="text-xs leading-relaxed text-paper/60">
+            <p className="text-xs leading-relaxed text-paper/70">
               Prefer to talk? Call or WhatsApp {PHONE_DISPLAY}.
             </p>
           )}

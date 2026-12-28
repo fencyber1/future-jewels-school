@@ -7,7 +7,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<"tex
     return (
       <textarea
         className={cn(
-          "flex min-h-[60px] w-full rounded-lg border border-input bg-paper/[0.04] px-3.5 py-2.5 text-base text-paper shadow-sm placeholder:text-paper/55 focus-visible:border-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/35 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+          "flex min-h-[60px] w-full rounded-lg border border-input bg-paper/[0.04] px-3.5 py-2.5 text-base text-paper shadow-sm placeholder:text-paper/65 focus-visible:border-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/35 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
           className,
         )}
         ref={ref}

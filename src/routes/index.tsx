@@ -2,20 +2,22 @@
 import {
   ArrowRight,
   BookOpen,
-  Bot,
   Cpu,
-  Glasses,
   HeartHandshake,
-  Keyboard,
   Lightbulb,
   MapPin,
   MessageCircle,
   Phone,
-  Sprout,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { BrightWord, ContactForm, Eyebrow, Highlight, Section } from "@/components/school-shared";
+import {
+  EXTRA_ENRICHMENT,
+  SCHOOL_GOAL,
+  SCHOOL_PROGRAMS,
+  SCHOOL_VALUES,
+} from "@/lib/school-profile";
 import {
   FOUNDED_YEAR,
   MAPS_URL,
@@ -82,30 +84,7 @@ const pillars = [
   {
     icon: Cpu,
     title: "Future-ready from the start",
-    text: "Computing assessments, keyboarding, coding and robotics, VR exposure trips and school gardening bring learning to life.",
-  },
-] as const;
-
-const futures = [
-  {
-    icon: Keyboard,
-    title: "Computing & keyboarding",
-    text: "Regular computer assessments and keyboarding build confident, practical digital skills from an early age.",
-  },
-  {
-    icon: Bot,
-    title: "Coding & robotics",
-    text: "Children explore programming and robotics through hands-on projects that make problem-solving fun.",
-  },
-  {
-    icon: Glasses,
-    title: "VR exposure trips",
-    text: "Virtual reality trips take learners beyond the classroom, bringing lessons and new places to life.",
-  },
-  {
-    icon: Sprout,
-    title: "School gardening",
-    text: "Caring for our school garden teaches patience, responsibility and a love for the world around us.",
+    text: "Our eight programs — from swimming and coding to public speaking and drama — sit alongside computing, keyboarding and VR exposure trips that bring learning to life.",
   },
 ] as const;
 
@@ -255,7 +234,7 @@ function Index() {
               <h3 className="mt-6 font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper">
                 {title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/60">{text}</p>
+              <p className="mt-3 text-sm leading-relaxed text-paper/70">{text}</p>
             </article>
           ))}
         </div>
@@ -273,40 +252,45 @@ function Index() {
         <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
             <Eyebrow>Our motto</Eyebrow>
-            <p className="mt-6 text-balance font-serif text-[2.5rem] font-semibold italic leading-[1.04] tracking-[-0.03em] sm:text-6xl lg:text-[4.2rem]">
-              “Our future is <Highlight>bright.</Highlight>”
+            <p className="mt-6 text-balance font-serif text-[2.25rem] font-semibold italic leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">
+              “Future Jewels — our future is <Highlight>bright.</Highlight>”
             </p>
             <div aria-hidden="true" className="gold-rule mt-8 h-px w-28" />
+            <p className="mt-6 max-w-lg text-sm leading-relaxed text-paper/70 sm:text-base">
+              Our motto is a promise to every family who joins us. It is also why we call our
+              learners jewels — each one valuable, each one unique, each one with extraordinary
+              potential waiting to shine.
+            </p>
           </div>
           <div className="glass-panel rounded-2xl p-7 sm:p-9">
-            <div className="flex flex-col gap-4 leading-relaxed text-paper/70">
-              <p>
-                Our motto is a promise to every family who joins us. It is also why we call our
-                learners jewels — each one valuable, each one unique, each one with extraordinary
-                potential waiting to shine.
-              </p>
+            <div className="flex flex-col gap-4 leading-relaxed text-paper/75">
               <p>
                 From the first days of early childhood through basic school, we work to give
                 children strong academics, a firm moral compass and the confidence to use their
                 gifts for others.
               </p>
             </div>
+            <div className="mt-6 border-l-2 border-action pl-4">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
+                Our goal
+              </p>
+              <p className="mt-2 font-serif text-xl font-semibold italic leading-snug text-paper sm:text-2xl">
+                {SCHOOL_GOAL}
+              </p>
+            </div>
             <div className="mt-7 grid gap-x-6 sm:grid-cols-2">
-              {[
-                "Christ-centred values",
-                "Total child development",
-                "Inclusiveness & belonging",
-                "Community & service",
-              ].map((value) => (
+              {SCHOOL_VALUES.map(({ title }, index) => (
                 <div
-                  key={value}
-                  className="flex items-center gap-3 border-t border-paper/10 py-3 text-sm font-semibold text-paper"
+                  key={title}
+                  className={`flex items-start gap-3 border-t border-paper/10 py-3 text-sm font-semibold text-paper ${
+                    index === SCHOOL_VALUES.length - 1 ? "sm:col-span-2" : ""
+                  }`}
                 >
                   <span
                     aria-hidden="true"
-                    className="inline-block size-1.5 shrink-0 rotate-45 bg-action"
+                    className="mt-1.5 inline-block size-1.5 shrink-0 rotate-45 bg-action"
                   />
-                  {value}
+                  {title}
                 </div>
               ))}
             </div>
@@ -320,11 +304,11 @@ function Index() {
         title="Beyond books: skills that make learning come alive."
         highlight="learning come alive."
       >
-        <div className="grid gap-4 sm:grid-cols-2">
-          {futures.map(({ icon: Icon, title, text }, index) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SCHOOL_PROGRAMS.map(({ icon: Icon, name, text }, index) => (
             <article
-              key={title}
-              className="group relative overflow-hidden rounded-2xl border border-paper/10 bg-surface/55 p-6 transition-all duration-300 hover:border-action/40 hover:bg-surface sm:p-7"
+              key={name}
+              className="group relative overflow-hidden rounded-2xl border border-paper/10 bg-surface/65 p-6 transition-all duration-300 hover:border-action/40 hover:bg-surface"
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="grid size-11 place-items-center rounded-full border border-window/25 bg-window/10 text-window">
@@ -334,10 +318,10 @@ function Index() {
                   0{index + 1}
                 </span>
               </div>
-              <h3 className="mt-6 font-serif text-2xl font-semibold leading-snug tracking-[-0.015em] text-paper">
-                {title}
+              <h3 className="mt-5 font-serif text-xl font-semibold leading-snug tracking-[-0.015em] text-paper sm:text-2xl">
+                {name}
               </h3>
-              <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-paper/60">{text}</p>
+              <p className="mt-2.5 max-w-lg text-sm leading-relaxed text-paper/70">{text}</p>
               <span
                 aria-hidden="true"
                 className="absolute inset-x-0 bottom-0 h-px w-0 bg-gradient-to-r from-action to-gold transition-all duration-500 group-hover:w-full"
@@ -345,10 +329,30 @@ function Index() {
             </article>
           ))}
         </div>
+
+        <div className="mt-6 rounded-2xl border border-paper/10 bg-surface/45 p-5 sm:p-6">
+          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold">
+            Also offered
+          </p>
+          <div className="mt-4 grid gap-5 sm:grid-cols-3">
+            {EXTRA_ENRICHMENT.map(({ icon: Icon, name, text }) => (
+              <div key={name} className="flex gap-3.5">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Icon className="size-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-paper">{name}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-paper/70">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-9">
           <Button asChild variant="link" className="h-auto px-0 text-base text-gold">
             <Link to="/programs">
-              See our full programs <ArrowRight data-icon="inline-end" />
+              See all programs and enrichment <ArrowRight data-icon="inline-end" />
             </Link>
           </Button>
         </div>

@@ -82,7 +82,7 @@ function SchoolCrest({
   }
   const classes = [
     "shrink-0 object-contain",
-    plate ? "rounded-xl bg-paper p-1.5 shadow-lg shadow-black/30 ring-1 ring-paper/20" : "",
+    plate ? "rounded-xl bg-white p-1.5 shadow-lg shadow-black/15 ring-1 ring-paper/15" : "",
     className,
   ]
     .filter(Boolean)
@@ -127,7 +127,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <span className="block font-serif text-lg font-semibold tracking-[-0.015em] text-paper sm:text-xl">
                 {SITE_NAME}
               </span>
-              <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.18em] text-gold/80 sm:text-[11px]">
+              <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.18em] text-gold sm:text-[11px]">
                 {MOTTO}
               </span>
             </span>
@@ -167,7 +167,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-72 rounded-xl border-paper/15 bg-surface/95 p-2 text-paper shadow-2xl shadow-black/50 backdrop-blur-xl"
+                className="w-72 rounded-xl border-paper/15 bg-surface/95 p-2 text-paper shadow-2xl shadow-black/15 backdrop-blur-xl"
               >
                 <DropdownMenuLabel className="px-2.5 pb-2 pt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper/65">
                   Talk to admissions
@@ -228,7 +228,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <SheetTitle className="mt-2 font-serif text-2xl font-semibold text-paper">
                   {SITE_NAME}
                 </SheetTitle>
-                <SheetDescription className="leading-relaxed text-paper/60">
+                <SheetDescription className="leading-relaxed text-paper/70">
                   {MOTTO}. Explore our school or reach admissions directly.
                 </SheetDescription>
               </SheetHeader>
@@ -287,7 +287,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <span className="block font-serif text-xl font-semibold text-paper">
                   {SITE_NAME}
                 </span>
-                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold/80">
+                <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
                   Kwabenya · Accra
                 </span>
               </div>
@@ -295,7 +295,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <p className="mt-6 max-w-sm font-serif text-[1.7rem] italic leading-snug text-paper">
               “Our future is <span className="text-gold">bright.</span>”
             </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/60">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/70">
               A Christian-based early childhood and basic school in Franco Estates, Kwabenya — where
               every child is a jewel with extraordinary potential waiting to shine.
             </p>
@@ -365,13 +365,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 <MapPin className="mt-0.5 size-4 shrink-0 text-action" />{" "}
                 <span>{ADDRESS_LONG}</span>
               </a>
-              <p className="text-xs leading-relaxed text-paper/60">{VISIT_NOTE}</p>
+              <p className="text-xs leading-relaxed text-paper/70">{VISIT_NOTE}</p>
             </div>
           </div>
         </div>
 
         <Separator className="relative bg-paper/10" />
-        <div className="relative px-5 py-5 text-xs text-paper/60 sm:px-6">
+        <div className="relative px-5 py-5 text-xs text-paper/70 sm:px-6">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row sm:pr-16">
             <span>
               © 2026 {SITE_NAME} · {ADDRESS_SHORT}

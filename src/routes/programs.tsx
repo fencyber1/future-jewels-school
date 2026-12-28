@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CtaBand, PageHero, Section } from "@/components/school-shared";
+import { SCHOOL_PROGRAMS } from "@/lib/school-profile";
 import { PHONE_DISPLAY, PHONE_HREF, SITE_EMAIL, WHATSAPP_URL, seoPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/programs")({
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/programs")({
     seoPage({
       title: "Programs & Curriculum | Future Jewels School, Kwabenya",
       description:
-        "Programmes at Future Jewels School, Kwabenya: Early Childhood, Basic School and enrichment — coding & robotics, VR exposure trips, keyboarding, gardening.",
+        "Programs at Future Jewels School, Kwabenya: Early Childhood, Basic School and enrichment — swimming, arts, dance, gardening, coding & robotics, public speaking, drama, creative writing, computing, keyboarding and VR exposure trips.",
       path: "/programs",
       origin: match.context.origin,
     }),
@@ -54,13 +55,13 @@ const pathways = [
   {
     value: "enrichment",
     icon: Cpu,
-    name: "Enrichment & Future-Ready Learning",
-    tagline: "Skills for a changing world",
-    text: "Learning goes beyond the classroom with computing, coding and hands-on technology — plus outdoor and creative experiences that build confidence and curiosity.",
+    name: "Enrichment & Extras",
+    tagline: "Beyond the core programs",
+    text: "Alongside our eight programs, learning goes beyond the classroom with computing, coding and hands-on technology — plus outdoor and creative experiences that build confidence and curiosity.",
     items: [
-      "Coding and robotics",
-      "Keyboarding and computing skills",
+      "Keyboarding, computing skills and assessments",
       "Virtual reality (VR) exposure trips",
+      "Coding and robotics",
       "School gardening",
       "Public speaking and confidence building",
       "Creative arts and culture",
@@ -98,6 +99,43 @@ function Programs() {
       />
 
       <Section
+        soft
+        eyebrow="Our programs"
+        title="Eight programs that help every child shine."
+        highlight="every child shine."
+      >
+        <p className="mb-8 max-w-2xl text-base leading-relaxed text-paper/75 sm:text-[1.05rem]">
+          Our programs give children space to discover interests, build confidence and learn by
+          doing — alongside a caring academic foundation.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SCHOOL_PROGRAMS.map(({ icon: Icon, name, text }, index) => (
+            <article
+              key={name}
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-paper/10 bg-surface/70 p-6 transition-all duration-300 hover:border-action/40 hover:bg-surface"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span className="grid size-11 place-items-center rounded-full border border-action/25 bg-action/10 text-gold">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <span className="font-serif text-3xl italic leading-none text-paper/45">
+                  0{index + 1}
+                </span>
+              </div>
+              <h3 className="mt-5 font-serif text-xl font-semibold leading-snug tracking-[-0.015em] text-paper sm:text-2xl">
+                {name}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-paper/70">{text}</p>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px w-0 bg-gradient-to-r from-action to-gold transition-all duration-500 group-hover:w-full"
+              />
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section
         eyebrow="Learning pathways"
         title="From first steps to a strong foundation."
         highlight="a strong foundation."
@@ -111,7 +149,7 @@ function Programs() {
               <TabsTrigger
                 key={value}
                 value={value}
-                className="group relative flex-1 gap-2.5 whitespace-normal rounded-xl px-4 py-3.5 text-left text-sm font-semibold text-paper/60 transition-all hover:bg-paper/[0.04] hover:text-paper data-[state=active]:bg-surface data-[state=active]:text-paper data-[state=active]:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] sm:justify-center sm:text-center [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-trust data-[state=active]:[&_svg]:text-gold"
+                className="group relative flex-1 gap-2.5 whitespace-normal rounded-xl px-4 py-3.5 text-left text-sm font-semibold text-paper/70 transition-all hover:bg-paper/[0.04] hover:text-paper data-[state=active]:bg-surface data-[state=active]:text-paper data-[state=active]:shadow-[0_18px_40px_-24px_rgba(43,38,33,0.35)] sm:justify-center sm:text-center [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-trust data-[state=active]:[&_svg]:text-gold"
               >
                 <span className="hidden font-serif text-xs italic text-paper/65 lg:inline">
                   0{index + 1}
@@ -154,7 +192,7 @@ function Programs() {
                 </CardHeader>
 
                 <CardContent className="flex flex-col gap-7 px-6 pb-8 sm:px-8 lg:px-10">
-                  <p className="max-w-3xl text-base leading-relaxed text-paper/70 sm:text-[1.05rem]">
+                  <p className="max-w-3xl text-base leading-relaxed text-paper/75 sm:text-[1.05rem]">
                     {text}
                   </p>
                   <div className="hairline h-px w-full" />
@@ -180,7 +218,7 @@ function Programs() {
                 </CardContent>
 
                 <CardFooter className="flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 px-6 py-5 sm:px-8 lg:px-10">
-                  <span className="text-xs leading-relaxed text-paper/60">
+                  <span className="text-xs leading-relaxed text-paper/70">
                     Availability, placement and current fees are confirmed directly by the school.
                   </span>
                   <Button asChild variant="brand" className="h-11 px-5">
@@ -220,7 +258,7 @@ function Programs() {
               <h3 className="mt-5 font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper">
                 {title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/60">{text}</p>
+              <p className="mt-3 text-sm leading-relaxed text-paper/70">{text}</p>
             </article>
           ))}
         </div>

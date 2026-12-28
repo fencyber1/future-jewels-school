@@ -1,13 +1,18 @@
 ﻿import { createFileRoute } from "@tanstack/react-router";
-import { BookOpen, GraduationCap, HeartHandshake, Lightbulb, Users } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 import { HeroGem } from "@/components/hero-gem";
 import { CtaBand, Eyebrow, PageHero, Section } from "@/components/school-shared";
 import {
+  SCHOOL_GOAL,
+  SCHOOL_MISSION,
+  SCHOOL_MOTTO_FULL,
+  SCHOOL_VALUES,
+} from "@/lib/school-profile";
+import {
   COFOUNDER_NAME,
   FOUNDED_YEAR,
   FOUNDER_NAME,
-  MOTTO,
   SITE_NAME,
   SITE_TAGLINE,
   seoPage,
@@ -23,29 +28,6 @@ export const Route = createFileRoute("/about")({
     }),
   component: About,
 });
-
-const values = [
-  {
-    icon: HeartHandshake,
-    title: "Faith and character",
-    text: "Christian values, moral instruction and character training sit at the heart of school life. We want our children to grow in honesty, respect, kindness and responsibility.",
-  },
-  {
-    icon: Users,
-    title: "Total child development",
-    text: "We care for the whole child — physical, cognitive, moral and socio-emotional growth — in a rich academic environment where every learner is encouraged to thrive.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Inclusiveness and wellbeing",
-    text: "We practise inclusiveness and nurture a positive school climate. The wellbeing of our learners, families and team is a priority.",
-  },
-  {
-    icon: BookOpen,
-    title: "Learning by doing",
-    text: "Project-based, activity-based lessons make learning practical and memorable — children discover, question and create rather than simply memorise.",
-  },
-] as const;
 
 function About() {
   return (
@@ -77,8 +59,8 @@ function About() {
               Oxford International curriculum elements paired with Ghanaian content.
             </p>
             <p>
-              Our motto, “{MOTTO}”, is more than a phrase on our badge. It is the confidence we work
-              to build in every child who walks through our doors.
+              Our motto is “{SCHOOL_MOTTO_FULL}”. It is more than a phrase on our badge — it is the
+              confidence we work to build in every child who walks through our doors.
             </p>
             <div aria-hidden="true" className="gold-rule mt-2 h-px w-28" />
           </div>
@@ -90,8 +72,9 @@ function About() {
                 className="pointer-events-none absolute -right-14 -top-16 size-44 rotate-45 border border-gold/20"
               />
               <Eyebrow>Our vision</Eyebrow>
-              <p className="mt-5 max-w-md text-balance font-serif text-[1.85rem] font-semibold italic leading-[1.12] tracking-[-0.02em] text-paper sm:text-4xl">
-                Raising quality <span className="text-gold">global citizens.</span>
+              <p className="mt-5 max-w-xl text-balance font-serif text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.015em] text-paper sm:text-[1.9rem]">
+                To become one of the <span className="text-gold">leading global preschools</span> in
+                providing good quality, result-oriented educational programs.
               </p>
             </article>
 
@@ -105,10 +88,13 @@ function About() {
                   Our mission
                 </h3>
               </div>
-              <p className="mt-4 leading-relaxed text-paper/75">
-                To provide total child development care, focusing on each child's physical,
-                cognitive, moral and socio-emotional growth in a rich academic environment — so
-                every learner can reach their full potential.
+              <p className="mt-4 leading-relaxed text-paper/80">{SCHOOL_MISSION}</p>
+            </article>
+
+            <article className="facet relative overflow-hidden rounded-none border border-paper/10 bg-surface p-7 sm:p-8">
+              <Eyebrow>Our goal</Eyebrow>
+              <p className="mt-4 max-w-md font-serif text-[1.55rem] font-semibold italic leading-snug tracking-[-0.015em] text-paper sm:text-[1.8rem]">
+                {SCHOOL_GOAL}
               </p>
             </article>
           </div>
@@ -121,11 +107,13 @@ function About() {
         title="Values that shape every school day."
         highlight="every school day."
       >
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map(({ icon: Icon, title, text }, index) => (
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-paper/10 bg-paper/10 sm:grid-cols-2 lg:grid-cols-6">
+          {SCHOOL_VALUES.map(({ icon: Icon, title, text }, index) => (
             <article
               key={title}
-              className="group relative flex h-full flex-col bg-night-2/95 p-6 transition-colors duration-300 hover:bg-surface/85 sm:p-7"
+              className={`group relative flex h-full flex-col bg-surface p-6 transition-colors duration-300 hover:bg-night-2/80 sm:p-7 ${
+                index < 3 ? "lg:col-span-2" : "lg:col-span-3"
+              }`}
             >
               <span
                 aria-hidden="true"
@@ -142,7 +130,7 @@ function About() {
               <h3 className="mt-6 font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper">
                 {title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-paper/60">{text}</p>
+              <p className="mt-3 text-sm leading-relaxed text-paper/70">{text}</p>
             </article>
           ))}
         </div>
@@ -190,7 +178,7 @@ function About() {
               <blockquote className="mt-8 text-balance font-serif text-[1.85rem] font-semibold italic leading-[1.12] tracking-[-0.02em] sm:text-[2.35rem]">
                 “{SITE_TAGLINE}”
               </blockquote>
-              <figcaption className="mt-7 flex items-center gap-3 border-t border-paper/10 pt-5 text-sm text-paper/60">
+              <figcaption className="mt-7 flex items-center gap-3 border-t border-paper/10 pt-5 text-sm text-paper/70">
                 <span aria-hidden="true" className="inline-block size-2 rotate-45 bg-action" />
                 {SITE_NAME} · Franco Estates, Kwabenya
               </figcaption>
@@ -231,10 +219,10 @@ function About() {
               />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                 <div>
-                  <p className="font-serif text-xl font-semibold italic leading-tight text-paper sm:text-2xl">
+                  <p className="font-serif text-xl font-semibold italic leading-tight text-white sm:text-2xl">
                     {FOUNDER_NAME}
                   </p>
-                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-200">
                     Founder &amp; School Director
                   </p>
                 </div>
@@ -386,10 +374,10 @@ function About() {
               />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                 <div>
-                  <p className="font-serif text-xl font-semibold italic leading-tight text-paper sm:text-2xl">
+                  <p className="font-serif text-xl font-semibold italic leading-tight text-white sm:text-2xl">
                     {COFOUNDER_NAME}
                   </p>
-                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-200">
                     Co-Founder
                   </p>
                 </div>

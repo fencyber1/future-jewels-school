@@ -143,7 +143,7 @@ function Contact() {
               <p className="text-sm font-semibold text-paper">
                 Near the ACP roofing tiles junction
               </p>
-              <p className="text-sm leading-relaxed text-paper/60">{VISIT_NOTE}</p>
+              <p className="text-sm leading-relaxed text-paper/70">{VISIT_NOTE}</p>
             </div>
             <div className="relative mt-7 flex flex-wrap gap-3">
               <Button
@@ -167,7 +167,7 @@ function Contact() {
             </div>
           </article>
 
-          <div className="facet relative overflow-hidden rounded-none border border-paper/10 bg-surface p-1.5 shadow-2xl shadow-black/40">
+          <div className="facet relative overflow-hidden rounded-none border border-paper/10 bg-surface p-1.5 shadow-2xl shadow-black/10">
             <iframe
               title="Map showing Future Jewels School, Franco Estates, Kwabenya, Accra"
               src={MAP_EMBED_URL}
@@ -175,7 +175,7 @@ function Contact() {
               height="400"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block h-full min-h-[24rem] w-full border-0 brightness-[0.88] contrast-[0.92] grayscale-[0.15] hue-rotate-180 invert-[0.9] saturate-[0.72]"
+              className="block h-full min-h-[24rem] w-full border-0 grayscale-[0.1]"
             />
           </div>
         </div>

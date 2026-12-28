@@ -319,7 +319,7 @@ function Gallery() {
                   "shrink-0 rounded-full border px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
                   activeCategory === category
                     ? "border-action bg-action text-action-foreground"
-                    : "border-paper/15 bg-night-2/60 text-paper/65 hover:border-gold/50 hover:text-paper",
+                    : "border-paper/15 bg-night-2/60 text-paper/75 hover:border-gold/50 hover:text-paper",
                 )}
               >
                 {category}
@@ -328,7 +328,7 @@ function Gallery() {
           </div>
           <p
             aria-live="polite"
-            className="shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-paper/50"
+            className="shrink-0 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-paper/65"
           >
             {visiblePhotos.length} of {photos.length} moments
           </p>
@@ -393,7 +393,7 @@ function Gallery() {
         }}
       >
         <DialogContent
-          className="glass-panel max-w-5xl gap-0 overflow-hidden rounded-none border-paper/15 p-0 text-paper shadow-2xl shadow-black/60 [&>button:last-child]:hidden"
+          className="glass-panel max-w-5xl gap-0 overflow-hidden rounded-none border-paper/15 p-0 text-paper shadow-2xl shadow-black/30 [&>button:last-child]:hidden"
           onKeyDown={(event) => {
             if (event.key === "ArrowLeft") {
               event.preventDefault();

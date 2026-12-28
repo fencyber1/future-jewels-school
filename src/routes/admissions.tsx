@@ -87,7 +87,7 @@ function Admissions() {
                 <h3 className="font-serif text-xl font-semibold leading-snug tracking-[-0.01em] text-paper sm:text-2xl">
                   {step.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-paper/65">{step.text}</p>
+                <p className="mt-3 text-sm leading-relaxed text-paper/70">{step.text}</p>
               </div>
             </li>
           ))}
@@ -127,7 +127,7 @@ function Admissions() {
                   <span className="flex items-baseline gap-4">
                     <span
                       aria-hidden="true"
-                      className="hidden font-serif text-sm italic text-paper/60 sm:inline"
+                      className="hidden font-serif text-sm italic text-paper/70 sm:inline"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
