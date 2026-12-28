@@ -12,8 +12,10 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { PhotoPlate } from "@/components/photo-plate";
+import { VideoCard } from "@/components/video-card";
 import { BrightWord, ContactForm, Eyebrow, Highlight, Section } from "@/components/school-shared";
 import { homePhotoStory } from "@/lib/school-photos";
+import { campusTourVideo } from "@/lib/school-videos";
 import {
   EXTRA_ENRICHMENT,
   SCHOOL_GOAL,
@@ -393,6 +395,10 @@ function Index() {
             </Link>
           </Button>
         </div>
+      </Section>
+
+      <Section soft eyebrow="Watch" title="Take a tour of our school." highlight="our school.">
+        <VideoCard video={campusTourVideo} />
       </Section>
 
       <Section

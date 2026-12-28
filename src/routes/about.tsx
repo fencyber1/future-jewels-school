@@ -3,8 +3,10 @@ import { GraduationCap } from "lucide-react";
 
 import { HeroGem } from "@/components/hero-gem";
 import { PhotoPlate } from "@/components/photo-plate";
+import { VideoCard } from "@/components/video-card";
 import { CtaBand, Eyebrow, PageHero, Section } from "@/components/school-shared";
 import { aboutPhotoStory } from "@/lib/school-photos";
+import { welcomeVideo } from "@/lib/school-videos";
 import {
   SCHOOL_GOAL,
   SCHOOL_MISSION,
@@ -243,6 +245,10 @@ function About() {
             sizes="(min-width: 640px) 48vw, 100vw"
           />
         </div>
+      </Section>
+
+      <Section eyebrow="Watch" title="Meet the people behind the shine." highlight="the people">
+        <VideoCard video={welcomeVideo} reverse />
       </Section>
 
       <Section
