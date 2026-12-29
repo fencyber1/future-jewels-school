@@ -39,6 +39,14 @@ export const campusFacilities = {
   height: 720,
 } as const satisfies SchoolPhoto;
 
+export const campusLibrary = {
+  src: "/images/campus/library.jpg",
+  alt: "Wooden bookshelves in the Future Jewels School library filled with levelled reading books and phonics readers, with a study desk and chair beside them",
+  caption: "Our school library",
+  width: 1080,
+  height: 810,
+} as const satisfies SchoolPhoto;
+
 /* ---------- School life ---------- */
 
 const readingTogether = {
@@ -391,7 +399,8 @@ export const galleryChapters: readonly GalleryChapter[] = [
     category: "Campus & facilities",
     number: "02",
     title: "Campus & facilities",
-    intro: "Our Franco Estates grounds, classrooms, reading corners and science room.",
+    intro:
+      "Our Franco Estates grounds, classrooms, reading corners, school library and science room.",
     plates: [
       {
         ...campusBuilding,
@@ -409,8 +418,15 @@ export const galleryChapters: readonly GalleryChapter[] = [
       {
         ...campusFacilities,
         category: "Campus & facilities",
-        span: "sm:col-span-6 sm:col-start-4",
+        span: "sm:col-span-5",
         aspect: "aspect-[16/10]",
+      },
+      {
+        ...campusLibrary,
+        category: "Campus & facilities",
+        span: "sm:col-span-7",
+        aspect: "aspect-[16/10]",
+        stagger: "sm:mt-12",
       },
     ],
   },

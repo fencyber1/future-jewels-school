@@ -20,7 +20,7 @@ export const Route = createFileRoute("/gallery")({
     seoPage({
       title: "Gallery | Future Jewels School, Kwabenya, Accra",
       description:
-        "A glimpse of school life at Future Jewels School, Kwabenya — classrooms, campus and facilities, reading corners, play, competitions, events, community work, clubs, computing and our science lab. Contact us to arrange a visit.",
+        "A glimpse of school life at Future Jewels School, Kwabenya — classrooms, campus and facilities, our school library, reading corners, play, competitions, events, community work, clubs, computing and our science lab. Contact us to arrange a visit.",
       path: "/gallery",
       origin: match.context.origin,
     }),
@@ -61,7 +61,7 @@ function Gallery() {
         eyebrow="Gallery"
         title="A glimpse of school life."
         highlight="school life."
-        intro="Real moments from Future Jewels School — classroom learning, our campus and facilities, play, competitions, events, community outreach, clubs, computing and our science lab."
+        intro="Real moments from Future Jewels School — classroom learning, our campus and facilities, school library, play, competitions, events, community outreach, clubs, computing and our science lab."
       />
 
       <Section
